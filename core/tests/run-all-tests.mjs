@@ -25,6 +25,7 @@ import { launchHeadlessBrowser } from "../render/browser.mjs";
 import { runReadcheck } from "../render/readcheck.mjs";
 import { loadAllStyles } from "../scripts/build-catalog.mjs";
 import { LOCALES, SITE_PACKS, README_PACKS } from "../scripts/i18n-packs.mjs";
+import { PYTHON } from "../render/python.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, "../..");
@@ -192,7 +193,7 @@ async function testAudioPipeline() {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "explainer-audio-test-"));
   try {
     const sfxWav = path.join(tmp, "stamp.wav");
-    execFileSync("python3", [path.join(REPO_ROOT, "core/audio/synth_audio.py"), "--sfx", "stamp", "--out", sfxWav], {
+    execFileSync(PYTHON, [path.join(REPO_ROOT, "core/audio/synth_audio.py"), "--sfx", "stamp", "--out", sfxWav], {
       stdio: "pipe",
     });
     assert.ok(fs.statSync(sfxWav).size > 4000);
@@ -200,7 +201,7 @@ async function testAudioPipeline() {
     const voWav = path.join(tmp, "vo.wav");
     const srtPath = path.join(tmp, "vo.srt");
     execFileSync(
-      "python3",
+      PYTHON,
       [
         path.join(REPO_ROOT, "core/audio/tts_align.py"),
         "--offline",
@@ -217,7 +218,7 @@ async function testAudioPipeline() {
 
     const mixWav = path.join(tmp, "mix.wav");
     execFileSync(
-      "python3",
+      PYTHON,
       [
         path.join(REPO_ROOT, "core/audio/mix_master.py"),
         "--duration",
@@ -392,7 +393,7 @@ async function testRepoCliAndTrailer() {
 
   const { inspectLocalRepository, encodePayloadBase64Url } = await import("../repo-ingest.mjs");
   const payload = inspectLocalRepository(REPO_ROOT);
-  assert.equal(payload.fullName, "doorlessai/explainer-video");
+  assert.equal(payload.fullName, "xumakha/code-video");
   const encoded = encodePayloadBase64Url({
     ...payload,
     fullName: "vercel/ai",
@@ -407,8 +408,8 @@ async function testRepoCliAndTrailer() {
   const trailerQa = await runReadcheck({ target: path.join(REPO_ROOT, "core/trailer/index.html"), aspects: ["16:9", "9:16"], samples: 6 });
   assert.ok(trailerQa.passed, "Standalone trailer/index.html must pass dual-aspect readcheck");
 
-  const abs16 = path.join(REPO_ROOT, "out/showcase/launch-trailer-16x9.mp4");
-  assert.ok(fs.existsSync(abs16) && fs.statSync(abs16).size > 500_000, "Expected rendered trailer MP4: out/showcase/launch-trailer-16x9.mp4");
+  const abs16 = path.join(REPO_ROOT, "docs/trailer/launch-trailer-16x9.mp4");
+  assert.ok(fs.existsSync(abs16) && fs.statSync(abs16).size > 500_000, "Expected rendered trailer MP4: docs/trailer/launch-trailer-16x9.mp4");
   pass("npx repo-to-video CLI, custom payload QA, and 16:9 master sizzle trailer verified");
 }
 

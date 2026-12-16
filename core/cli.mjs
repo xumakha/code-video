@@ -12,6 +12,7 @@
  *   npx explainer-video studio
  */
 
+import { videoPath } from "./render/video-path.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
@@ -62,7 +63,7 @@ function printHelp() {
   OPTIONS:
     --style <id>       Launch template: macbook-3d-showcase | github-3d-skyline | cli-terminal-launch
     --aspect <ratio>   16:9 (default) | 9:16 | both
-    --out <file.mp4>   Output MP4 file path (default: ./out/<name>-launch.mp4)
+    --out <file.mp4>   Output MP4 file path (default: ~/Downloads/video 3d/<name>-launch.mp4)
     --webp <file.webp> Optional looping animated WebP preview
     --fps <number>     Frame rate (default: 30)
     --duration <sec>   Override clip duration in seconds
@@ -181,7 +182,7 @@ async function main() {
       const outMp4 =
         aspects.length > 1 && outArg
           ? outArg.replace(/\.mp4$/i, `-${suf}.mp4`)
-          : outArg || path.resolve(process.cwd(), "out", `${sanitizeSlug(target)}-${suf}.mp4`);
+          : outArg || videoPath(`${sanitizeSlug(target)}-${suf}.mp4`);
       console.log(`  ◆ Rendering ${target} (${asp}) -> ${outMp4}`);
       await renderTargetWithOptions(target, { aspect: asp, fps, duration, outMp4, outWebp: webpArg, withVoice, silent });
       console.log(`  ✓ Saved ${outMp4}`);
@@ -198,7 +199,7 @@ async function main() {
       const outMp4 =
         aspects.length > 1 && outArg
           ? outArg.replace(/\.mp4$/i, `-${suf}.mp4`)
-          : outArg || path.resolve(process.cwd(), "out", `${sub}-${suf}.mp4`);
+          : outArg || videoPath(`${sub}-${suf}.mp4`);
       console.log(`  ◆ Rendering template ${sub} (${asp}) -> ${outMp4}`);
       await renderTargetWithOptions(sub, { aspect: asp, fps, duration, outMp4, outWebp: webpArg, withVoice, silent });
       console.log(`  ✓ Saved ${outMp4}`);
@@ -233,7 +234,7 @@ async function main() {
     const outMp4 =
       aspects.length > 1 && outArg
         ? outArg.replace(/\.mp4$/i, `-${suf}.mp4`)
-        : outArg || path.resolve(process.cwd(), "out", defaultName);
+        : outArg || videoPath(defaultName);
 
     console.log(`    Rendering   ${asp} -> ${outMp4} ...`);
     await renderTargetWithOptions(targetWithPayload, {

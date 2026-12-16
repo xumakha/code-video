@@ -10,3 +10,13 @@ renders/
 tmp/
 *.tmp.*
 .env
+
+# Local project sources and private speech assets
+/valley*/brief.txt
+.env.*
+!.env.example
+*.gguf
+voice-samples/
+*.wav
+*.mp3
+*.mp4

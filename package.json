@@ -1,21 +1,21 @@
 {
-  "name": "explainer-video",
+  "name": "code-video",
   "version": "4.0.0",
-  "description": "Replicate 100+ iconic YouTube 3D & animation channels (Vox, Kurzgesagt, Fern, 3Blue1Brown, LEMMiNO, Branch Education) and explore developer 3D launch styles in pure Three.js/Canvas code ($0 AI generation cost).",
+  "description": "Vietnamese 3D explainer videos with Three.js, Montserrat subtitles and local narration. Based on Explainer Video Studio.",
   "type": "module",
   "bin": {
     "explainer-video": "./core/cli.mjs"
   },
   "license": "MIT",
   "author": {
-    "name": "Crazy Mei",
-    "url": "https://github.com/kaomei"
+    "name": "xumakha",
+    "url": "https://github.com/xumakha"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/doorlessai/explainer-video.git"
+    "url": "https://github.com/xumakha/code-video.git"
   },
-  "homepage": "https://doorlessai.github.io/explainer-video/",
+  "homepage": "https://github.com/xumakha/code-video",
   "keywords": [
     "explainer-video",
     "motion-graphics",
@@ -50,5 +50,6 @@
   "dependencies": {
     "playwright-core": "^1.50.0",
     "three": "^0.170.0"
-  }
+  },
+  "private": true
 }

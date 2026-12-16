@@ -4,10 +4,13 @@
  * Deterministic frame-by-frame headless renderer -> H.264 MP4, Animated WebP preview, and WebP poster.
  */
 
+import { pathToFileURL } from "node:url";
+import { defaultVideo } from "./video-path.mjs";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { spawn, execFileSync } from "node:child_process";
+import { PYTHON } from "./python.mjs";
 import { startStaticServer, REPO_ROOT } from "./server.mjs";
 import { launchHeadlessBrowser, resolveTargetUrl } from "./browser.mjs";
 
@@ -215,7 +218,7 @@ if tw > 0 and im.width != tw:
     im = im.resize((tw, th), Image.Resampling.LANCZOS)
 im.save(sys.argv[2], format="WEBP", quality=88, method=4)
 `;
-  execFileSync("python3", ["-c", py, inPng, outWebp, String(targetWidth)]);
+  execFileSync(PYTHON, ["-c", py, inPng, outWebp, String(targetWidth)]);
 }
 
 function assembleAnimatedWebp(framesDir, outWebp, fps, targetWidth) {
@@ -243,11 +246,11 @@ frames[0].save(
     method=3,
 )
 `;
-  execFileSync("python3", ["-c", py, framesDir, outWebp, String(fps), String(targetWidth)]);
+  execFileSync(PYTHON, ["-c", py, framesDir, outWebp, String(fps), String(targetWidth)]);
 }
 
 // CLI entrypoint
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const args = process.argv.slice(2);
   if (!args.length || args.includes("--help") || args.includes("-h")) {
     console.log(`Usage: node core/render/render-video.mjs <style-or-html> [options]
@@ -272,7 +275,7 @@ Options:
   };
 
   const target = args[0];
-  const outMp4 = getOpt("--out");
+  const outMp4 = getOpt("--out") || (getOpt("--poster") || getOpt("--webp") ? null : defaultVideo(target, getOpt("--aspect")));
   const outWebp = getOpt("--webp");
   const outPoster = getOpt("--poster");
 

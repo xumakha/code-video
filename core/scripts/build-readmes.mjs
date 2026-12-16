@@ -291,7 +291,8 @@ export function buildReadmes() {
   for (const loc of LOCALES) {
     const content = buildLocaleReadme(loc.code, styles, stations);
     if (loc.code === "en") {
-      fs.writeFileSync(path.join(REPO_ROOT, "README.md"), content, "utf-8");
+      const intro = fs.readFileSync(path.join(REPO_ROOT, "docs/code-video-intro.md"), "utf-8");
+      fs.writeFileSync(path.join(REPO_ROOT, "README.md"), intro + "\n" + content + "\n</details>\n", "utf-8");
       written.unshift("README.md");
     } else {
       const relPath = path.join("docs/i18n", `README.${loc.code}.md`);

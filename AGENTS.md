@@ -1,6 +1,11 @@
-# Explainer Video (`doorlessai/explainer-video`) — Agent Guide
+# Code Video (`xumakha/code-video`) — Agent Guide
 
 Welcome! This repository is an open-source (MIT) pure-code motion graphics & YouTube explainer video studio for AI coding agents (**Google Antigravity**, **Claude Code**, **OpenAI Codex**, **Cursor**, and **Gemini CLI**).
+
+## Local delivery
+- Export final MP4s directly to `~/Downloads/video 3d` unless the user requests another destination. On Windows this is `%USERPROFILE%\Downloads\video 3d`. Use `videoPath` from `core/render/video-path.mjs` for new exporters. Keep intermediate files under `out/`.
+- Check for FFmpeg on PATH. On this Windows setup it is also available in `%ProgramFiles%\ClipClip\Tools\FFmpeg`.
+- Keep voice samples, credentials, local models and full production prompts off GitHub.
 
 ## Key Entry Points
 - **Main Skill Workflow**: [`skills/explainer-video/SKILL.md`](skills/explainer-video/SKILL.md)

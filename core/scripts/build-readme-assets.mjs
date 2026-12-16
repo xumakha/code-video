@@ -12,6 +12,7 @@ import os from "node:os";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { PYTHON } from "../render/python.mjs";
 import { startStaticServer, REPO_ROOT } from "../render/server.mjs";
 import { launchHeadlessBrowser } from "../render/browser.mjs";
 import { loadAllStyles, groupByStation } from "./build-catalog.mjs";
@@ -67,7 +68,7 @@ if w > 0 and im.width != w:
     im = im.resize((w, h), Image.Resampling.LANCZOS)
 im.save(sys.argv[2], format="WEBP", quality=int(sys.argv[4]), method=4)
 `;
-  execFileSync("python3", ["-c", py, inPng, outWebp, String(width), String(quality)]);
+  execFileSync(PYTHON, ["-c", py, inPng, outWebp, String(width), String(quality)]);
 }
 
 function framesToAnimatedWebp(framesDir, outWebp, width = 600, durMs = 85) {
@@ -95,7 +96,7 @@ imgs[0].save(
     method=3,
 )
 `;
-  execFileSync("python3", ["-c", py, framesDir, outWebp, String(width), String(durMs)]);
+  execFileSync(PYTHON, ["-c", py, framesDir, outWebp, String(width), String(durMs)]);
 }
 
 async function renderStyleCard(browser, baseUrl, style, force = false) {

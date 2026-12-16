@@ -17,6 +17,7 @@ import os from "node:os";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
+import { PYTHON } from "../render/python.mjs";
 import { renderExplainer } from "../render/render-video.mjs";
 import { launchHeadlessBrowser } from "../render/browser.mjs";
 import { encodePayloadBase64Url } from "../repo-ingest.mjs";
@@ -631,7 +632,7 @@ print("  ✓ 24.0s 16:9 'The Last Boring Explainer' Master Trailer built success
 `;
 
   fs.writeFileSync(pyScript, pyCode, "utf-8");
-  execFileSync("python3", [pyScript], { stdio: "inherit" });
+  execFileSync(PYTHON, [pyScript], { stdio: "inherit" });
 }
 
 async function main() {
