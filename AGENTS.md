@@ -12,6 +12,10 @@ Welcome! This repository is an open-source (MIT) pure-code motion graphics & You
 - Default Vietnamese productions use the local Tuấn Anh voice and Montserrat from `valley-ta`.
 - For future Vietnamese videos, aim for a lively narration pace about 1.25x the delivered co-may-mot-lan episode (roughly 1.075x raw Tuấn Anh audio for ordinary lines). Preserve pitch and music tempo, and sync subtitles and animation to the final speech.
 
+## Future episodes of “Ở thị trấn này”
+- Keep the finished YouTube Shorts video strictly under 3 minutes. Verify the exported MP4 duration.
+- When time is tight, speed up speech or animation as needed before cutting story details. Keep dialogue intelligible, preserve key reactions and a complete ending, and keep subtitles and sound in sync.
+
 ## Key Entry Points
 - **Main Skill Workflow**: [`skills/explainer-video/SKILL.md`](skills/explainer-video/SKILL.md)
 - **Director & Retention Playbook**: [`skills/explainer-video/references/director-playbook.md`](skills/explainer-video/references/director-playbook.md)
