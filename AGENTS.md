@@ -7,6 +7,10 @@ Welcome! This repository is an open-source (MIT) pure-code motion graphics & You
 - Check for FFmpeg on PATH. On this Windows setup it is also available in `%ProgramFiles%\ClipClip\Tools\FFmpeg`.
 - Keep voice samples, credentials, local models and full production prompts off GitHub.
 
+## Future episodes of “Ở thị trấn này”
+- Keep the finished YouTube Shorts video strictly under 3 minutes. Verify the exported MP4 duration.
+- When time is tight, speed up speech or animation as needed before cutting story details. Keep dialogue intelligible, preserve key reactions and a complete ending, and keep subtitles and sound in sync.
+
 ## Key Entry Points
 - **Main Skill Workflow**: [`skills/explainer-video/SKILL.md`](skills/explainer-video/SKILL.md)
 - **Director & Retention Playbook**: [`skills/explainer-video/references/director-playbook.md`](skills/explainer-video/references/director-playbook.md)
