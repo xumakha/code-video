@@ -1,0 +1,7 @@
+﻿LỜI ĐỌC: “Bạn muốn xây một tòa nhà thật cao. Nhưng mới đến tầng ba, bạn đã hết sức bê vật liệu lên rồi! Chẳng lẽ cứ leo cầu thang mãi?”
+LỜI ĐỌC: “Thông minh như bạn, sẽ dùng dây và một bánh xe nhỏ để kéo vật liệu lên. Bạn không cần leo nữa. Nhưng kéo cao như thế này vẫn khá tốn sức.”
+LỜI ĐỌC: “Bạn dựng một bộ khung thật cao bên cạnh công trình, rồi đưa cơ cấu kéo lên trên đó. Nhưng hàng hóa chỉ được nâng thẳng lên. Làm sao đưa chúng sang phía tòa nhà?”
+LỜI ĐỌC: “Thông minh như bạn, sẽ bổ sung một cánh tay vươn dài phía trên công trình. Bạn đặt thêm đối trọng ở phía sau để hỗ trợ cân bằng mômen, rồi cho điểm treo hàng di chuyển dọc theo cánh tay.”
+LỜI ĐỌC: “Với bộ óc thiên tài của mình, bạn dùng động cơ để quay một tang cuốn dây. Giờ đây, chỉ cần điều khiển máy, vật liệu đã có thể được nâng lên mà không cần bạn kéo bằng tay.”
+LỜI ĐỌC: “Bạn nâng vật liệu lên cao, đưa chúng đến đúng vị trí rồi hạ xuống tầng cần xây. Từ đây, những tầng mới có thể được xây dựng thuận tiện hơn rất nhiều.”
+LỜI ĐỌC: “Vậy là chỉ vì quá lười bê vật liệu lên từng tầng, bạn đã tạo ra một cánh tay khổng lồ giúp con người xây dựng những công trình cao hơn. Chúc mừng! Bạn đã phát minh ra cần cẩu tháp!”

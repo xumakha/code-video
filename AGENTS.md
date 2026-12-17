@@ -3,9 +3,14 @@
 Welcome! This repository is an open-source (MIT) pure-code motion graphics & YouTube explainer video studio for AI coding agents (**Google Antigravity**, **Claude Code**, **OpenAI Codex**, **Cursor**, and **Gemini CLI**).
 
 ## Local delivery
-- Export final MP4s directly to `~/Downloads/video 3d` unless the user requests another destination. On Windows this is `%USERPROFILE%\Downloads\video 3d`. Use `videoPath` from `core/render/video-path.mjs` for new exporters. Keep intermediate files under `out/`.
+- For every new video, create a separate folder under `~/Downloads/video 3d/` named after the video (e.g. `can-cau-thap/`). Save all final files for that video together there, including MP4, thumbnail, subtitles and post text, unless the user requests another destination. Set `CODE_VIDEO_DIR` to that folder for the export process and use `videoPath` from `core/render/video-path.mjs`. Keep intermediate files under `out/`.
+- When a production prompt includes a social media caption, also export a separate UTF-8 `caption.txt` in that video's folder. Copy only the caption verbatim, preserving line breaks, emojis and hashtags. Keep the existing post text and subtitle files separate.
 - Check for FFmpeg on PATH. On this Windows setup it is also available in `%ProgramFiles%\ClipClip\Tools\FFmpeg`.
 - Keep voice samples, credentials, local models and full production prompts off GitHub.
+
+- New narrated videos use the user-provided 123.mp3 kept locally at `~/.code-video/background.mp3`. Use `preferred_bed` from `core/audio/background.py` for custom mixes or the default film builder. Keep it quiet under speech. Honor explicit alternate music or silence. Keep this music off GitHub.
+- Default Vietnamese productions use the local Tuấn Anh voice and Montserrat from `valley-ta`.
+- For future Vietnamese videos, aim for a lively narration pace about 1.25x the delivered co-may-mot-lan episode (roughly 1.075x raw Tuấn Anh audio for ordinary lines). Preserve pitch and music tempo, and sync subtitles and animation to the final speech.
 
 ## Key Entry Points
 - **Main Skill Workflow**: [`skills/explainer-video/SKILL.md`](skills/explainer-video/SKILL.md)

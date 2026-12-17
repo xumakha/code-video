@@ -16,6 +16,7 @@ import tempfile
 import wave
 import numpy as np
 from scipy import signal
+from background import preferred_bed
 from synth_audio import SR, synth_bgm, synth_sfx, write_wav_stereo
 
 
@@ -57,7 +58,7 @@ def compute_ducking_envelope(voice: np.ndarray, total_n: int, duck_db: float = -
 def build_master_mix(
     duration: float,
     out_wav: str,
-    bgm_style: str = "editorial_pulse",
+    bgm_style: str = "preferred",
     bgm_gain: float = 0.28,
     events: list = None,
     voice_path: str = None,
@@ -74,16 +75,23 @@ def build_master_mix(
 
     # 1. Procedural BGM + sidechain ducking
     if bgm_style and bgm_style != "none":
-        bgm = synth_bgm(bgm_style, duration) * bgm_gain
+        bgm = None
         if voice_arr is not None:
             shifted_voice = np.zeros((total_n, 2), dtype=np.float64)
             v_start = int(voice_offset * SR)
             v_copy = min(len(voice_arr), total_n - v_start)
             if v_copy > 0:
                 shifted_voice[v_start : v_start + v_copy] = voice_arr[:v_copy]
-            duck = compute_ducking_envelope(shifted_voice, total_n, duck_db=-9.0)
-            bgm *= duck[:, None]
+            if bgm_style == "preferred":
+                bgm = preferred_bed(shifted_voice, SR)
+                if bgm is not None:
+                    bgm *= bgm_gain / .28
+            if bgm is None:
+                bgm = synth_bgm("editorial_pulse" if bgm_style == "preferred" else bgm_style, duration) * bgm_gain
+                bgm *= compute_ducking_envelope(shifted_voice, total_n, duck_db=-9.0)[:, None]
             master += shifted_voice * 0.95
+        if bgm is None:
+            bgm = synth_bgm("editorial_pulse" if bgm_style == "preferred" else bgm_style, duration) * bgm_gain
         master += bgm[:total_n]
     elif voice_arr is not None:
         v_start = int(voice_offset * SR)
@@ -147,7 +155,7 @@ def build_master_mix(
 def main():
     p = argparse.ArgumentParser(description="Mix voiceover, procedural BGM, and Foley SFX to -14 LUFS WAV")
     p.add_argument("--duration", type=float, default=12.0, help="Target duration in seconds")
-    p.add_argument("--bgm", default="editorial_pulse", help="BGM style or 'none'")
+    p.add_argument("--bgm", default="preferred", help="BGM style or 'none'")
     p.add_argument("--bgm-gain", type=float, default=0.28)
     p.add_argument("--events-json", default=None, help="JSON file or inline JSON array of [{t, sfx, gain, pan}]")
     p.add_argument("--voice", default=None, help="Optional voiceover WAV/MP3 path")

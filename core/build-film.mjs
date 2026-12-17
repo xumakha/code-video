@@ -96,7 +96,8 @@ export async function buildCompleteFilm({
           "--duration",
           String(meta.duration),
           "--bgm",
-          bgmOverride || meta.bgm || "editorial_pulse",
+          bgmOverride || (voiceWav && fs.existsSync(process.env.CODE_VIDEO_MUSIC || path.join(os.homedir(), ".code-video", "background.mp3"))
+            ? "preferred" : meta.bgm || "editorial_pulse"),
           "--events-json",
           eventsPath,
           "--out",

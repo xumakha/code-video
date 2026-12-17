@@ -1,0 +1,38 @@
+LỜI ĐỌC: “Ở thị trấn này, có một cỗ máy sửa được bất cứ món đồ hỏng nào.”
+LỜI ĐỌC: “Nhưng mỗi người chỉ được sử dụng nó đúng một lần trong đời.”
+LỜI ĐỌC: “Dù có giàu đến đâu, bạn cũng không thể mua thêm lượt.”
+LỜI ĐỌC: “Nam đã giữ lượt của mình suốt nhiều năm.”
+LỜI ĐỌC: “Cậu muốn sửa chiếc hộp nhạc bà để lại.”
+LỜI ĐỌC: “Hồi còn nhỏ, mỗi tối Nam đều nghe giai điệu này trước khi ngủ.”
+LỜI ĐỌC: “Nhưng hôm nay, dù vặn mãi, nó vẫn im lặng.”
+LỜI ĐỌC: “Trên đường tới quảng trường, Nam gặp một ông bán bánh mì.”
+LỜI ĐỌC: “Chiếc xe đẩy của ông vừa hỏng trục bánh.”
+LỜI ĐỌC: “Cả giỏ bánh vẫn còn nguyên, nhưng ông không thể mang chúng đi bán được nữa.”
+LỜI ĐỌC: “Nam chỉ về cỗ máy.”
+LỜI ĐỌC: “Sao ông không mang xe tới đó sửa ạ?”
+LỜI ĐỌC: “Ông Hòa lặng lẽ lấy ra một tấm thẻ màu xám.”
+LỜI ĐỌC: “Nhiều năm trước, ông đã dùng lượt duy nhất để sửa chiếc đồng hồ của vợ.”
+LỜI ĐỌC: “Còn bây giờ, chiếc xe này là kế sinh nhai của ông.”
+LỜI ĐỌC: “Nam nhìn chiếc hộp nhạc.”
+LỜI ĐỌC: “Chỉ cần vài giây, cậu sẽ được nghe lại giai điệu quen thuộc.”
+LỜI ĐỌC: “Nhưng rồi, cậu nhìn ông lão đang lo lắng bên giỏ bánh.”
+LỜI ĐỌC: “Nam cất hộp nhạc vào túi và nói:”
+LỜI ĐỌC: “Ông cứ dùng lượt của cháu đi.”
+LỜI ĐỌC: “Hai ông cháu đưa chiếc xe tới cỗ máy.”
+LỜI ĐỌC: “Nam đặt thẻ vào khe, tự tay bấm nút.”
+LỜI ĐỌC: “Một lát sau, chiếc xe đã nguyên vẹn.”
+LỜI ĐỌC: “Còn tấm thẻ xanh của Nam đã chuyển thành màu xám.”
+LỜI ĐỌC: “Lượt duy nhất của cậu không còn nữa.”
+LỜI ĐỌC: “Nam định ra về.”
+LỜI ĐỌC: “Nhưng ông Hòa để ý thấy chiếc hộp nhạc ló ra khỏi túi.”
+LỜI ĐỌC: “Cháu đưa ông xem một chút được không?”
+LỜI ĐỌC: “Hóa ra, trước khi bán bánh mì, ông từng là thợ sửa đồng hồ suốt hơn ba mươi năm.”
+LỜI ĐỌC: “Ông mang hộp nhạc tới bàn làm việc.”
+LỜI ĐỌC: “Sau một lúc chỉnh lại bộ phận bên trong, ông đặt nó trước mặt Nam.”
+LỜI ĐỌC: “Cậu thử vặn tay quay.”
+LỜI ĐỌC: “Lần này, chú chim nhỏ bắt đầu xoay.”
+LỜI ĐỌC: “Và giai điệu của bà lại vang lên.”
+LỜI ĐỌC: “Sáng hôm sau, ông Hòa lại đẩy xe bánh mì qua quảng trường.”
+LỜI ĐỌC: “Còn Nam ngồi bên cửa sổ, nghe hộp nhạc của bà.”
+LỜI ĐỌC: “Cậu đã mất lượt duy nhất của mình.”
+LỜI ĐỌC: “Nhưng chẳng mất đi điều quý giá nào cả.”
