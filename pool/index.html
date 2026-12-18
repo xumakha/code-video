@@ -1,0 +1,79 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><title>Vị khách đến trước</title>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script><body>
+<script type="module">
+import * as T from 'three';
+import {RoundedBoxGeometry} from '/node_modules/three/examples/jsm/geometries/RoundedBoxGeometry.js';
+import {ExplainerStage} from '/core/runtime/stage.js';
+import {createRng,smoothstep as S,lerp as L} from '/core/runtime/motion.js';
+const faceVN=await new FontFace('Montserrat','url(/valley-ta/Montserrat-Black.ttf)',{weight:'900'}).load();
+document.fonts.add(faceVN);
+await document.fonts.ready;
+if(!document.fonts.check('900 58px Montserrat','ĐÀO MỘT HỐ ĐỂ NGHỈ HÈ?!'))throw Error('Montserrat');
+const {cuts,subs,shots,events,hits}=await (await fetch('/pool/timing.json')).json();
+const st=new ExplainerStage({id:'pool',title:document.title,duration:cuts.at(-1),fps:30,bg:'#a8ddf1'});
+st.minimalHud=true;
+const P=st.isPortrait,W=st.W,H=st.H,g=st.ctx,Q=new URLSearchParams(location.search),thumb=Q.has('thumb');
+const R=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+R.setSize(P?720:1280,P?1280:720,false);
+R.shadowMap.enabled=true;R.shadowMap.type=T.PCFShadowMap;
+function text(s,y,size,color,maxWidth){
+ st.drawText(s,W/2,y,{family:'Montserrat',weight:900,size,align:'center',baseline:'middle',color,strokeColor:'#17212a',strokeWidth:size*.125,shadowColor:'#0007',shadowBlur:5,maxWidth,role:'caption'})}
+const {min,max}=Math;function captions(t){
+ const sub=subs.find(a=>t>=a[0]&&t<a[1]);if(!sub)return;
+ const s=sub[2],words=s.split(' '),lines=[s],size=P?56:51;
+ g.font='900 '+size+'px Montserrat';const w=P?st.safe.w-43:W*.7;
+ if(g.measureText(s).width>w){let k=1;for(let i=1;i<words.length;i++)if(max(g.measureText(words.slice(0,i).join(' ')).width,g.measureText(words.slice(i).join(' ')).width)<max(g.measureText(words.slice(0,k).join(' ')).width,g.measureText(words.slice(k).join(' ')).width))k=i;
+ lines.splice(0,1,words.slice(0,k).join(' '),words.slice(k).join(' '))}
+ lines.forEach((a,j)=>text(a,min(H*.811,st.safe.bottom-35)+(j-lines.length+1)*size*1.29,size,'#fffef6',w))}
+
+const {frames,checks,thumb:cover,items,meshes,initial,dyn,screens,pause}=await(await fetch('/out/pool/scene.json')).json()
+const world=new T.Scene(),cam=new T.PerspectiveCamera(45,W/H,.022,205)
+cam.up.set(0,0,1)
+world.background=new T.Color(0x8cdbff);world.fog=new T.Fog(0x8cdbff,39,91)
+const sun=new T.DirectionalLight(0xffefd9,2.27)
+sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-.000055
+world.add(new T.HemisphereLight(0xfffaff,0xffedd3,1.51),sun,sun.target)
+world.children[0].position.set(0,0,1)
+const groups=meshes.map(([c,v,f])=>{
+ const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(v.flat(),3));geo.setIndex(f.flat());geo.computeVertexNormals()
+ const a=new T.InstancedMesh(geo,new T.MeshLambertMaterial({color:c,flatShading:true,side:T.DoubleSide}),items.filter(b=>b[1]===meshes.findIndex(j=>j[1]===v)).length)
+ a.frustumCulled=false;a.castShadow=a.receiveShadow=true
+ if(c===0x34c9e9){Object.assign(a.material,{transparent:true,opacity:.645,depthWrite:false,side:T.FrontSide});a.castShadow=false;a.renderOrder=2}
+ world.add(a);return a})
+const nodes=[]
+function apply(m,[x,y,z,a,b,c,w,h,d]){m.position.set(x,y,z);m.rotation.set(a,b,c,'ZYX');m.scale.set(w,h,d);m.visible=w*h*d!==0}
+const root=new T.Group()
+items.forEach(([j,k],i)=>{const m=new T.Object3D();apply(m,initial[i]);(j<0?root:nodes[j]).add(m);nodes.push(m);if(k>=0)m.out=groups[k]})
+
+world.add(root)
+const textures=[],planes=[]
+let prev=[]
+let late=false;function paint([[a,b,l],i,states],t,photo=false) {
+ for(const [j] of prev)apply(nodes[j],initial[j])
+ for(const [j,s] of states)apply(nodes[j],s)
+ prev=states
+ root.updateMatrixWorld(true)
+ for(const m of groups)m.count=0
+ root.traverseVisible(n=>{const m=n.out;if(m)m.setMatrixAt(m.count++,n.matrixWorld)})
+ for(const m of groups)m.instanceMatrix.needsUpdate=true
+ cam.position.set(...a);cam.lookAt(...b);cam.fov=2*Math.atan((P||photo?18:12)/l)*180/Math.PI;cam.updateProjectionMatrix()
+ sun.target.position.set(...b);sun.position.copy(sun.target.position).add(new T.Vector3(late?68:-42,-58,71))
+ const r=Math.max(.705,cam.position.distanceTo(sun.target.position)*39/l)
+ sun.shadow.normalBias=.00089*r
+ Object.assign(sun.shadow.camera,{left:-r,right:r,top:r,bottom:-r,near:.1,far:183});sun.shadow.camera.updateProjectionMatrix()
+ R.render(world,cam)
+}
+st.start(t=>{
+ const f=thumb?cover:frames[Math.min(frames.length-1,Math.round(t*30))]
+ const i=f[1]
+ late=!thumb&&((i===7&&t>events[5].words[5])||i===8||(i===13&&t>events[10].words[9]))
+ sun.color.setHex(late?0xffc180:0xfff2db)
+ sun.intensity=late?1.85:2.18
+ world.children[0].intensity=1.68
+ paint(f,t)
+ g.drawImage(R.domElement,0,0,W,H)
+ if(thumb){text('ĐÀO MỘT HỐ',556,96,'white',716);text('ĐỂ NGHỈ HÈ?!',665,92,'#ffb532',718);return}
+ const grad=g.createLinearGradient(0,.67*H,0,H);grad.addColorStop(0,'#10203500');grad.addColorStop(1,'#1020356e');g.fillStyle=grad;g.fillRect(0,0,W,H)
+ captions(t)
+})
+</script></body></html>

@@ -1,0 +1,20 @@
+LỜI ĐỌC: “Hành khách đầu tiên của bạn vừa bị treo ngược.”
+LỜI ĐỌC: “Ấy thế mà dưới đất, có đứa vẫn đòi chơi thêm lượt nữa.”
+LỜI ĐỌC: “Chuyện là bạn muốn lên tháp ngắm toàn cảnh hội chợ.”
+LỜI ĐỌC: “Tháp có một trăm bậc. Leo đến bậc thứ ba, bạn thấy… cảnh ở đây cũng đẹp.”
+LỜI ĐỌC: “Một chiếc xe kem lăn qua. Bạn để ý chấm đỏ trên vành bánh xe.”
+LỜI ĐỌC: “Chỉ nửa vòng thôi, nó đã từ sát đất lên tận trên cùng.”
+LỜI ĐỌC: “Thông minh như bạn, sẽ cho cái ghế đi nhờ!”
+LỜI ĐỌC: “Bạn gắn chặt ghế vào vành một bánh xe cũ, thắt đai cho gấu bông rồi đặt quả bóng đỏ lên khay.”
+LỜI ĐỌC: “Bánh xe quay đến đâu, ghế nghiêng đến đấy. Bóng lăn thẳng đến chân Mực.”
+LỜI ĐỌC: “Gấu còn đang treo ngược, Mực đã đẩy bóng về tận chân bạn.”
+LỜI ĐỌC: “Bạn móc ngón tay vào cái khoen trên đầu gấu.”
+LỜI ĐỌC: “Ơ, khoan đã. Bạn đưa tay đi một vòng, mà chân gấu vẫn chúc xuống đất.”
+LỜI ĐỌC: “Bạn thử treo ghế lên một trục ngang để ghế tự xoay.”
+LỜI ĐỌC: “Trọng tâm của cả ghế lẫn gấu nằm dưới trục. Hễ ghế nghiêng, trọng lực lại kéo nó về.”
+LỜI ĐỌC: “Gấu lên đến đỉnh. Quả bóng vẫn nằm trên khay.”
+LỜI ĐỌC: “Có vẻ như… một khán giả không hài lòng lắm.”
+LỜI ĐỌC: “Rồi, rồi. Của mày đây!”
+LỜI ĐỌC: “Bạn dựng một bánh xe lớn, treo lên đó tám khoang ngồi.”
+LỜI ĐỌC: “Giờ thì bạn đã ngắm được cả hội chợ. Còn kỷ lục leo cầu thang của bạn… vẫn là ba bậc.”
+LỜI ĐỌC: “Chúc mừng! Bạn đã phát minh ra vòng đu quay khổng lồ!”

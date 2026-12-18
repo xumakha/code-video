@@ -1,0 +1,27 @@
+﻿from pathlib import Path
+d=Path('echoes')
+s=(d/'index.html').read_text('utf8')
+s=s.replace('if(i===0&&u>.84)','if(i===0&&u>.84)').replace('let v=i===0?u:u/.39','let v=i===0?u:u/.39').replace('if(i===0||v<1){','''if(i===0){
+ actor(girl,-.77,-.39,.81,0,3,.12*sin(t*4));actor(kid,.62,.06,-.45,0,2)
+ kid.arms[1].upper.rotation.z=1.34+.56*sin(t*9);kid.arms[0].upper.rotation.z=-1.15-.56*sin(t*9)
+ if(u>.47)kid.root.visible=false
+ wave(.57,1.06,.33,t*1.4,.63)
+ shot(0,1.1,0,4.66-.81*u,.67,.66)
+ }else if(v<1){''')
+s=s.replace('if(i===1)tag','if(i===0&&u>.47)tag("24 GIỜ SAU");if(i===1)tag')
+s=s.replace('1.21,1.17','1.21,1.17').replace('shot(.33,.51,2.29,3.64-.6*u,-.63,1.55)','shot(.33,.71,2.29,4.44-.49*u,-.37,2.21)').replace('2.69,.33','2.69,.33')
+s=s.replace('for(let j=0;j<12;j++)stone(mine','b(mine,wall,0,3.66,-1.44,4.11,1.35,1.31);for(let j=0;j<12;j++)stone(mine')
+s=s.replace('world.fog.near=dark?4.5:10;world.fog.far=dark?15:36','world.fog.near=fork.visible||maze.visible?11:dark?4.5:10;world.fog.far=dark?22:36')
+s=s.replace('fill.intensity=dark?1.28','fill.intensity=maze.visible||fork.visible?1.96:dark?1.28')
+s=s.replace('shot(0,0,0,3.55+1.39*s,-1.23+2*u,10.42-2.67*s)','shot(-1.24,0,0,3.16,-.77+1.41*u,11.64-1.27*s,28)')
+s=s.replace('if(thumb){actor(girl','if(thumb){chief.root.visible=false;actor(girl').replace('shot(-.31,1.84,.44,5.92,0,.66,29)','shot(-.31,1.84,.44,5.64,0,.66,29)')
+s=s.replace('i===29','i===29').replace('groupWalk(1.51-u*1.44,true);shot(0,1.36,-.55,5.61-u,.62,.89)','groupWalk(1.48-u*1.44,true);men[0].root.visible=men[1].root.visible=false;shot(0,1.26,-.55,6.61-u,.32,1.06)')
+s=s.replace('pebble=stone(girl.arms[1]','pebble=stone(girl.arms[0]').replace('hand(girl,1,-.45,1.046,-.16-.26*strike)','hand(girl,0,-.13,1.09,.05-.32*strike)').replace('wave(-.44,1.06,-.23','wave(-.13,1.09,-.19')
+s=s.replace('shot(-.41,1.14,-.02,3.52-.72*u,1.52,.57)','shot(-.38,1.13,-.02,ask?2.39-.23*u:3.22-.69*u,ask?1.56:1.23,.48)')
+s=s.replace('shot(0,1.12,z,i===8?6.07-2.26*u:4.63,.46*sin(u*3),i===19?1.89:.5)','shot(0,1.12,z,i===8?6.07-2.26*u:4.63,.46*sin(u*3),i===19?1.04:.5)')
+s=s.replace('actor(kid,0,-1.63,.31,0,0,0,.75)','actor(kid,0,-1.63,.31,0,0,0,.635)').replace('a.upper.rotation.x=-.91','{a.upper.rotation.x=-.91;kid.legs[k].thigh.rotation.x=-1.28;kid.legs[k].shin.rotation.x=1.37;kid.trunk.position.y=.24}')
+s=s.replace('actor(guard,x,1.8','actor(guard,x,1.8').replace('i===45?-2.44+3.22*(u-.5)','i===45?-1.78+1.9*(u-.5)')
+s=s.replace('if(i===46||i===48)wave','if(i===48){guard.root.position.x+=1.53*e(.48,1);guard.legs.forEach(({thigh},k)=>thigh.rotation.x=(k?1:-1)*.57*sin(t*10)*e(.4,.6))}if(i===46||i===48)wave')
+s=s.replace('shot(0,1.43,-.53','shot(0,1.43,-.53')
+(d/'index.html').write_text(s,'utf8')
+

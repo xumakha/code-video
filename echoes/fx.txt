@@ -1,0 +1,38 @@
+﻿info=json.loads(Path('echoes/timing.json').read_text('utf8'))
+time=np.arange(len(v))/sr
+def sec(t):return np.interp(t,shots,np.arange(len(shots)))
+music*=np.interp(time,[0,at(5),at(13.9),at(14),at(17),at(25),at(27),at(30),at(33),at(40),at(41),at(45),at(46),at(49)],[.91,.83,.49,.06,.46,.26,.03,.21,0,0,.83,.79,.17,.04])[:,None]
+for k,group in enumerate(info['hits']):
+ for j,start in enumerate(group):
+  q=sec(start)
+  hit(q,(315 if k%2 else 503)+j*4,.139 if k%2 else .253,True, .35 if k%2 else -.25)
+  hit(sec(start+.073),185,.029 if k%2 else .046)
+for q in [1.28,1.69,14.74,14.81,14.92]:
+ hit(q,1440,.056,True);chime(q,2490)
+for q in [1.31,1.72]:
+ hit(q,115,.16);hit(q+.022,227,.09,True)
+for start,end,step in [(15.39,16,.272),(17,20.33,.299),(29,29.74,.224),(44,44.91,.25),(45.56,46.25,.353)]:
+ for j,a in enumerate(np.arange(at(start),at(end),step)):
+  hit(sec(a),124+j%3*9,.043,False,.21*(-1)**j)
+for q,rate in [(15,1680),(25,3000),(27,95),(42,136),(44,210),(23,433)]:
+ dt=at(q+1)-at(q)
+ y=clock(dt)
+ add(q,noise(y,rate*.39,rate*2.9)*env(y,dt,.11,.57),.047 if q!=27 else .115)
+for q in [27,42]:
+ for j in range(16):hit(q+.023*j,randfreq:=rng.uniform(93,328),.092,False,rng.uniform(-.6,.6))
+for q in [12.1,12.46,12.82]:hit(q,815,.042)
+for q in [5,20.69,26.77,32.68]:
+ x=clock(1.13);add(q,np.sin(2*np.pi*(97*x-27*x*x))*np.exp(-3*x)*env(x,1.13),.087)
+for k in [16,28,48]:
+ e=info['events'][k];a,b=round(e['start']*sr),round(e['end']*sr)
+ for j in range(1,5):
+  p0=a+round(.106*sr*j)
+  fx[p0:p0+b-a]+=v[a:b,None]*(.37 if k!=16 else .18)*.65**j*np.array([1,.88] if j%2 else [.88,1])
+for q in [46.42,48.23]:
+ x=clock(1.79);w=noise(x,320,1750)*1.4
+ for j in range(22):
+  f=rng.uniform(165,512);a=rng.uniform(0,.61)
+  phase=2*np.pi*np.cumsum(f*(1+.17*np.sin(x*4+a)+.01*np.sin(x*39+j)))/sr
+  w+=np.sin(phase)*env(x-a,1.08,.22,.56)
+ add(q,w*env(x,1.79,.35,.49),.062)
+

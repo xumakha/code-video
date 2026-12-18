@@ -11,8 +11,8 @@ p=Path('out/town')
 sr,v=wavfile.read(p/'narration.wav')
 assert sr==48000
 v=v.astype('float32')/32768
-music=preferred_bed(v,sr)
-if music is None:raise FileNotFoundError('Set CODE_VIDEO_MUSIC or install ~/.code-video/background.mp3')
+music=preferred_bed(v,sr,path=Path.home()/".code-video/nubmers.mp3")
+if music is None:raise FileNotFoundError('Install ~/.code-video/nubmers.mp3 for this series')
 fx=np.zeros_like(music)
 rng=np.random.default_rng(73027)
 shots=json.loads(Path('town/timing.json').read_text())['shots']

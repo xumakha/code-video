@@ -1,0 +1,32 @@
+"""Run from repository root after export."""
+from pathlib import Path
+import json,subprocess as sp,re,os
+import numpy as np
+from PIL import Image
+d=Path(os.environ.get('CODE_VIDEO_DIR',Path.home()/'Downloads/video 3d'))/'nguoi-hung-bat-tu'
+f=d/'nguoi-hung-bat-tu.mp4'
+for x in d.iterdir():print(x.name,x.stat().st_size)
+for name,target in [('caption.txt',d/'caption.txt'),('post.txt',f.with_suffix('.txt'))]:
+ assert target.read_bytes()==(Path('hero')/name).read_bytes()
+subs=f.with_suffix('.srt').read_text(encoding='utf8').strip().split('\n\n')
+script=re.findall('LỜI ĐỌC: “(.*?)”',Path('hero/narration.txt').read_text(encoding='utf8'))
+assert ' '.join(s.splitlines()[-1] for s in subs)==' '.join(script)
+assert Image.open(f.with_suffix('.png')).size==(720,1280)
+v,a=json.loads(sp.check_output(['ffprobe','-v','error','-show_streams','-of','json',str(f)]))['streams']
+print(len(subs),v['width'],v['height'],v['avg_frame_rate'],v['duration'],a['duration'],a['channels'])
+assert (v['width'],v['height'],v['avg_frame_rate'],v['codec_name'],a['codec_name'])==(720,1280,'30/1','h264','aac')
+data=json.loads(Path('hero/timing.json').read_text(encoding='utf8'))
+assert 3.4<=float(v['duration'])-data['events'][-1]['end']<=3.55
+assert float(v['duration'])<=175 and abs(float(a['duration'])-float(v['duration']))<.05
+r=sp.run(['ffmpeg','-v','info','-xerror','-i',str(f),'-vf','blackdetect=d=0.01','-f','null','-'],stderr=sp.PIPE,check=True)
+assert b'black_start:' not in r.stderr
+samples=np.frombuffer(sp.check_output(['ffmpeg','-v','error','-i',str(f),'-ar','24000','-ac','1','-f','f32le','-']),dtype='<f4')
+def rms(a,b):
+ s=samples[round(a*24000):round(b*24000)]
+ return round(float(20*np.log10(np.sqrt(np.mean(s*s)))),2)
+levels=[rms(e['start'],e['end']) for e in data['events']]
+print('levels',min(levels),max(levels))
+assert min(levels)>-35
+frames=[round(30*(a+(b-a)*.55)) for a,b in zip(data['shots'],data['shots'][1:])]
+seq='+'.join('eq(n,'+str(x)+')' for x in frames)
+sp.run(['ffmpeg','-v','error','-y','-i',str(f),'-vf',"select='"+seq+"',scale=144:256,tile=10x6",'-frames:v','1','out/hero/final.png'],check=True)

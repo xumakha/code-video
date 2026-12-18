@@ -1,0 +1,29 @@
+﻿Bạn muốn dùng con sông này để thắp sáng cả ngôi làng.
+Bạn đặt một guồng nước giữa dòng, rồi nối trục của nó với máy phát điện.
+Guồng quay. Đèn sáng.
+Nhưng chỉ được vài căn nhà. Ở đoạn sông này, nước chảy quá chậm.
+Làm sao lấy được nhiều năng lượng hơn từ cùng một lượng nước?
+Bạn để ý, nước đổ từ càng cao xuống thì càng có thể làm được nhiều việc.
+Nhưng ở đây làm gì có thác nước?
+Vậy thì bạn tự tạo ra độ chênh cao.
+Bạn chọn một đoạn thung lũng hẹp, xây một bức đập chắn ngang sông.
+Nước dâng lên phía sau đập, tạo thành một hồ chứa.
+Bây giờ, mặt hồ đã cao hơn hẳn mặt sông phía dưới.
+Nhưng nước nằm yên trong hồ thì chẳng làm quay được gì cả.
+Bạn mở một cửa lấy nước, rồi dẫn nước theo đường ống xuống chân đập.
+Nếu cứ để nước phóng thẳng ra sông, bạn lại bỏ phí phần năng lượng vừa tích được.
+Vì thế, bạn đặt một tua bin ở cuối đường ống.
+Nước đi qua các cánh, làm quay tua bin, rồi theo đường thoát trở lại dòng sông.
+Bạn nối trục tua bin với máy phát điện.
+Trục quay kéo nam châm quay theo, làm từ trường xuyên qua các cuộn dây liên tục thay đổi.
+Nhờ vậy, hai đầu cuộn dây xuất hiện điện áp.
+Bạn nối máy phát với đường dây đưa điện về làng.
+Lần này, cả làng đã sáng đèn.
+Nhưng ban đêm, phần lớn các nhà đều tắt đèn. Chẳng lẽ bạn vẫn xả từng ấy nước?
+Bạn lắp bộ điều tốc để điều chỉnh lượng nước đi qua tua bin.
+Khi cần ít điện, các cánh hướng nước khép bớt lại. Phần nước chưa dùng được giữ trong hồ.
+Thế còn khi mưa lớn, hồ đã đầy mà nước vẫn tiếp tục đổ về?
+Tua bin chỉ cho một lượng nước nhất định đi qua.
+Bạn làm thêm một đường riêng cho nước dư chảy xuống hạ lưu, gọi là tràn xả lũ.
+Giờ thì nước có hai đường đi. Một đường qua tua bin để phát điện. Một đường để xả phần nước dư.
+Chúc mừng! Bạn đã phát minh ra đập thủy điện!

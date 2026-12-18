@@ -1,0 +1,8 @@
+def rms(y):return np.sqrt((y*y).mean())
+def db(x):return round(20*np.log10(x),2)
+speech=np.repeat(np.sqrt(np.mean(v.reshape(-1,1600)**2,axis=1))>.032,1600)
+print('dB RMS during speech, music relative to voice:',db(rms(music[speech])/rms(v[speech])),'FX:',db(rms(fx[speech])/rms(v[speech])))
+mix=v[:,None]+fx+music
+assert np.isfinite(mix).all()
+wavfile.write(p/'score.wav',sr,mix.astype('float32'))
+subprocess.run(['ffmpeg','-v','error','-y','-i',str(p/'score.wav'),'-af','loudnorm=I=-14:TP=-1.8:LRA=9','-ar',str(sr),'-ac','2','-c:a','pcm_s24le',str(p/'mix.wav')],check=True)

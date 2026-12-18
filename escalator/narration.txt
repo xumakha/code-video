@@ -1,0 +1,35 @@
+﻿Bạn vừa mở một tiệm bánh trên tầng hai. Bánh thì bán rất chạy. Còn người phải chạy, là bạn.
+Mỗi lần khách mua xong, bạn lại xuống tầng một lấy thêm bánh.
+Đến chuyến thứ mười, bạn nhìn cái cầu thang và tự hỏi.
+Nếu mình đã phải đứng trên bậc thang, sao không bắt luôn cái bậc đưa mình lên?
+Bạn thử căng một dải băng từ tầng dưới lên tầng trên, rồi cho nó chạy.
+Để thử máy, bạn đặt lên đó một chiếc xe đồ chơi chở bánh.
+Băng đi lên. Xe đi xuống.
+Có vẻ như hôm nay, bánh không muốn đi làm.
+Bạn cần một chỗ đứng bằng phẳng, kể cả khi đang di chuyển lên dốc.
+Thế là bạn thay dải băng bằng một dãy bậc, rồi nối chúng vào hai sợi xích ở hai bên.
+Phía trên, một động cơ làm quay trục có gắn hai bánh xích.
+Hai sợi xích cùng chuyển động, kéo cả dãy bậc đi lên.
+Nhưng làm sao để mặt bậc không chúi theo đường dốc?
+Nhìn sát vào bên hông một bậc nhé.
+Bên dưới có hai bộ bánh xe. Mỗi bộ lăn trên một đường ray riêng.
+Một bộ đi cùng xích kéo. Bộ còn lại giữ cho bậc không xoay tự do.
+Bạn uốn hai đường ray sao cho khi một đầu bậc được nâng lên, đầu kia cũng được nâng lên vừa đủ.
+Vậy là mặt bậc vẫn nằm ngang, dù cả dãy đang leo dốc.
+Chiếc xe chở bánh cuối cùng cũng chịu lên lầu.
+Nhưng vừa tới đỉnh, bạn lại gặp một vấn đề.
+Cứ mỗi giây lại có thêm một bậc đi tới. Bạn định chất đống chúng ở đâu?
+Hay là, cho chúng đi xuống bằng một lối khác?
+Gần đến tầng trên, bạn cho đường ray chuyển dần sang đoạn nằm ngang.
+Các bậc phía sau lần lượt bắt kịp độ cao của bậc phía trước, tạo thành một mặt phẳng.
+Chiếc xe lăn lên sàn. Còn cái bậc vừa chở nó thì biến mất.
+Thật ra, nó vừa vòng qua bánh xích, lật úp và chạy ngược về bên dưới.
+Nhớ cái bậc màu vàng này nhé!
+Nó đi hết gầm cầu thang, vòng lên ở tầng dưới, rồi lại tiếp tục chuyến đi.
+Bạn lắp thêm tay vịn chạy cùng tốc độ với bậc thang.
+Ở hai đầu, những chiếc răng lược ăn khớp với các rãnh trên mặt bậc để thu hẹp khe hở.
+Sau khi lắp phanh, nút dừng khẩn cấp và kiểm tra an toàn, bạn mở cửa đón khách.
+Giờ thì lên tầng hai chẳng tốn một giọt mồ hôi nào.
+Chỉ có điều, bạn vẫn phải đi bộ xuống lấy bánh.
+Thôi được rồi. Lắp thêm một cái chạy chiều ngược lại!
+Chúc mừng! Bạn đã phát minh ra thang cuốn!

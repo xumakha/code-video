@@ -8,11 +8,18 @@ Welcome! This repository is an open-source (MIT) pure-code motion graphics & You
 - Check for FFmpeg on PATH. On this Windows setup it is also available in `%ProgramFiles%\ClipClip\Tools\FFmpeg`.
 - Keep voice samples, credentials, local models and full production prompts off GitHub.
 
-- New narrated videos use the user-provided 123.mp3 kept locally at `~/.code-video/background.mp3`. Use `preferred_bed` from `core/audio/background.py` for custom mixes or the default film builder. Keep it quiet under speech. Honor explicit alternate music or silence. Keep this music off GitHub.
+- Outside the town series, new narrated videos use the user-provided 123.mp3 kept locally at `~/.code-video/background.mp3`. Use `preferred_bed` from `core/audio/background.py` for custom mixes or the default film builder. Keep it quiet under speech. Honor explicit alternate music or silence. Keep this music off GitHub.
 - Default Vietnamese productions use the local Tuấn Anh voice and Montserrat from `valley-ta`.
-- For future Vietnamese videos, aim for a lively narration pace about 1.25x the delivered co-may-mot-lan episode (roughly 1.075x raw Tuấn Anh audio for ordinary lines). Preserve pitch and music tempo, and sync subtitles and animation to the final speech.
+- For Vietnamese videos outside the invention series, aim for a lively narration pace about 1.25x the delivered co-may-mot-lan episode (roughly 1.075x raw Tuấn Anh audio for ordinary lines). Preserve pitch and music tempo, and sync subtitles and animation to the final speech.
+
+## Bạn đã phát minh ra | Story and pacing
+- Start with a specific everyday problem and let viewers see why it matters. Use second person (bạn).
+- Show what you notice, ask a natural question, try a simple idea, show the result and let its limitation motivate the next change. Introduce each component only when it solves a visible problem. Return to the original situation to show the improvement.
+- Leave out unrelated subplots, unnecessary characters, forced jokes and lists of technical features.
+- Keep the pace relaxed. Start near 1.0x raw Tuấn Anh, allow natural short pauses, and give questions and visual results time to register. Simplify the script before speeding up narration.
 
 ## Future episodes of “Ở thị trấn này”
+- Use the user-provided `~/.code-video/nubmers.mp3` for this series. Pass it explicitly to `preferred_bed` via `path`, or set `CODE_VIDEO_MUSIC` only for this export. Duck under speech. Never fall back to 123.mp3 for this series. Keep both tracks local.
 - Keep the finished YouTube Shorts video strictly under 3 minutes. Verify the exported MP4 duration.
 - When time is tight, speed up speech or animation as needed before cutting story details. Keep dialogue intelligible, preserve key reactions and a complete ending, and keep subtitles and sound in sync.
 

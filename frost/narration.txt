@@ -1,0 +1,17 @@
+LỜI ĐỌC: “Bạn muốn ăn rau tươi giữa mùa đông.”
+LỜI ĐỌC: “Nhưng vừa ra vườn, những cây rau của bạn đã rũ xuống vì lạnh.”
+LỜI ĐỌC: “Chẳng lẽ lại phải chờ đến tận mùa xuân?”
+LỜI ĐỌC: “Thông minh như bạn, sẽ dựng một căn nhà gỗ để chắn gió lạnh.”
+LỜI ĐỌC: “Nhưng khi đóng kín cửa lại, những cây rau bên trong chẳng còn đủ ánh sáng để phát triển.”
+LỜI ĐỌC: “Rồi bạn nhận ra, chỉ cần dùng vật liệu trong suốt thay cho những tấm ván gỗ.”
+LỜI ĐỌC: “Ánh nắng vẫn có thể đi vào, mà gió lạnh lại khó lùa qua.”
+LỜI ĐỌC: “Thế là bạn dựng hẳn một bộ khung lớn trên khu vườn.”
+LỜI ĐỌC: “Lắp những tấm trong suốt lên cả mái lẫn các bức tường, rồi chừa một lối đi để chăm sóc cây.”
+LỜI ĐỌC: “Ánh nắng đi qua lớp vách, làm ấm đất và cây trồng.”
+LỜI ĐỌC: “Không khí bên trong cũng được làm ấm.”
+LỜI ĐỌC: “Lớp vỏ kín giúp hạn chế gió lạnh và giảm lượng nhiệt thất thoát ra ngoài.”
+LỜI ĐỌC: “Khi trời quá nóng, bạn mở một ô thông gió trên mái.”
+LỜI ĐỌC: “Nếu đêm quá rét, bạn vẫn có thể cần thêm nguồn sưởi.”
+LỜI ĐỌC: “Vài tuần sau, rau bên trong đã xanh tốt hơn, dù ngoài kia vẫn còn lạnh.”
+LỜI ĐỌC: “Chúc mừng!”
+LỜI ĐỌC: “Bạn đã phát minh ra nhà kính!”
