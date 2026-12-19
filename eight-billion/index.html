@@ -1,0 +1,577 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How Much Space Would Eight Billion People Take?</title>
+  <script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script>
+</head>
+<body>
+<script type="module">
+import * as THREE from "three";
+import { ExplainerStage } from "/core/runtime/stage.js";
+import { createPhysicalWorld, PhysicalMaterials } from "/core/runtime/physical-world.js";
+import { clamp, lerp, smoothstep, createRng, TAU } from "/core/runtime/motion.js";
+
+
+const shots=[
+[0,'8 BILLION PEOPLE','HOW MUCH SPACE?'],
+[3,'1 m²','ONE PERSON'],
+[5.8,'1,000 × 1,000','PEOPLE'],
+[9.5,'1 MILLION','IN 1 km²'],
+[12.9,'100 km','ONE ROW'],
+[16.1,'80 ROWS','100 km × 80 km'],
+[18.6,'8,000 km²','8 BILLION PEOPLE'],
+[22.6,'2 m × 2 m','PER PERSON'],
+[25.1,'32,000 km²','200 km × 160 km'],
+[26.85,'STANDING ROOM','ONLY'],
+[29,'WHAT ABOUT','THE HOUSES?']
+].map(([start,title,note])=>({start,title,note}));
+const st=new ExplainerStage({id:'eight-billion',title:document.title,duration:31.6,fps:30,bg:'#040710',chapters:shots});
+st.minimalHud = new URLSearchParams(location.search).get("hud") !== "1";
+const ctx = st.ctx;
+const V = THREE.Vector3;
+const world = createPhysicalWorld("noir-maquette", { floor: false, fogDensity: 0, shadowSpan: 23 });
+const { camera, scene, renderer, sun, rim, hemi } = world;
+camera.near = 0.035;
+// A front key and a grazing blue backlight separate the two vertical faces.
+sun.color.set(0xffedd2);
+sun.position.set(-9, 36, 37);
+sun.target.position.set(0, 6, -3);
+scene.add(sun.target);
+sun.shadow.normalBias = 0.007;
+sun.shadow.bias = -0.00012;
+sun.shadow.camera.far = 110;
+sun.shadow.camera.updateProjectionMatrix();
+rim.position.set(-21, 11, -36);
+rim.color.set(0x87caff);
+hemi.color.set(0xbcd8ff);
+hemi.groundColor.set(0x584e55);
+
+function surface(w, h) {
+  const canvas = document.createElement("canvas");
+  canvas.width = w;
+  canvas.height = h;
+  return canvas.getContext("2d");
+}
+function texture(g) {
+  const map = new THREE.CanvasTexture(g.canvas);
+  map.colorSpace = THREE.SRGBColorSpace;
+  map.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
+  return map;
+}
+function gradient(g, h, stops) {
+  const fill = g.createLinearGradient(0, 0, 0, h);
+  for (const [p, c] of stops) fill.addColorStop(p, c);
+  return fill;
+}
+// Broad banks of reflected light keep the machined edges readable at city scale.
+const studio = surface(512, 256);
+studio.fillStyle = gradient(studio, 256, [
+  [0, "#f1faff"], [.25, "#82aeff"], [.41, "#fffdf0"], [.465, "#13203c"],
+  [.54, "#2f425e"], [.61, "#fff4c2"], [.75, "#4a3f45"], [1, "#191c28"]
+]);
+studio.fillRect(0, 0, 512, 256);
+for (const x of [12, 124, 264, 362]) {
+  studio.fillStyle = "#fff9ed";
+  studio.fillRect(x, 38, 46, 111);
+  studio.fillStyle = "#121b2b";
+  studio.fillRect(x + 46, 42, 20, 138);
+}
+scene.environment = texture(studio);
+scene.environment.mapping = THREE.EquirectangularReflectionMapping;
+scene.environmentIntensity = .74;
+
+// Bake the distant limb and cloud deck once. Each land/cloud lookup is a
+// warped octave sum over a seeded, wrapping lattice in spherical coordinates.
+const noiseSeed = createRng(163);
+const field = Float32Array.from({ length: 65536 }, () => noiseSeed());
+function noise(x, y) {
+  const i = Math.floor(x), j = Math.floor(y);
+  const a = i & 255, b = (i + 1) & 255, u = (j & 255) << 8, v = ((j + 1) & 255) << 8;
+  x -= i; y -= j;
+  return lerp(lerp(field[u+a], field[u+b], x), lerp(field[v+a], field[v+b], x), y);
+}
+function fbm(x, y, octaves) {
+  let sum = 0, gain = .5;
+  for (let i = 0; i < octaves; i++) {
+    sum += gain * noise(x, y);
+    const next = 1.63*x + 1.29*y + 7;
+    y = 1.63*y - 1.29*x + 28;
+    x = next;
+    gain *= .53;
+  }
+  return sum;
+}
+function planet(radius) {
+  const n = radius * 2, g = surface(n, n), pixels = g.createImageData(n, n);
+  const d = pixels.data;
+  for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
+    const x = (i + .5) / radius - 1, y = (j + .5) / radius - 1;
+    const r2 = x*x + y*y;
+    if (r2 >= 1) continue;
+    const z = Math.sqrt(1 - r2);
+    const u = 5 * Math.atan2(x, z) + 29, v = 5 * Math.asin(y) + 18;
+    const h = fbm(u, v, 8), coast = smoothstep(.59, .602, h);
+    const sunlit = smoothstep(-.15, .82, -.46*x - .9*y + .24*z);
+    const warp = fbm(u*1.35 + 22, v*1.65, 5);
+    const a = u * 1.4 + 2.3*warp, b = v * 3.4 + 2.1*warp + Math.sin(u*1.9);
+    const vapor = fbm(a, b, 8);
+    const cloud = smoothstep(.478, .70, vapor) * (.69 + .31 * noise(31*a, 22*b));
+    const surf = smoothstep(.55, .60, h), mountain = smoothstep(.6, .75, h);
+    const edge = (1-z)**2.5, rimLight = (1-z)**12, l = .037 + sunlit;
+    const insolation = l * (1 - cloud);
+    const glint = Math.exp(-24*((x+.36)**2+(y+.75)**2));
+    const white = (255*cloud + 110*rimLight + 56*glint*(1-cloud)) * l;
+    const k = (j*n + i) * 4;
+    d[k]   = lerp(7, 87 + 113*mountain, coast) * insolation + 89*edge*l + white;
+    d[k+1] = lerp(51 + 58*surf, 112 + 58*mountain, coast) * insolation + 147*edge*l + white;
+    d[k+2] = lerp(131 + 45*surf, 94 + 40*mountain, coast) * insolation + 184*edge*l + white + 18;
+    d[k+3] = 255;
+  }
+  g.putImageData(pixels, 0, 0);
+  return g.canvas;
+}
+const earth = planet(864);
+const stars = surface(2160, 2160);
+const skyRng = createRng(352);
+for (let i = 0; i < 4300; i++) {
+  const x = 2160 * skyRng(), y = 2160 * skyRng(), s = .48 + 2.3 * skyRng()**7;
+  stars.fillStyle = 'rgba(221,237,255,' + (.16 + .77*skyRng()) + ')';
+  stars.fillRect(x, y, s, s);
+  if (s > 2.56) {
+    stars.fillStyle = "#82c4ff30";
+    stars.fillRect(x - 4, y+1, 11, 1);
+    stars.fillRect(x+1, y - 4, 1, 11);
+  }
+}
+const cirrus = surface(1536, 768);
+const clouds = cirrus.createImageData(1536, 768);
+for (let y = 0; y < 768; y++) for (let x = 0; x < 1536; x++) {
+  const k = 4 * (y*1536+x), v = y/768;
+  const f = fbm(x/132, y/48 + 4*noise(x/330, y/300), 7);
+  clouds.data[k] = 241; clouds.data[k+1] = 248; clouds.data[k+2] = 255;
+  clouds.data[k+3] = 230 * smoothstep(.48,.79,f) * smoothstep(.08,.63,v) * (1-smoothstep(.77,1,v));
+}
+cirrus.putImageData(clouds, 0, 0);
+function background(t, orbit, climb) {
+  const { W, H, isPortrait: p } = st;
+  ctx.fillStyle = "#02040a";
+  ctx.fillRect(0,0,W,H);
+  ctx.drawImage(stars.canvas, -t*4, -136 + 48*climb);
+  // The limb comes into view under the roof before the match cut to orbit.
+  const horizon = orbit ? 1 : smoothstep(.52,1,climb);
+  if (horizon>0) {
+    const radius = (p ? .475 : .79)*H;
+    ctx.save();
+    ctx.translate(W*(p ? .99 : .84) + 56*Math.cos(t*.47),
+      H*(p ? .917 : 1.102) + 19*Math.sin(t*.5) + H*.76*(1-horizon));
+    ctx.rotate(-.12 + t*.014);
+    const glow = ctx.createRadialGradient(0,0,radius*.985,0,0,radius*1.07);
+    glow.addColorStop(0,"#fff");
+    glow.addColorStop(.18,"#68caffc4");
+    glow.addColorStop(.38,"#207aff4a");
+    glow.addColorStop(1,"#1b62ff00");
+    ctx.fillStyle = glow;
+    ctx.fillRect(-radius*1.1,-radius*1.1,radius*2.2,radius*2.2);
+    ctx.drawImage(earth, -radius,-radius,radius*2,radius*2);
+    ctx.restore();
+  }
+  if (!orbit) {
+    ctx.save();
+    ctx.globalAlpha = 1 - climb*.72 - .28*horizon;
+    ctx.fillStyle = gradient(ctx,H,[[0,"#020514"],[.29,"#062466"],[.54,"#1d68bf"],[.75,"#9fd3ff"],[1,"#d5e0ef"]]);
+    ctx.fillRect(0,0,W,H);
+    ctx.drawImage(cirrus.canvas, -t*13, H*(-.18+climb*.43), Math.max(W+340, H*1.8), H);
+    ctx.restore();
+  }
+}
+
+// Unit geometry has a real chamfer. UVs follow each face across the roundover.
+function ingotShape() {
+  const geo = new THREE.BoxGeometry(1,1,1,3,3,3);
+  const { position, normal, uv } = geo.attributes;
+  const edge = .445;
+  const snap = v => Math.sign(v) * (Math.abs(v) > .4 ? .5 : edge);
+  for (let i = 0; i < position.count; i++) {
+    const p = new V().fromBufferAttribute(position,i);
+    p.set(snap(p.x),snap(p.y),snap(p.z));
+    const core = p.clone().clampScalar(-edge,edge);
+    const n = p.sub(core).normalize();
+    core.addScaledVector(n,.051);
+    position.setXYZ(i,...core);
+    normal.setXYZ(i,...n);
+    uv.setXY(i,.5 + snap(uv.getX(i)-.5),.5 + snap(uv.getY(i)-.5));
+  }
+  return geo;
+}
+const ingot = ingotShape();
+const lots=[];
+const box = new THREE.BoxGeometry();
+function mesh(geo,material,x,y,z,parent=scene) {
+  const m = new THREE.Mesh(geo,material);
+  m.position.set(x,y,z);
+  m.castShadow = m.receiveShadow = true;
+  parent.add(m);
+  return m;
+}
+function batch(parts,mat,geo=box) {
+  const b = new THREE.InstancedMesh(geo,mat,parts.length);
+  const pose = new THREE.Object3D();
+  parts.forEach(([x,y,z,w,h,d,tint],i) => {
+    pose.position.set(x,y,z);
+    pose.scale.set(w,h,d);
+    pose.updateMatrix();
+    b.setMatrixAt(i,pose.matrix);
+    if (tint !== undefined) b.setColorAt(i,new THREE.Color(tint));
+  });
+  b.receiveShadow = b.castShadow = true;
+  scene.add(b);
+  return b;
+}
+
+// Floating city section. Sediment bands narrow to a fractured keel.
+const stone = PhysicalMaterials.stone("#929aa2");
+const steel = PhysicalMaterials.brushedMetal("#627287",.42,.4);
+const light = new THREE.MeshBasicMaterial({color:0xbbefff,toneMapped:false});
+const white = new THREE.MeshStandardMaterial({color:0xeeeadd});
+const asphalt = PhysicalMaterials.stone("#202631");
+const citySeed = createRng(581);
+const rock = surface(1024,256);
+const beds = rock.createImageData(1024,256);
+for (let y=0;y<256;y++) for (let x=0;x<1024;x++) {
+  const seam = y + 16*noise(x/135,y/46) + 4*noise(x/15,y/7);
+  const vein = 1-smoothstep(0,2.8,Math.abs(seam%37-8));
+  const f = 20+91*noise(x/40,seam/4) + citySeed()*52 + 29*Math.sin(seam*.29) + vein*74;
+  const k=(y*1024+x)*4;
+  beds.data[k]=f*1.13; beds.data[k+1]=f*.97; beds.data[k+2]=f*.85; beds.data[k+3]=255;
+}
+rock.putImageData(beds,0,0);
+const rockMap = texture(rock);
+const shale = new THREE.MeshStandardMaterial({map:rockMap,bumpMap:rockMap,bumpScale:.09,roughness:1,side:THREE.DoubleSide});
+const strata = new THREE.BufferGeometry();
+const faces = [], coords = [];
+const outline = [[-16,5],[16,5],[16,-14],[-16,-14]];
+const strataProfile = [[0,-.23],[.015,-1.1],[.069,-2.9],[.22,-4.7],[.46,-6.65],[.74,-8.3],[1,-9.5]];
+for (let side=0;side<4;side++) {
+  const [ax,az] = outline[side], [bx,bz] = outline[(side+1)%4];
+  const point = (s,layer) => {
+    const x = lerp(ax,bx,s), z = lerp(az,bz,s);
+    const [depth,y] = strataProfile[layer];
+    const rough = 4*depth*(1-depth);
+    const f = depth + rough*.22*(noise(x*2,z*3+layer)-.5);
+    return [lerp(x,5,f), y + rough*(noise(x*3+layer,z*3)-.5),lerp(z,.65,f)];
+  };
+  for(let j=0;j<80;j++) for(let k=0;k<strataProfile.length-1;k++) {
+    for (const [ds,dl] of [[0,0],[1,0],[0,1],[1,0],[1,1],[0,1]]) {
+      const s = (j+ds)/80;
+      faces.push(...point(s,k+dl));
+      coords.push(s,1-(k+dl)/(strataProfile.length-1));
+    }
+  }
+}
+strata.setAttribute("position",new THREE.Float32BufferAttribute(faces,3));
+strata.setAttribute("uv",new THREE.Float32BufferAttribute(coords,2));
+strata.computeVertexNormals();
+mesh(strata,shale,0,0,0);
+batch([[0,-.15,-4.5,32,.26,19],[0,-.012,-2.4,27,.024,8.5]],stone);
+batch([[0,-.188,5.01,32,.072,.045],[-16,-.188,-4.5,.05,.072,19],[16,-.188,-4.5,.05,.072,19]],light);
+batch([[0,-.007,3.4,32,.015,3.2],[0,-.007,-8,32,.015,2.4]],asphalt);
+const seams=[], markings=[];
+for (let i=-27;i<=27;i++) seams.push([i*.5,.001,-2.4,.006,.002,8.4]);
+for (let i=-13;i<=3;i++) seams.push([0,.001,i*.5,27,.002,.006]);
+for (let i=-17;i<=17;i++) markings.push([i*.88,.005,3.4,.45,.006,.031]);
+for (const z of [1.9,4.9]) markings.push([0,.005,z,32,.008,.029]);
+for (const x of [-10.6,1.55,13.3]) for (let i=0;i<12;i++) markings.push([x,.009,2.04+i*.245,.84,.006,.126]);
+batch(seams,steel).castShadow = false;
+batch(markings,white).castShadow = false;
+
+// Contact shade stays tight at the foundation regardless of shadow-map scale.
+const contact = surface(256,256);
+const shadow = contact.createImageData(256,256);
+for (let y=0;y<256;y++) for (let x=0;x<256;x++) {
+  const d = Math.hypot(Math.max(0,Math.abs(x-127.5)-106),Math.max(0,Math.abs(y-127.5)-106));
+  shadow.data[(y*256+x)*4+3] = 152*Math.exp(-d*.235)*(1-smoothstep(16,21,d));
+}
+contact.putImageData(shadow,0,0);
+const occlusion = new THREE.MeshBasicMaterial({
+  map:texture(contact),color:0x080c19,transparent:true,depthWrite:false
+});
+for (const lot of lots) {
+  const pad = new THREE.PlaneGeometry(1.21*lot.w,1.21*lot.d).rotateX(-Math.PI/2);
+  lot.shade = new THREE.Mesh(pad,occlusion);
+  lot.shade.position.set(lot.x,.003,-lot.d/2);
+  scene.add(lot.shade);
+}
+
+// Separate lit windows from reflective glazing so the skyline holds up in shadow.
+const glass = surface(256,768);
+glass.fillStyle = "#20364c"; glass.fillRect(0,0,256,768);
+for (let y=0;y<48;y++) for (let x=0;x<12;x++) {
+  glass.fillStyle = citySeed()<.16 ? (citySeed()<.6 ? "#ffe4a6" : "#fffbe1") :
+    ["#4b6884","#7695ac","#364f69","#6587a9"][Math.floor(citySeed()*4)];
+  glass.fillRect(x*21+3,y*16+3,18,11);
+}
+const facade = texture(glass);
+const glassMat = new THREE.MeshStandardMaterial({
+  map:facade, emissiveMap:facade, emissive:0x9db7d1, emissiveIntensity:.37, metalness:.47, roughness:.25
+});
+const buildings=[[],[],[],[]], roofs=[], masts=[], beacons=[], spandrels=[];
+function building(x,z,w,d,h) {
+  const band = h<1.5 ? 0 : h<3 ? 1 : h<5 ? 2 : 3;
+  const tint = [0xa6c1e0,0xe1ecff,0xffeee1,0xc2d1df][Math.floor(noise(x*3,z)*4)];
+  buildings[band].push([x,h/2,z,w,h,d,tint]);
+  roofs.push([x,h,z,w+.048,.06,d+.048],[x,h+.105,z,w*.62,.18,d*.63]);
+  for (const side of [-1,1]) {
+    for (const end of [-1,1]) roofs.push([x+side*(w/2-.02),h/2,z+end*(d/2-.02),.057,h,.057]);
+    spandrels.push([x+w*.16*side,h+.21,z,w*.23,.067,d*.38]);
+  }
+  for (let y=1.15;y<h-.22;y+=1.15) spandrels.push([x,y,z,w+.032,.052,d+.032]);
+  if (citySeed()>.6) {
+    masts.push([x,h+.55,z,.035,1.1,.035]);
+    beacons.push([x,h+1.1,z,.065,.07,.065]);
+  }
+}
+for(let i=0;i<23;i++) {
+  const x = -14.96+i*1.36;
+  building(x,-12.5,1.22,1.7,1.1+7*citySeed()**2);
+  building(x,-10.1,1.08,1.2,.67+2.6*citySeed());
+}
+for(const x of [-14.6,14.6]) for(let i=0;i<6;i++) {
+  // Leave a sightline past the corner on the street pass and the low orbit.
+  const corner = x<0 ? i===5 : i>=2;
+  const h=.85+citySeed()*(6-i)*.85;
+  building(corner ? Math.sign(x)*15.34 : x,-8.1+i*1.58,corner ? .97 : 1.65,1.28,x>0 && corner ? .42*h : h);
+}
+// Preserve the apparent floor height from a two-storey roof to a high-rise.
+buildings.forEach((group,i)=>{
+  const mat = glassMat.clone();
+  mat.map = mat.emissiveMap = facade.clone();
+  mat.map.repeat.y = [6,13,24,42][i]/48;
+  batch(group,mat);
+});
+batch(roofs,PhysicalMaterials.stone("#7b889b"));
+batch(spandrels,steel);
+batch(masts,steel);
+batch(beacons,new THREE.MeshBasicMaterial({color:0xff3719}));
+const trunks=[], leaves=[], lamps=[], bulbs=[];
+for(let i=0;i<29;i++) {
+  const x=i-14, h=.64+.46*citySeed();
+  trunks.push([x,h*.34,-6,.08,h*.68,.08]);
+  for(let j=0;j<4;j++) leaves.push([x+citySeed()*.35-.175,h*.78+citySeed()*.15,-6+citySeed()*.3,.29,.38,.3,citySeed()<.5 ? 0x385536 : 0x66783d]);
+}
+for (const x of [-15.6,-9.4,-5.5,-1.6,2.8,6.8,10.8,14.9]) {
+  lamps.push([x,.55,4.8,.032,1.1,.032],[x,1.1,4.65,.042,.042,.34]);
+  bulbs.push([x,1.077,4.5,.064,.03,.16]);
+}
+batch(trunks,asphalt); batch(leaves,new THREE.MeshStandardMaterial(),new THREE.DodecahedronGeometry(1));
+batch(lamps,steel); batch(bulbs,light);
+const curbs=[], trim=[];
+for(let x=-13;x<=13;x+=2) {
+  curbs.push([x,.077,-6,1.94,.15,.8]);
+  trim.push([x,.153,-6,1.82,.012,.65]);
+}
+batch(curbs,stone); batch(trim,asphalt);
+const traffic = [];
+const tires = new THREE.CylinderGeometry(.093,.093,.043,16);
+const windscreen = new THREE.MeshStandardMaterial({color:0x182b43,metalness:.64,roughness:.16});
+const tail = new THREE.MeshBasicMaterial({color:0xff2605,toneMapped:false});
+for (let i=0;i<8;i++) {
+  const car = new THREE.Group();
+  scene.add(car);
+  const paint = new THREE.MeshStandardMaterial({color:[0xfaae13,0xe5e6eb,0x234567,0xab341d][i%4]});
+  mesh(ingot,paint,0,.15,0,car).scale.set(1.02,.21,.44);
+  mesh(ingot,windscreen,-.04,.302,0,car).scale.set(.61,.15,.395);
+  mesh(ingot,paint,-.04,.38,0,car).scale.set(.59,.035,.405);
+  car.rotation.y = i%2 ? 0 : Math.PI;
+  for(const x of [-.32,.32]) for(const z of [-.216,.216]) {
+    mesh(tires,asphalt,x,.095,z,car).rotation.x = Math.PI/2;
+  }
+  for (const z of [-.145,.145]) {
+    mesh(box,light,.51,.18,z,car).scale.set(.016,.056,.105);
+    mesh(box,tail,-.51,.18,z,car).scale.set(.016,.06,.11);
+  }
+  traffic.push(car);
+}
+
+// One scene unit spans four metres. The observer's eyes sit at 1.66 metres.
+const jacket = new THREE.MeshStandardMaterial({color:0xff3f08,roughness:.78});
+const denim = new THREE.MeshStandardMaterial({color:0x172337,roughness:.83});
+const skin = new THREE.MeshStandardMaterial({color:0xbf7956});
+const observer = new THREE.Group();
+observer.rotation.y = 2.26;
+scene.add(observer);
+function limb(a,b,r,mat) {
+  const axis = new V(...b).sub(new V(...a));
+  const m = mesh(new THREE.CapsuleGeometry(r,axis.length(),4,10),mat,0,0,0,observer);
+  m.position.set(...a).addScaledVector(axis,.5);
+  m.quaternion.setFromUnitVectors(new V(0,1,0),axis.normalize());
+}
+for(const side of [-1,1]) {
+  const x=side*.038, z=side*.027;
+  limb([x,.016,z-.008],[x,.016,z+.03],.016,asphalt);
+  limb([x,.046,z],[x*.87,.132,z+.009],.02,denim);
+  limb([x*.87,.136,z+.009],[x*.55,.225,0],.026,denim);
+  limb([x*1.3,.332,0],[x*1.66,.274,-.003],.02,jacket);
+  limb([x*1.66,.274,-.003],[x*1.43,.237,.044],.016,jacket);
+  limb([x*1.43,.237,.044],[x*1.4,.221,.05],.011,skin);
+  limb([x,.344,-.014],[x*.66,.316,-.06],.008,denim);
+}
+limb([0,.252,0],[0,.323,0],.055,jacket);
+mesh(ingot,denim,0,.292,-.057,observer).scale.set(.088,.124,.048);
+mesh(ingot,steel,0,.267,-.084,observer).scale.set(.074,.055,.018);
+mesh(box,white,0,.272,-.094,observer).scale.set(.054,.007,.002);
+limb([0,.372,0],[0,.401,0],.024,skin);
+limb([0,.39,.009],[0,.417,0],.031,skin);
+limb([0,.411,-.012],[0,.424,0],.033,denim);
+
+// The target projects to (cx,cy) regardless of aspect. Frame changes are
+// explicit cuts. Within a shot both the lens and the eye travel continuously.
+function aim(target, yaw, pitch, distance, fov, cx, cy, roll=0) {
+  camera.fov = fov;
+  const horizontal = distance*Math.cos(pitch);
+  camera.position.set(horizontal*Math.sin(yaw),distance*Math.sin(pitch),horizontal*Math.cos(yaw)).add(target);
+  camera.lookAt(target);
+  camera.rotateZ(roll);
+  camera.setViewOffset(st.W,st.H,st.W*(.5-cx),st.H*(.5-cy),st.W,st.H);
+}
+function screen(x,y,z) {
+  const q = new V(x,y,z).project(camera);
+  return [(1+q.x)*st.W/2,(1-q.y)*st.H/2];
+}
+
+// All lettering is measured on the stage, including the angled white captions.
+const condensed = 'Impact, Haettenschweiler, "Arial Narrow", "Arial Black", sans-serif';
+const bold = '"Arial Black", "Helvetica Neue", Arial, sans-serif';
+function label(text,x,y,size,maxWidth,role,angle=0,align="center") {
+  const headline = role==="title";
+  const family = headline ? condensed : bold;
+  const weight = headline ? 700 : 900;
+  ctx.save();
+  ctx.translate(x,y);
+  ctx.rotate(angle);
+  ctx.font = weight+" "+size+"px "+family;
+  size *= Math.min(1,maxWidth / ctx.measureText(text).width);
+  ctx.font = weight+" "+size.toFixed(1)+"px "+family;
+  ctx.textBaseline = "middle";
+  const m = ctx.measureText(text);
+  const dy = (m.actualBoundingBoxAscent-m.actualBoundingBoxDescent)*.5;
+  const fill = ctx.createLinearGradient(0,-size*.4,0,size*.4);
+  fill.addColorStop(0,"#fff77b");
+  fill.addColorStop(.56,"#fff02a");
+  fill.addColorStop(1,"#ffe400");
+  ctx.shadowOffsetY = size*.04;
+  st.drawText(text,0,dy,{
+    family,weight,size,align,baseline:"middle",role,maxWidth,
+    color:headline ? fill : "#fff", strokeWidth:Math.max(4,size*.066), strokeColor:"#05050a",
+    shadowColor:"#000",shadowBlur:Math.max(5,size*.08)
+  });
+  ctx.restore();
+}
+function arrow(from,bend,to,width,sweep) {
+  const [x,y] = to;
+  const a = Math.atan2(y-bend[1],x-bend[0]);
+  const dx = Math.cos(a), dy = Math.sin(a);
+  // Grow the head with the diagonal so it can't flick up through the title.
+  const length = Math.min(width*3*sweep, Math.hypot(y-bend[1],x-bend[0])*.74);
+  const side = length*.59;
+  const bx = x-length*dx, by = y-length*dy;
+  ctx.save();
+  ctx.lineJoin="round";
+  ctx.shadowColor="#000c"; ctx.shadowBlur=16; ctx.shadowOffsetY=8;
+  for (const outline of [true,false]) {
+    ctx.fillStyle=ctx.strokeStyle=outline ? "#2f0000" : "#ff180c";
+    ctx.lineWidth=width+(outline ? 6 : 0);
+    ctx.beginPath(); ctx.moveTo(...from); ctx.lineTo(...bend); ctx.lineTo(bx+dx*3,by+dy*3); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x,y);
+    ctx.lineTo(bx-side*dy,by+side*dx); ctx.lineTo(bx+side*dy,by-side*dx); ctx.closePath();
+    ctx.fill();
+    if (outline) { ctx.lineWidth=6; ctx.stroke(); }
+    ctx.shadowColor="transparent";
+  }
+  ctx.restore();
+}
+
+const words=[{"text": "How", "start": 0.099, "end": 0.281}, {"text": "much", "start": 0.293, "end": 0.475}, {"text": "space", "start": 0.499, "end": 0.839}, {"text": "would", "start": 0.863, "end": 1.021}, {"text": "eight", "start": 1.045, "end": 1.203}, {"text": "billion", "start": 1.215, "end": 1.543}, {"text": "people", "start": 1.555, "end": 1.846}, {"text": "take", "start": 1.858, "end": 2.089}, {"text": "up", "start": 2.101, "end": 2.344}, {"text": "Give", "start": 3.192, "end": 3.41}, {"text": "each", "start": 3.434, "end": 3.629}, {"text": "person", "start": 3.653, "end": 4.066}, {"text": "one", "start": 4.09, "end": 4.296}, {"text": "square", "start": 4.308, "end": 4.624}, {"text": "meter", "start": 4.636, "end": 5.085}, {"text": "Line", "start": 5.947, "end": 6.226}, {"text": "up", "start": 6.25, "end": 6.347}, {"text": "a", "start": 6.371, "end": 6.432}, {"text": "thousand", "start": 6.456, "end": 6.869}, {"text": "people", "start": 6.893, "end": 7.221}, {"text": "across", "start": 7.245, "end": 7.694}, {"text": "and", "start": 7.864, "end": 8.01}, {"text": "a", "start": 8.034, "end": 8.095}, {"text": "thousand", "start": 8.119, "end": 8.532}, {"text": "deep", "start": 8.544, "end": 8.883}, {"text": "That's", "start": 9.721, "end": 9.976}, {"text": "a", "start": 9.988, "end": 10.049}, {"text": "million", "start": 10.061, "end": 10.437}, {"text": "people", "start": 10.461, "end": 10.837}, {"text": "in", "start": 10.85, "end": 10.971}, {"text": "one", "start": 10.995, "end": 11.189}, {"text": "square", "start": 11.201, "end": 11.517}, {"text": "kilometer", "start": 11.541, "end": 12.221}, {"text": "Now", "start": 13.07, "end": 13.301}, {"text": "lay", "start": 13.325, "end": 13.532}, {"text": "out", "start": 13.556, "end": 13.701}, {"text": "a", "start": 13.726, "end": 13.762}, {"text": "hundred", "start": 13.774, "end": 14.126}, {"text": "of", "start": 14.15, "end": 14.223}, {"text": "those", "start": 14.248, "end": 14.43}, {"text": "squares", "start": 14.454, "end": 14.842}, {"text": "in", "start": 14.867, "end": 14.951}, {"text": "a", "start": 14.976, "end": 15.024}, {"text": "row", "start": 15.036, "end": 15.388}, {"text": "Add", "start": 16.25, "end": 16.481}, {"text": "rows", "start": 16.505, "end": 16.808}, {"text": "until", "start": 16.833, "end": 17.1}, {"text": "you", "start": 17.124, "end": 17.257}, {"text": "have", "start": 17.282, "end": 17.464}, {"text": "eighty", "start": 17.488, "end": 17.876}, {"text": "That's", "start": 18.738, "end": 18.993}, {"text": "eight", "start": 19.017, "end": 19.199}, {"text": "thousand", "start": 19.211, "end": 19.599}, {"text": "square", "start": 19.612, "end": 19.903}, {"text": "kilometers", "start": 19.927, "end": 20.522}, {"text": "for", "start": 20.546, "end": 20.728}, {"text": "all", "start": 20.752, "end": 20.947}, {"text": "eight", "start": 20.971, "end": 21.116}, {"text": "billion", "start": 21.129, "end": 21.468}, {"text": "people", "start": 21.493, "end": 21.942}, {"text": "Double", "start": 22.791, "end": 23.07}, {"text": "the", "start": 23.095, "end": 23.216}, {"text": "gap", "start": 23.24, "end": 23.507}, {"text": "in", "start": 23.519, "end": 23.641}, {"text": "both", "start": 23.665, "end": 23.883}, {"text": "directions", "start": 23.896, "end": 24.478}, {"text": "and", "start": 24.672, "end": 24.818}, {"text": "the", "start": 24.842, "end": 24.939}, {"text": "area", "start": 24.964, "end": 25.352}, {"text": "quadruples", "start": 25.376, "end": 26.116}, {"text": "And", "start": 26.966, "end": 27.136}, {"text": "that's", "start": 27.16, "end": 27.403}, {"text": "just", "start": 27.427, "end": 27.621}, {"text": "standing", "start": 27.646, "end": 28.082}, {"text": "room", "start": 28.095, "end": 28.337}, {"text": "Where", "start": 29.187, "end": 29.417}, {"text": "would", "start": 29.442, "end": 29.587}, {"text": "we", "start": 29.612, "end": 29.733}, {"text": "put", "start": 29.745, "end": 29.915}, {"text": "the", "start": 29.939, "end": 30.036}, {"text": "houses", "start": 30.049, "end": 30.583}];
+const gold=new THREE.MeshStandardMaterial({color:0xffbc21,roughness:.36,metalness:.32});
+const tile=mesh(ingot,gold,0,.028,0);tile.scale.set(.25,.05,.25);
+observer.position.set(0,.054,0);observer.rotation.y=-.28;
+const rng=createRng(81),bodies=[],heads=[],legs=[],pads=[];
+for(let z=0;z<35;z++)for(let x=0;x<35;x++){
+ const X=(x-17)*.25,Z=(z-17)*.25-2,h=.38+rng()*.09;
+ pads.push([X,.018,Z,.244,.034,.244,0xffc232]);
+ bodies.push([X,h*.66,Z,.132,h*.4,.086,[0xe45830,0x2474bf,0xffb723,0x1ba893,0xf7e8d4][Math.floor(rng()*5)]]);
+ heads.push([X,h*.94,Z,.039,.047,.039,[0x724333,0xedae7d,0x442825][Math.floor(rng()*3)]]);
+ for(const d of [-1,1])legs.push([X+.032*d,h*.285,Z,.048,h*.46,.055,0x223650]);
+}
+const crowd=[batch(pads,white),batch(bodies,white),batch(heads,white,new THREE.IcosahedronGeometry(1,1)),batch(legs,white)];
+const plots=[],marks=[];
+for(let j=0;j<80;j++)for(let k=0;k<100;k++){
+ const x=(k-49.5)*.112,z=(j-39.5)*.112-1.9;
+ plots.push([x,.065,z,.106,.13,.106,((k/10|0)+(j/10|0))%2?0xffbc19:0xffdf62]);
+}
+const grid=batch(plots,white);grid.castShadow=false;grid.frustumCulled=false;
+const plate=mesh(ingot,new THREE.MeshStandardMaterial({color:0x123454}),0,.32,-1.9);
+plate.scale.set(11.62,.39,9.4);
+const plane=new THREE.Group();scene.add(plane);plane.add(grid,plate);grid.position.y=.52;
+const block=mesh(ingot,gold,0,.19,-1.9);block.scale.set(8.7,.38,8.7);
+const cells=[];
+for(let j=0;j<10;j++)for(let k=0;k<10;k++)cells.push([(k-4.5)*.851,.39,(j-4.5)*.851-1.9,.824,.02,.824,(k+j)%2?0xffce43:0xf8ad1c]);
+const mosaic=batch(cells,white);
+const homes=new THREE.Group();scene.add(homes);
+for(let j=0;j<4;j++)for(let k=0;k<5;k++){
+ let x=(k-2)*1.85,z=1-j*1.7;
+ mesh(box,white,x,.52,z,homes).scale.set(1.4,1.04,1.18);
+ const roof=mesh(new THREE.ConeGeometry(1.19,.68,4),new THREE.MeshStandardMaterial({color:0xc44825}),x,1.36,z,homes);roof.rotation.y=Math.PI/4;
+ mesh(box,asphalt,x,.33,z+.6,homes).scale.set(.31,.66,.03);
+ for(let d of [-1,1])mesh(box,light,x+.44*d,.57,z+.6,homes).scale.set(.29,.34,.03);
+}
+const limits=[0,4,7,9,12,15,17,21,25,29,33,36,38,41,44,46,50,53,55,57,60,63,66,70,73,75,78,81];
+function captions(t){
+ let n=words.findIndex(w=>w.start<=t&&t<w.end);if(n<0)n=words.findLastIndex(w=>w.end<=t&&t-w.end<.18);if(n<0)return;
+ const k=limits.findIndex(v=>v>n),a=limits[k-1],b=limits[k];
+ const group=words.slice(a,b),font='Arial',size=st.isPortrait?51:43;
+ ctx.font='900 '+size+'px Arial';
+ const widths=group.map(w=>ctx.measureText(w.text).width+29);
+ let x=(st.W-widths.reduce((a,b)=>a+b,0))/2,y=st.safe.bottom-29;
+ group.forEach((w,j)=>{
+ if(j+a===n){ctx.fillStyle='#ee630b';ctx.beginPath();ctx.roundRect(x,y-size*.72,widths[j],size*1.42,15);ctx.fill()}
+ st.drawText(w.text,x+widths[j]/2,y,{size,family:font,weight:900,align:'center',baseline:'middle',color:'#fff',strokeColor:'#10131b',strokeWidth:3,role:'caption'});x+=widths[j]});
+}
+st.start(t=>{
+ const i=shots.findLastIndex(s=>s.start<=t),q=shots[i],u=(t-q.start)/((shots[i+1]?.start??31.6)-q.start),v=smoothstep(0,1,u);
+ const {W,H,safe:s,isPortrait:p}=st;
+ const sky=i===0||i>=4&&i<=8;
+ const focus=(x,y,z,yaw,pitch,d)=>aim(new V(x,y,z),yaw,pitch,d*(p?1.73:1),42,.5,.502);
+ observer.visible=tile.visible=i===1;
+ crowd.forEach((b,k)=>{b.visible=i===2||i===9;b.count=(k===3?2:1)*Math.ceil(1225*(i===2?.05+.95*smoothstep(0,.74,u):1))});
+ block.visible=mosaic.visible=i===3;plane.visible=sky;
+ homes.visible=i===10;homes.scale.y=.01+.99*smoothstep(0,.46,u);
+ grid.scale.z=i===4?3-2*smoothstep(.72,1,u):1;grid.position.z=(grid.scale.z-1)*6.324;grid.count=i===4?Math.max(1,Math.ceil(100*smoothstep(0,.77,u))):i===5?100+Math.floor(7900*smoothstep(0,.94,u)):8000;
+ const grow=i===7?1+smoothstep(.08,1,u):i===8?2:1;
+ plane.scale.set(grow,1,grow);plane.position.set(0,i===7||i===8?7.8:1.3,(grow-1)*1.9);
+ if(i===0)focus(0,1,-2,-.54+.36*u,.57+.17*u,26-7*v);
+ if(i===1)focus(0,.25,0,.49-.88*u,.27+.65*v,.84+.17*u);
+ if(i===2)focus(0,.18,-2,-.45+.54*u,.34+v*.86,6+9*v);
+ if(i===3)focus(0,.25,-1.9,.12-.24*u,1.43-.46*u,14.5+.9*u);
+ if(i===4)focus(0,1.8,-4,.18-.18*u,1.02+.34*u,16.4+1.7*u);
+ if(i===5)focus(0,1.7,-1.9,0,1.35+.18*u,18.1-.45*u);
+ if(i===6)focus(0,1.75,-1.9,-.04-.47*u,1.19-.53*u,18+3*u);
+ if(i===7||i===8)focus(0,8.1,-1.9,.14-.22*u,1.23+.2*u,34.5+1.6*u);
+ if(i===9)focus(0,.34,-2,.15-.4*u,.59-.34*u,9-5*v);
+ if(i===10)focus(0,.8,-1.7,-.43+.5*u,.48+.21*u,14+4*u);
+ traffic.forEach((car,j)=>{const sign=j%2?1:-1;car.position.set(sign*((Math.floor(j/2)*7.8+t*2.5+6)%31.2-15.6),0,3.4+sign*.71)});
+ sun.intensity=3.65;rim.intensity=3.3;hemi.intensity=.84;
+ if(world.canvas.width!==W||world.canvas.height!==H)renderer.setSize(W,H,false);
+ background(t,sky,0);renderer.render(scene,camera);ctx.drawImage(world.canvas,0,0);
+ ctx.fillStyle=gradient(ctx,H,[[0,'#02091fde'],[.33,'#02091f00'],[.62,'#02091f00'],[1,'#02091fd9']]);ctx.fillRect(0,0,W,H);
+ if([0,1,4,6,10].includes(i)){
+ const end=i===1?screen(.12,.06,0):i===4?screen((grid.count-50)*.112,1.98,-6.32):screen(1,i===10?1.8:1.95,-1.8);
+ arrow([W*.84,H*.255],[W*.84,H*.34],end,p?21:17,1);
+ }
+ label(q.title,W*.5,s.top+(p?102:68),p?162:121,s.w*.96,'title');
+ label(q.note,W*.5,s.bottom-(p?214:139),p?89:75,s.w*.93,'quantity',-.055);
+ captions(t);
+ ctx.strokeStyle='#ffeb28';ctx.lineWidth=5;ctx.strokeRect(2.5,2.5,W-5,H-5)
+});
+</script></body></html>

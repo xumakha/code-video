@@ -8,11 +8,13 @@ Welcome! This repository is an open-source (MIT) pure-code motion graphics & You
 - Check for FFmpeg on PATH. On this Windows setup it is also available in `%ProgramFiles%\ClipClip\Tools\FFmpeg`.
 - Keep voice samples, credentials, local models and full production prompts off GitHub.
 
-- Outside the town series, new narrated videos use the user-provided 123.mp3 kept locally at `~/.code-video/background.mp3`. Use `preferred_bed` from `core/audio/background.py` for custom mixes or the default film builder. Keep it quiet under speech. Honor explicit alternate music or silence. Keep this music off GitHub.
+- Outside the town and invention series, new narrated videos use the user-provided 123.mp3 kept locally at `~/.code-video/background.mp3`. Use `preferred_bed` from `core/audio/background.py` for custom mixes or the default film builder. Keep it quiet under speech. Honor explicit alternate music or silence. Keep this music off GitHub.
 - Default Vietnamese productions use the local Tuấn Anh voice and Montserrat from `valley-ta`.
 - For Vietnamese videos outside the invention series, aim for a lively narration pace about 1.25x the delivered co-may-mot-lan episode (roughly 1.075x raw Tuấn Anh audio for ordinary lines). Preserve pitch and music tempo, and sync subtitles and animation to the final speech.
 
 ## Bạn đã phát minh ra | Story and pacing
+- For future episodes of this series, use narration and background music only. Omit all sound effects, including Foley, ambient sounds and transition cues. Disable automatic SFX generation and mixing.
+- Default to the user-provided "Monkeys Spinning Monkeys" by Kevin MacLeod at `~/.code-video/monkeys-spinning-monkeys.mp3` for this series. Pass its expanded path to `preferred_bed` or set `CODE_VIDEO_MUSIC` for this export only. Preserve tempo and duck under speech. Honor explicit alternate music or silence. Keep the MP3 off GitHub.
 - Start with a specific everyday problem and let viewers see why it matters. Use second person (bạn).
 - Show what you notice, ask a natural question, try a simple idea, show the result and let its limitation motivate the next change. Introduce each component only when it solves a visible problem. Return to the original situation to show the improvement.
 - Leave out unrelated subplots, unnecessary characters, forced jokes and lists of technical features.
