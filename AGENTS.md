@@ -9,7 +9,7 @@ Welcome! This repository is an open-source (MIT) pure-code motion graphics & You
 - Keep voice samples, credentials, local models and full production prompts off GitHub.
 
 - Outside the town and invention series, new narrated videos use the user-provided 123.mp3 kept locally at `~/.code-video/background.mp3`. Use `preferred_bed` from `core/audio/background.py` for custom mixes or the default film builder. Keep it quiet under speech. Honor explicit alternate music or silence. Keep this music off GitHub.
-- Default Vietnamese productions use the local Tuấn Anh voice and Montserrat from `valley-ta`.
+- Default Vietnamese productions use the local Tuấn Anh voice and Montserrat from `valley-ta`, subject to the series and platform preferences below.
 - For Vietnamese videos outside the invention series, aim for a lively narration pace about 1.25x the delivered co-may-mot-lan episode (roughly 1.075x raw Tuấn Anh audio for ordinary lines). Preserve pitch and music tempo, and sync subtitles and animation to the final speech.
 
 ## Bạn đã phát minh ra | Story and pacing
@@ -20,8 +20,16 @@ Welcome! This repository is an open-source (MIT) pure-code motion graphics & You
 - Leave out unrelated subplots, unnecessary characters, forced jokes and lists of technical features.
 - Keep the pace relaxed. Start near 1.0x raw Tuấn Anh, allow natural short pauses, and give questions and visual results time to register. Simplify the script before speeding up narration.
 
-## Future episodes of “Ở thị trấn này”
-- Use the user-provided `~/.code-video/nubmers.mp3` for this series. Pass it explicitly to `preferred_bed` via `path`, or set `CODE_VIDEO_MUSIC` only for this export. Duck under speech. Never fall back to 123.mp3 for this series. Keep both tracks local.
+## Future episodes of “Ở cái làng này” (also called “Ở thị trấn này”)
+- **Roblox-style 3D is mandatory for every new episode and its thumbnail.** Build original characters and environments in Three.js without Blender. Follow the user's Shorts reference image supplied after “Cửa hàng bán tuổi thọ”. Use Google Images for additional visual references when useful.
+- Match the classic Roblox R6 silhouette. Use a broad rectangular torso, straight box-shaped arms and legs with crisp edges, and a short cylindrical head with rounded rims. Keep proportions consistent in wide shots and close-ups. Avoid oversized chibi heads, tiny limbs and heavily rounded toy bodies.
+- Draw expressive faces directly on the head with bold outlines, changing brows, eyes and mouth shapes for each reaction. Use sculpted 3D hair in distinct locks, patterned clothing and recognizable accessories. Pose the block limbs clearly and animate the characters in 3D.
+- Stage each scene in a textured game world with directional light, visible shadows, depth and distinct colors. Vary framing between full-body actions, close reactions and prop details. Keep subtitles short, bold white with a black outline in the lower safe area. Use red sparingly for key words.
+- Before the full render, inspect a vertical full-body action, a face close-up and an environment shot against these visual criteria at phone size. Correct proportions, expression readability and subtitle placement as needed.
+- Start the first spoken line of each new episode with “Ở cái làng này” and use the same opening words in the subtitles.
+- On this Mac, use the Anh Duy narrator from `~/Documents/Anh Duy Voice/` and the supplied TEMPOREX – Numbers (Instrumental Perfect intro loop) stored locally as `~/.code-video/temporex-numbers.mp3` from “Thanh máu khổng lồ” onward. For new episodes, import `narrate` and `music_bed` from `town.mac_audio` when running from the project root. Keep distinct character voices where the script calls for them.
+- Anh Duy narration defaults to about 1.5× the original speech tempo on this Mac. `narrate` already applies this speed while preserving pitch. Time animation and subtitles from the returned WAV and keep the music at its original tempo. Adjust individual lines if needed for clarity.
+- On other machines, retain Tuấn Anh and the same TEMPOREX – Numbers loop at `~/.code-video/temporex-numbers.mp3` for this series. Keep audio assets local, preserve music tempo and duck under speech.
 - Keep the finished YouTube Shorts video strictly under 3 minutes. Verify the exported MP4 duration.
 - When time is tight, speed up speech or animation as needed before cutting story details. Keep dialogue intelligible, preserve key reactions and a complete ending, and keep subtitles and sound in sync.
 
