@@ -49,7 +49,9 @@ Nhập [invention.js](invention.js) theo nhánh `invention` trong [check.html](c
 - Trong mỗi khung, tính góc quay, vị trí từ t và tỷ số truyền. Gọi `api.view([x,y,z],[tx,ty,tz],35)` cho phối cảnh. Truyền chiều rộng khác 0 làm đối số thứ tư khi cần hình chiếu song song. Gọi `api.draw()` rồi `api.captions(t)`. Nhãn vàng ngắn ở trên, tránh che chuyển động.
 - Kể ngôi “bạn”. Mở bằng khó khăn quen thuộc. Cho người xem thấy lần thử đầu, giới hạn của nó và lý do cần bộ phận tiếp theo. Thử lại đúng tình huống đầu, kết bằng “Bạn đã phát minh ra …”. Kiểm tra nguyên lý thực tế. Nhạc và lời đọc là hai lớp âm thanh duy nhất, tắt toàn bộ SFX.
 
-## Giọng và nhạc chuyển riêng một lần
+## Giọng và nhạc trên máy mới
+
+Sau khi clone, dùng [ref.wav](anh-duy/ref.wav) và [ref.txt](anh-duy/ref.txt) để tạo giọng Anh Duy trong công cụ hỗ trợ giọng tham chiếu tiếng Việt. WAV dài 7,27 giây, mono PCM 16 bit, 24 kHz. Trên Mac Apple Silicon, `town.mac_audio` ưu tiên bộ mẫu riêng trong `~/.code-video/anh-duy/`, sau đó đến `~/Documents/Anh Duy Voice/`, rồi tự dùng mẫu trong repo nếu thiếu cặp tệp riêng. Cần cài OmniVoice và mô hình Q8 để đọc lời. Kiểm tra bằng `npm run studio:check -- lang`.
 
 | Series | Giọng mặc định | Nhạc trong ~/.code-video/ |
 | --- | --- | --- |
@@ -58,7 +60,7 @@ Nhập [invention.js](invention.js) theo nhánh `invention` trong [check.html](c
 | phat-minh | Tuấn Anh 1,0× | monkeys-spinning-monkeys.mp3 |
 
 - Mac Apple Silicon có thể dùng bộ Anh Duy đã cấu hình trong Documents và OmniVoice. Để chuyển sang Mac Apple Silicon khác, chạy `out/venv/bin/python -m series.mac_kit "$HOME/Downloads/bo-giong-rieng"` trên máy nguồn với thư mục đích chưa tồn tại. Chuyển riêng thư mục con `anh-duy` và tệp nhạc vào `~/.code-video/` bên máy mới, giữ quyền thực thi. Bộ này chứa mẫu giọng, mô hình và thư viện cục bộ. Giữ ngoài Git và chỉ chuyển giữa máy tin cậy.
-- Tuấn Anh cần môi trường riêng `~/Documents/codex-blender/.venv` có giọng `local:tuan-anh` ở trạng thái ready. Chỉ dùng phần tổng hợp giọng. Cài đặt Python của repo không bao gồm giọng hay nhạc.
+- Tuấn Anh cần môi trường riêng `~/Documents/codex-blender/.venv` có giọng `local:tuan-anh` ở trạng thái ready. Chỉ dùng phần tổng hợp giọng. Cài đặt Python của repo không bao gồm bộ giọng Tuấn Anh hay nhạc.
 - Dùng `from series.audio import speak, bed`. Gọi `speak(mã, lời, đường_dẫn_wav)` cho từng câu kể. Giữ vai phụ riêng nếu có thoại. Đo WAV cuối cùng, căn nhịp hình, phụ đề và khoảng nghỉ theo tiếng thật. Trộn `bed(mã, voice, sr)` với voice mono dạng số thực ở cùng tần số lấy mẫu. Nhạc giữ tốc độ gốc và tự giảm khi có lời. Không tăng tốc Anh Duy lần hai.
 - Nếu thiếu giọng hoặc nhạc, báo rõ mục thiếu, làm tiếp kịch bản, cảnh và bản xem thử có đánh dấu nháp. Chỉ đổi giọng, nhạc hoặc xuất bản im lặng khi người dùng đồng ý.
 

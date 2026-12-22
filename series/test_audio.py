@@ -8,6 +8,25 @@ import numpy as np
 from scipy.io import wavfile
 
 from series import audio
+from town.mac_audio import anh_duy_reference
+
+
+class AnhDuyReferenceTests(unittest.TestCase):
+    def test_clean_machine_and_profile_override(self):
+        with TemporaryDirectory() as home, patch.object(Path, "home", return_value=Path(home)):
+            language, wav, transcript = anh_duy_reference()
+            self.assertEqual(language, "vi")
+            self.assertEqual(wav.parent, Path(__file__).resolve().parent / "anh-duy")
+            sr, samples = wavfile.read(wav)
+            self.assertEqual((sr, samples.shape, samples.dtype), (24000, (174480,), np.int16))
+            self.assertTrue(transcript.read_text(encoding="utf-8").strip())
+            local = Path(home) / "Documents/Anh Duy Voice"
+            local.mkdir(parents=True)
+            (local / "profile.json").write_text('{"reference":"custom.wav","language":"vi"}')
+            self.assertEqual(anh_duy_reference()[1], wav)
+            (local / "custom.wav").touch()
+            (local / "ref.txt").touch()
+            self.assertEqual(anh_duy_reference()[1], local / "custom.wav")
 
 
 class VillagePitchTests(unittest.TestCase):

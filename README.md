@@ -10,7 +10,7 @@ Mở thư mục gốc trong Codex và gửi một trong hai câu sau.
 
 > Tạo 1 video Bạn đã phát minh.
 
-AI sẽ đọc [AGENTS.md](AGENTS.md) và [quy trình hai series](series/README.md). Có thể thêm đề tài ngay sau tên series. Máy mới cần cài công cụ và chuyển riêng giọng đọc, nhạc nền một lần. Mã dùng chung tự dựng nhân vật và hình kiểm tra ngay cả khi chưa có âm thanh.
+AI sẽ đọc [AGENTS.md](AGENTS.md) và [quy trình hai series](series/README.md). Có thể thêm đề tài ngay sau tên series. Sau khi clone, máy đã có [mẫu Anh Duy](series/anh-duy/ref.wav) và [lời mẫu](series/anh-duy/ref.txt). Công cụ tổng hợp giọng, mô hình và nhạc nền cần cài riêng. Mã dùng chung tự dựng nhân vật và hình kiểm tra ngay cả khi chưa có âm thanh.
 
 ## Cảnh đã dựng
 
@@ -43,7 +43,7 @@ MP4 mặc định nằm trong **Downloads/video 3d** của tài khoản hiện t
 
 ## Dựng bản có giọng Tuấn Anh
 
-Phần này cần dự án riêng `Documents/codex-blender` với VoiceStudio và giọng `local:tuan-anh` đã cấu hình trên máy. Kho này không chứa mẫu giọng, mô hình hay thông tin đăng nhập. Chạy các lệnh sau tại thư mục gốc trên Windows.
+Phần này cần dự án riêng `Documents/codex-blender` với VoiceStudio và giọng `local:tuan-anh` đã cấu hình trên máy. Giọng Tuấn Anh, mô hình và thông tin đăng nhập được lưu riêng. Chạy các lệnh sau tại thư mục gốc trên Windows.
 
 ```powershell
 $python = Join-Path $HOME 'Documents/codex-blender/.venv/Scripts/python.exe'

@@ -8,14 +8,25 @@ from tempfile import TemporaryDirectory
 from core.audio.background import preferred_bed
 
 
+def anh_duy_reference():
+    """Prefer an installed profile, then use the reference shipped with the repo."""
+    home = Path.home()
+    for profile in (home / ".code-video/anh-duy", home / "Documents/Anh Duy Voice"):
+        config_path = profile / "profile.json"
+        if config_path.is_file():
+            config = json.loads(config_path.read_text(encoding="utf-8"))
+            audio = profile / Path(config["reference"]).expanduser()
+            if audio.is_file() and (profile / "ref.txt").is_file():
+                return config["language"], audio, profile / "ref.txt"
+    bundled = Path(__file__).resolve().parents[1] / "series/anh-duy"
+    return "vi", bundled / "ref.wav", bundled / "ref.txt"
+
+
 def voice_assets():
-    """Resolve a privately moved Mac kit or the original OmniVoice installation."""
+    """Find the local OmniVoice installation independently of the sample."""
     home = Path.home()
     kit = home / ".code-video/anh-duy"
     portable = (kit / "profile.json").is_file()
-    profile = kit if portable else home / "Documents/Anh Duy Voice"
-    config = json.loads((profile / "profile.json").read_text(encoding="utf-8"))
-    audio = profile / Path(config["reference"]).expanduser()
     folder = kit / "bin" if portable else home / "Library/Application Support/OmniVoice/anh-duy-bin"
     engine = folder / "omnivoice-tts-darwin-arm64"
     snapshots = home / ".cache/huggingface/hub/models--Serveurperso--OmniVoice-GGUF/snapshots"
@@ -23,7 +34,7 @@ def voice_assets():
     for model in models:
         codec = model.with_name("omnivoice-tokenizer-Q8_0.gguf")
         if model.is_file() and codec.is_file():
-            return engine, model, codec, config["language"], audio, profile / "ref.txt"
+            return engine, model, codec, *anh_duy_reference()
     raise FileNotFoundError("OmniVoice Q8 model + tokenizer")
 
 

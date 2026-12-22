@@ -14,7 +14,7 @@ Welcome! This repository is an open-source (MIT) pure-code motion graphics & You
 - For every new video, create a separate folder under `~/Downloads/video 3d/` named after the video (e.g. `can-cau-thap/`). Save all final files for that video together there, including MP4, thumbnail, subtitles and post text, unless the user requests another destination. Set `CODE_VIDEO_DIR` to that folder for the export process and use `videoPath` from `core/render/video-path.mjs`. Keep intermediate files under `out/`.
 - When a production prompt includes a social media caption, also export a separate UTF-8 `caption.txt` in that video's folder. Copy only the caption verbatim, preserving line breaks, emojis and hashtags. Keep the existing post text and subtitle files separate.
 - Check for FFmpeg on PATH. On this Windows setup it is also available in `%ProgramFiles%\ClipClip\Tools\FFmpeg`.
-- Keep voice samples, credentials, local models and full production prompts off GitHub.
+- The only approved public voice reference is the existing pair `series/anh-duy/ref.wav` and `series/anh-duy/ref.txt`. Keep all other samples, private profiles, credentials, models and full production prompts off GitHub.
 
 - Outside the town and invention series, new narrated videos use the user-provided 123.mp3 kept locally at `~/.code-video/background.mp3`. Use `preferred_bed` from `core/audio/background.py` for custom mixes or the default film builder. Keep it quiet under speech. Honor explicit alternate music or silence. Keep this music off GitHub.
 - Default Vietnamese productions use the local Tuấn Anh voice and Montserrat from `valley-ta`, subject to the series and platform preferences below.
