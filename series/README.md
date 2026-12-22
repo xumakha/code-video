@@ -62,6 +62,19 @@ Nhập [invention.js](invention.js) theo nhánh `invention` trong [check.html](c
 - Dùng `from series.audio import speak, bed`. Gọi `speak(mã, lời, đường_dẫn_wav)` cho từng câu kể. Giữ vai phụ riêng nếu có thoại. Đo WAV cuối cùng, căn nhịp hình, phụ đề và khoảng nghỉ theo tiếng thật. Trộn `bed(mã, voice, sr)` với voice mono dạng số thực ở cùng tần số lấy mẫu. Nhạc giữ tốc độ gốc và tự giảm khi có lời. Không tăng tốc Anh Duy lần hai.
 - Nếu thiếu giọng hoặc nhạc, báo rõ mục thiếu, làm tiếp kịch bản, cảnh và bản xem thử có đánh dấu nháp. Chỉ đổi giọng, nhạc hoặc xuất bản im lặng khi người dùng đồng ý.
 
+### Cao độ theo vai
+
+Dùng `speak("lang", lời, đường_dẫn_wav, role="V")` trong [series/audio.py](audio.py). Mặc định giữ nguyên ngữ điệu của Anh Duy ở tốc độ 1,5×. Cao độ trung vị khoảng 168 Hz trong tập tham chiếu chỉ là số đo để đối chiếu. Để từng câu lên xuống tự nhiên theo thanh điệu tiếng Việt.
+
+| Vai | Mã | Chỉnh cao độ | Độ dài so với bản sau tăng tốc |
+| --- | --- | ---: | ---: |
+| Người kể, Nam, mẹ Nam | V, H, M | 0 bán âm | 100% |
+| Bạn quái vật | B | −3,01 bán âm | 119% |
+| Mẹ quái vật | D | −2,27 bán âm | 114% |
+| Quái vật nhí | P | +0,89 bán âm | 95% |
+
+Mã vai chọn hiệu ứng cao độ. Trên Mac, truyền thêm `reference=(tệp_wav, tệp_lời_mẫu)` cho vai cần giọng nguồn khác. Ba vai quái vật có thêm tiếng dội nhẹ sau khoảng 21,4 ms. `speak` đã xử lý cả độ dài lẫn cao độ, nên lấy WAV trả về để tính phụ đề và chuyển động miệng. Với bản thu riêng, dùng `village_pitch(samples, role, sr)` một lần trước khi chuẩn hóa âm lượng.
+
 ## Từ yêu cầu đến tệp cuối
 
 1. Nếu không có đề tài, tự chọn ý tưởng mới, đối chiếu tên các tập có sẵn trên máy để tránh lặp. Viết lời, danh sách cảnh và caption. Chọn slug mới. Tạo mã từng tập trong `episodes/<slug>/`, dữ liệu tạm trong `out/<slug>/`. Hai thư mục này được Git bỏ qua.

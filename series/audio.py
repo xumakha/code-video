@@ -7,10 +7,18 @@ import sys
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+import numpy as np
+from scipy import signal
+from scipy.io import wavfile
+
 from town.mac_audio import music_bed, narrate, voice_assets
 
 HOME = Path.home()
 MUSIC = {"lang": "temporex-numbers.mp3", "phat-minh": "monkeys-spinning-monkeys.mp3"}
+# Length in percent at the original sample rate. Pitch ratio is 100 / length.
+# V narrator, H lead, M mother, B monster, D monster mother, P monster child.
+VILLAGE_LENGTH = {"V": 100, "H": 100, "M": 100, "B": 119, "D": 114, "P": 95}
+ANH_DUY_TEMPO = 1.5
 STUDIO = HOME / "Documents/codex-blender"
 TTS = STUDIO / (".venv/Scripts/python.exe" if os.name == "nt" else ".venv/bin/python")
 # The local voice provider runs in its own environment. No Blender rendering.
@@ -41,10 +49,41 @@ def bed(series, voice, sr=48000):
     return music_bed(voice, sr, path=music(series))
 
 
-def speak(series, text, output):
-    """Produce one narrator take. Time subtitles from the resulting WAV."""
+def village_pitch(samples, role, sr=24000):
+    """Apply the village voice effect once, before trimming and timing each line."""
+    length = VILLAGE_LENGTH[role]
+    if length == 100:
+        return samples
+    shifted = signal.resample_poly(np.asarray(samples, dtype=float), length, 100)
+    # A quiet delayed copy gives the three monster voices their resonance.
+    delay = max(1, round(514 * sr / 24000))
+    shifted[delay:] += 0.126 * shifted[:-delay]
+    return shifted
+
+
+def speak(series, text, output, *, role="V", reference=None):
+    """Produce a finished take. Use the returned WAV for subtitles and mouth motion."""
+    if series != "lang" and role != "V":
+        raise ValueError("Character presets are for the village series only")
+    if series == "lang" and role not in VILLAGE_LENGTH:
+        raise ValueError(f"Unknown village role: {role}")
     if mac_voice(series):
-        return narrate(text, output, speed=1.5)
+        path = narrate(text, output, speed=ANH_DUY_TEMPO, reference=reference)
+    else:
+        if reference is not None:
+            raise ValueError("Custom voice references require the Mac Anh Duy provider")
+        path = _tuan_anh(series, text, output)
+    if series == "lang" and VILLAGE_LENGTH[role] != 100:
+        sr, samples = wavfile.read(path)
+        if samples.dtype != np.int16 or samples.ndim != 1:
+            raise ValueError("Expected mono PCM16 speech")
+        shifted = village_pitch(samples, role, sr)
+        gain = 32767 / max(32767, np.max(np.abs(shifted)))
+        wavfile.write(path, sr, np.rint(shifted * gain).astype(np.int16))
+    return path
+
+
+def _tuan_anh(series, text, output):
     output = Path(output)
     if output.suffix.lower() != ".wav" or not text.strip():
         raise ValueError("Provide nonempty speech and a WAV output path")
