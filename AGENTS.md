@@ -2,6 +2,14 @@
 
 Welcome! This repository is an open-source (MIT) pure-code motion graphics & YouTube explainer video studio for AI coding agents (**Google Antigravity**, **Claude Code**, **OpenAI Codex**, **Cursor**, and **Gemini CLI**).
 
+## Khi người dùng yêu cầu tạo video bằng một câu
+
+- “Tạo 1 video Ở cái làng này” hoặc “Ở thị trấn này” → `lang`. Đọc [quy trình](series/README.md), [mã tạo nhân vật](series/village.js) và [cách gọi](series/check.html). Dùng `createVillage(...).hero()` cho Nam trong phim và thumbnail. Không tự vẽ lại mẫu bằng hình khối khác.
+- “Tạo 1 video Bạn đã phát minh” hoặc “Bạn đã phát minh ra” → `phat-minh`. Đọc [quy trình](series/README.md), [mã mô phỏng](series/invention.js) và [cách gọi](series/check.html). Dùng `createInvention(st, subs)`.
+- Nhận cả câu không dấu, viết hoa và đề tài sau tên series. Nếu chưa có đề tài, tự nghĩ một tập mới và dựng đến khi có MP4 đã kiểm tra. Chỉ dừng ở ý tưởng nếu người dùng chỉ xin ý tưởng. Yêu cầu cụ thể của người dùng ưu tiên hơn mặc định.
+- Lần đầu tự chạy `npm run studio:setup -- <mã>`, sau đó `npm run studio:check -- <mã>`. Xem ảnh kiểm tra máy tự dựng trong `out/series/`. Đừng yêu cầu người dùng gửi tập cũ. Nếu thiếu dữ liệu riêng, tiếp tục phần độc lập, báo chính xác phần thiếu và ghi rõ bản nháp.
+- Đặt mã từng tập mới trong `episodes/<slug>/`, dữ liệu trong `out/<slug>/`. Chỉ đưa quy trình và thư viện dùng chung lên Git. Không đưa cả tập, hình trích phim, kịch bản, âm thanh hay video lên Git. Không tự push khi được yêu cầu làm video.
+
 ## Local delivery
 - For every new video, create a separate folder under `~/Downloads/video 3d/` named after the video (e.g. `can-cau-thap/`). Save all final files for that video together there, including MP4, thumbnail, subtitles and post text, unless the user requests another destination. Set `CODE_VIDEO_DIR` to that folder for the export process and use `videoPath` from `core/render/video-path.mjs`. Keep intermediate files under `out/`.
 - When a production prompt includes a social media caption, also export a separate UTF-8 `caption.txt` in that video's folder. Copy only the caption verbatim, preserving line breaks, emojis and hashtags. Keep the existing post text and subtitle files separate.

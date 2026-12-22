@@ -2,6 +2,16 @@
 
 Dự án của [xumakha](https://github.com/xumakha) để làm video giải thích bằng Three.js và Canvas. Các cảnh 3D, camera, lời đọc và phụ đề được đồng bộ theo thời gian.
 
+## Làm video bằng một câu lệnh cho AI
+
+Mở thư mục gốc trong Codex và gửi một trong hai câu sau.
+
+> Tạo 1 video Ở cái làng này.
+
+> Tạo 1 video Bạn đã phát minh.
+
+AI sẽ đọc [AGENTS.md](AGENTS.md) và [quy trình hai series](series/README.md). Có thể thêm đề tài ngay sau tên series. Máy mới cần cài công cụ và chuyển riêng giọng đọc, nhạc nền một lần. Mã dùng chung tự dựng nhân vật và hình kiểm tra ngay cả khi chưa có âm thanh.
+
 ## Cảnh đã dựng
 
 | Dự án | Nội dung |

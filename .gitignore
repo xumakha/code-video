@@ -20,3 +20,22 @@ voice-samples/
 *.wav
 *.mp3
 *.mp4
+
+# Private production inputs and local voice profiles
+**/brief.txt
+**/prompt.txt
+**/story.txt
+**/profile.json
+*.safetensors
+*.ckpt
+*.m4a
+*.flac
+*.onnx
+
+# Keep episode sources, generated previews and exports on the production machine.
+/day8/
+/underbed/
+/episodes/
+/series/*.jpg
+/series/*.png
+/series/*.webp

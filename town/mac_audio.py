@@ -8,20 +8,32 @@ from tempfile import TemporaryDirectory
 from core.audio.background import preferred_bed
 
 
+def voice_assets():
+    """Resolve a privately moved Mac kit or the original OmniVoice installation."""
+    home = Path.home()
+    kit = home / ".code-video/anh-duy"
+    portable = (kit / "profile.json").is_file()
+    profile = kit if portable else home / "Documents/Anh Duy Voice"
+    config = json.loads((profile / "profile.json").read_text(encoding="utf-8"))
+    audio = profile / Path(config["reference"]).expanduser()
+    folder = kit / "bin" if portable else home / "Library/Application Support/OmniVoice/anh-duy-bin"
+    engine = folder / "omnivoice-tts-darwin-arm64"
+    snapshots = home / ".cache/huggingface/hub/models--Serveurperso--OmniVoice-GGUF/snapshots"
+    models = [kit / "omnivoice-base-Q8_0.gguf"] if portable else sorted(snapshots.glob("*/omnivoice-base-Q8_0.gguf"))
+    for model in models:
+        codec = model.with_name("omnivoice-tokenizer-Q8_0.gguf")
+        if model.is_file() and codec.is_file():
+            return engine, model, codec, config["language"], audio, profile / "ref.txt"
+    raise FileNotFoundError("OmniVoice Q8 model + tokenizer")
+
+
 def narrate(text, output, *, seed=42, steps=32, speed=1.5, duration=None, reference=None):
     """Return the final Anh Duy WAV at the requested tempo for timing and mixing."""
     if not math.isfinite(speed) or not 0.5 <= speed <= 2:
         raise ValueError("Use a speech tempo from 0.5 to 2.0")
-    home = Path.home()
-    profile = home / "Documents/Anh Duy Voice"
-    config = json.loads((profile / "profile.json").read_text(encoding="utf-8"))
-    audio, transcript = reference or (config["reference"], profile / "ref.txt")
-    engine = home / "Library/Application Support/OmniVoice/anh-duy-bin/omnivoice-tts-darwin-arm64"
-    snapshots = home / ".cache/huggingface/hub/models--Serveurperso--OmniVoice-GGUF/snapshots"
-    model = next((p for p in sorted(snapshots.glob("*/omnivoice-base-Q8_0.gguf"))
-                  if p.is_file() and p.with_name("omnivoice-tokenizer-Q8_0.gguf").is_file()), None)
-    if model is None:
-        raise FileNotFoundError(f"Missing OmniVoice Q8 model or tokenizer in {snapshots}")
+    engine, model, codec, language, audio, transcript = voice_assets()
+    if reference:
+        audio, transcript = reference
     output = Path(output)
     if output.suffix.lower() != ".wav" or not text.strip():
         raise ValueError("Provide nonempty speech and a WAV output path")
@@ -29,8 +41,8 @@ def narrate(text, output, *, seed=42, steps=32, speed=1.5, duration=None, refere
     with TemporaryDirectory(dir=output.parent) as scratch:
         raw = Path(scratch) / "raw.wav"
         subprocess.run([
-            engine, "--model", model, "--codec", model.with_name("omnivoice-tokenizer-Q8_0.gguf"),
-            "--lang", config["language"], "--ref-wav", audio,
+            engine, "--model", model, "--codec", codec,
+            "--lang", language, "--ref-wav", audio,
             "--ref-text", transcript, "--steps", str(steps), "--seed", str(seed),
             *(["--duration", str(duration)] if duration else []),
             "-o", raw,

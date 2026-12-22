@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="vi">
+  <meta charset="utf-8" />
+  <title>Kiểm tra hình học và ánh sáng</title>
+  <script type="importmap">
+    { "imports": { "three": "/node_modules/three/build/three.module.js" } }
+  </script>
+  <body>
+    <script type="module">
+      import * as T from 'three'
+      import { ExplainerStage } from '/core/runtime/stage.js'
+      import { createVillage } from './village.js'
+      import { createInvention } from './invention.js'
+
+      const mechanism = new URLSearchParams(location.search).has('invention')
+      const st = new ExplainerStage({ id: 'series-check', aspect: '9:16', duration: 6, fps: 30 })
+      const font = new FontFace('Montserrat', 'url(/valley-ta/Montserrat-Black.ttf)', {
+        weight: '900',
+      })
+      document.fonts.add(await font.load())
+      const { W, H } = st
+
+      // Neutral test fixtures only. Render a turn, walk, facial expression and grip.
+      if (!mechanism) {
+        const world = new T.Scene()
+        world.background = new T.Color(0xabddfb)
+        const renderer = new T.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true })
+        renderer.setSize((W * 2) / 3, (H * 2) / 3, false)
+        const camera = new T.PerspectiveCamera(44, W / H, 0.009, 510)
+        const rig = createVillage(world, camera, st)
+        const nam = rig.hero()
+        const light = rig.lighting(renderer)
+        rig.box(world, rig.surface('b8b6ae', 2), 0, -0.055, 0, 25, 0.11, 25).receiveShadow = true
+        const grip = rig.box(world, 'ffb423', 0, 0, 0, 0.14, 0.14, 0.14, 0.01)
+        st.start((t) => {
+          rig.begin(t)
+          const x = t >= 2 && t < 4 ? (t - 3) * 0.5 : 0
+          grip.visible = t >= 5
+          if (t < 2) rig.person(nam, x, 0, Math.PI * t, 'smile')
+          else if (t < 4) rig.walk(nam, x, 0, 0.64, (t - 2) * 1.2, 'calm')
+          else if (t < 5) rig.person(nam, x, 0, 0, 'shock', { look: Math.sin(t * 7) })
+          else {
+            rig.person(nam, x, 0, 0, 'grin')
+            grip.position.set(0.59, 1.29 + 0.12 * Math.sin(t * 5), 0.43)
+            const miss = rig.reach(nam, 1, grip.position)
+            if (miss > 0.005) throw Error('Grip error ' + miss)
+          }
+          light(x)
+          if (t >= 4 && t < 5) rig.close(nam, st.isPortrait ? 1.95 : 1.63)
+          else rig.aim(x + 0.34, 1.39, st.isPortrait ? 4.3 : 3.98, x, 1.1, 0)
+          renderer.render(world, camera)
+          st.ctx.drawImage(renderer.domElement, 0, 0, W, H)
+        })
+      } else {
+        const api = createInvention(st, [[0, 6, 'Kiểm tra chuyển động']])
+        const { world, box, mesh, cyl, group } = api
+        const shaft = group(world)
+        mesh(shaft, cyl, 0x374f63, 0, 0, 0, 0.22, 1.8, 0.22).rotation.x = Math.PI / 2
+        for (let k = 0; k < 6; k++) {
+          const spoke = group(shaft)
+          spoke.rotation.z = (k * Math.PI) / 3
+          box(spoke, 0xffb423, 0, 0.68, 0, 0.22, 1.04, 0.32, 0.025)
+          box(spoke, 0x25bdd4, 0, 1.23, 0, 0.67, 0.16, 0.72, 0.025)
+        }
+        box(world, 0x698aa8, 0, -1.51, 0, 15, 0.15, 15)
+        st.start((t) => {
+          shaft.rotation.z = t * 2
+          api.view([2.8 * Math.cos(t), 1.5, 6], [0, 0, 0], 32, t >= 3 ? 3.8 : 0)
+          api.draw()
+          api.captions(t)
+        })
+      }
+    </script>
+  </body>
+</html>
