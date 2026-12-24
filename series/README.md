@@ -84,3 +84,16 @@ Mã vai chọn hiệu ứng cao độ. Trên Mac, truyền thêm `reference=(t�
 3. Dựng thử hành động toàn thân, cận mặt và bối cảnh hoặc góc toàn máy, mặt cắt và kết quả. Xem ở cỡ điện thoại, sửa lỗi xuyên vật, chữ che mặt, chuyển động giật hoặc chi tiết khó thấy. Chạy `node core/render/readcheck.mjs episodes/<slug>/index.html --aspect both`. Khi sửa thư viện hay demo chạy thêm `npm test`.
 4. Đặt CODE_VIDEO_DIR cho riêng tiến trình xuất thành `~/Downloads/video 3d/<slug>` đã mở rộng theo máy. Dùng `videoPath` trong `core/render/video-path.mjs` và `renderExplainer` trong `core/render/render-video.mjs` với aspect 9:16, fps 30, scale 2/3, outMp4 và audioPath trỏ tới bản phối đã kiểm tra. Xuất cùng thư mục MP4, thumbnail PNG, SRT, prompt.txt và caption.txt UTF-8. Nếu có caption người dùng cung cấp, giữ nguyên văn.
 5. Dùng ffprobe kiểm tra MP4 có hình H.264 720 × 1280, tiếng AAC, 30 fps và thời lượng dưới 180 giây cho Shorts. Kiểm tra tiếng và hình khớp ở đầu, giữa, cuối, xem hết đoạn kết. Trả đường dẫn tệp đã xác minh. Giữ mọi sản phẩm trên máy. Không đăng hay đẩy lên Git khi làm tập mới.
+
+### Nhạc chuyển cảnh cho “Ở cái làng này”
+
+Giữ bản MP3 người dùng cung cấp trong `~/.code-video/`, ngoài Git. Dùng `memory` (tệp `burning-memory.mp3`, tối đa 30 giây đầu) khi hồi tưởng, cô đơn. Dùng `cry` (tệp `cry-cigarettes-after-sex.mp3`, tối đa 48 giây đầu) cho đoạn lắng, xúc động hoặc đoàn tụ. Chọn theo nội dung từng cảnh. Sau khi chốt lời thoại, gọi hàm bên dưới trên nền nhạc stereo, trước khi cộng lời và hiệu ứng. Hàm chuyển nhạc tại chỗ, giữ tốc độ gốc và hạ nhạc khi có lời.
+
+```python
+from series.village_music import mix_intro
+
+mix_intro(bg, voice, sr, "memory", start=45, stop=67)
+mix_intro(bg, voice, sr, "cry", start=75, stop=112)
+```
+
+Khi dựng lời, để OmniVoice tự tính thời lượng. Nghe trọn từng câu trước khi căn phụ đề. Nếu đầu câu kéo dài hoặc cuối câu dồn chữ, thu lại theo cụm ý, kiểm tra chỗ ngắt và đo lại WAV. Tránh chèn im lặng giữa các tiếng để che lỗi đọc.
