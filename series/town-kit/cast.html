@@ -1,0 +1,137 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><title>Town Kit · Thử nhân vật</title>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script>
+<style>body{margin:0;background:#10202b;color:white;font:16px system-ui;display:grid;place-items:center}canvas{height:82vh;max-width:100%;object-fit:contain}select{margin:6px;padding:7px;border-radius:8px}</style>
+<body><div id="options"></div>
+<script type="module">
+import * as T from 'three'
+import {townLibrary} from './library.js'
+import {makeDemo} from './studio-demo.js'
+import {townSet} from './sets.js'
+import {clinic} from './index.js'
+import {createVillage} from '../village.js'
+const lib=await townLibrary()
+const world=new T.Scene()
+world.background=new T.Color(0xb4ddf9)
+world.fog=new T.FogExp2(0xffedde,.042)
+const cam=new T.PerspectiveCamera(36,9/16,.05,90)
+const renderer=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true})
+renderer.setSize(720,1280,false)
+document.body.append(renderer.domElement)
+const rig=createVillage(world,cam,{isPortrait:true})
+const lighting=rig.lighting(renderer)
+const sets={}
+for (const key of ['street','school','clinic']){
+ sets[key]=await townSet(lib,rig,world,key)
+ sets[key].visible=key==='street'
+}
+const scene=sets.street
+const items = new Map()
+async function select(name,opts={}){
+ const key=JSON.stringify([name,opts.hair,opts.clothes,opts.eyes,!!opts.rig])
+ if(!items.has(key))items.set(key,await lib.actor(world,name,opts))
+ for(const [k,v] of items)v.root.visible=k===key
+ return items.get(key)
+}
+let current=await select('ben')
+function draw(a,action,t,face,close=false){
+ const h=a.root.scale.x
+ a.play(action,t,{face,loop:true})
+ const y=(close?4.48:2.73)*h
+ const follow=action.startsWith('travel_')?a.joints.Torso.position.z*-h:0
+ cam.position.set(.18,y+.22,(close?5.5:13)*h+follow)
+ cam.lookAt(0,y,follow)
+ lighting(0)
+ renderer.render(world,cam)
+}
+const canvas=renderer.domElement
+window.lib=lib
+window.demo=async()=>{
+ for(const v of items.values())v.root.visible=false
+ window.frame=await makeDemo(lib,world,rig,cam,renderer,lighting,sets)
+}
+window.draw=draw
+window.selectActor=select
+window.verify=async()=>{
+ const test=new T.Group()
+ const speaker=await lib.actor(test,'lily',{rig,eyes:'lashes',hair:'mom',clothes:'nora'})
+ const lines=[{start:0,end:1,amp:[.5,.1,.3],fps:3}]
+ const cues=[{start:0,clip:'idle'},{start:.4,clip:'bounce_wave',end:1}]
+ speaker.hold(lib.prop(test,'mug'))
+ speaker.perform(.45,cues,lines)
+ const pose=speaker.joints.Head.quaternion.clone()
+ speaker.perform(1.2,cues,lines)
+ if(speaker.root.visible)throw Error('Cue did not end')
+ speaker.perform(.45,cues,lines)
+ if(!speaker.root.visible||pose.angleTo(speaker.joints.Head.quaternion)>.00001)throw Error('Cue seek')
+ for(const id of [...Object.keys(lib.catalog.models),...Object.keys(lib.catalog.props)]){
+   const model=lib.catalog.props[id]?lib.prop(test,id):await lib.model(test,id)
+   const bounds=new T.Box3().setFromObject(model)
+   if(!Number.isFinite(bounds.max.y)||bounds.isEmpty())throw Error(id)
+ }
+ for(const key of lib.catalog.clips){
+   current.play(key,.23)
+   const bounds=new T.Box3().setFromObject(current.root)
+   if(!Number.isFinite(bounds.max.y))throw Error(key)
+ }
+ clinic(rig,test)
+}
+window.sheet=async(mode)=>{
+ const names=mode==='cast'?Object.keys(lib.catalog.actors):mode==='faces'?Object.keys(lib.faces):mode==='models'?Object.keys(lib.catalog.models):mode==='props'?Object.keys(lib.catalog.props):lib.catalog.clips
+ const props=mode==='models'||mode==='props'
+ const sheet=document.createElement('canvas'),ctx=sheet.getContext('2d')
+ const cols=mode==='clips'?8:mode==='models'?4:mode==='cast'?11:6,w=165,h=mode==='faces'||props?162:251
+ sheet.width=w*cols;sheet.height=h*Math.ceil(names.length/cols)
+ ctx.textAlign='center';ctx.font='bold 13px Arial'
+ for(const [i,key] of names.entries()){
+   let title=key
+   if(props){
+     scene.visible=false
+     for(const v of items.values())v.root.visible=false
+     const m=mode==='props'?lib.prop(world,key):await lib.model(world,key)
+     title=m.name
+     const bounds=new T.Box3().setFromObject(m)
+     const center=bounds.getCenter(new T.Vector3())
+     const size=bounds.getSize(new T.Vector3()).length()
+     cam.far=600;cam.updateProjectionMatrix()
+     cam.position.copy(center).add(new T.Vector3(-.9,1.2,-3.25).multiplyScalar(size))
+     cam.lookAt(center)
+     lighting(0)
+     world.fog.density=0
+     renderer.render(world,cam)
+     world.fog.density=.042
+     world.remove(m)
+     scene.visible=true
+   }else{
+   const a=await select(mode==='cast'?key:'ben')
+   const action=mode==='clips'?key:'idle'
+   draw(a,action,lib.clips[action].duration*.42,mode==='faces'?key:undefined,mode==='faces')
+   }
+   const x=i%cols*w,y=Math.floor(i/cols)*h
+   ctx.fillStyle='#183049';ctx.fillRect(x,y,w,h)
+   const sh=mode==='faces'||props?458:820
+   ctx.drawImage(canvas,0,(960-sh)*2/3,720,sh*4/3,x,y,w-1,h-22)
+   ctx.fillStyle='#fff';ctx.fillText(title,x+w/2,y+h-6,w-5)
+ }
+ return sheet.toDataURL('image/jpeg',.92)
+}
+window.ready=true
+if(!location.search.includes('capture')){
+ const menu=(names,initial,label)=>{
+  const input=document.createElement('select')
+  input.setAttribute('aria-label',label)
+  for(const k of names)input.add(new Option(k,k))
+  input.value=initial
+  document.querySelector('#options').append(input)
+  return input
+ }
+ const names=Object.keys(lib.catalog.actors)
+ const cast=menu(names,'ben','Nhân vật'),action=menu(lib.catalog.clips,'bounce_wave','Động tác'),face=menu(['auto','original',...Object.keys(lib.faces)],'auto','Biểu cảm')
+ const hair=menu(['Tóc mặc định',...names],'Tóc mặc định','Tóc'),suit=menu(['Đồ mặc định',...names],'Đồ mặc định','Trang phục')
+ const zoom=menu(['Toàn thân','Cận mặt'],'Toàn thân','Góc máy')
+ const env=menu(Object.keys(sets),'street','Bối cảnh')
+ env.onchange=()=>{for(const [k,v] of Object.entries(sets))v.visible=k===env.value}
+ const eyes=menu(['Mặt gốc','Mắt nam','Mắt nữ'],'Mặt gốc','Mắt')
+ cast.onchange=hair.onchange=suit.onchange=eyes.onchange=async()=>{current=await select(cast.value,{rig:eyes.selectedIndex?rig:undefined,eyes:eyes.selectedIndex===2?'lashes':'classic',hair:hair.selectedIndex?hair.value:cast.value,clothes:suit.selectedIndex?suit.value:cast.value})}
+ renderer.setAnimationLoop(ms=>draw(current,action.value,ms/1000,face.value==='auto'?undefined:face.value,!!zoom.selectedIndex))
+}
+</script></body></html>

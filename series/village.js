@@ -246,7 +246,69 @@ export function createVillage(stage, cam, st, track = []) {
         0.136,
       )
   }
-  function mask(p) {
+  // Local +x always points toward the temple. Mirror the complete lid and lashes together.
+  function drawLashEye(c, x, y, side, mood, blink, gaze) {
+    const closed = blink || ['eyes', 'laugh', 'cry'].includes(mood)
+    const wide = mood === 'shock' || mood === 'fear'
+    const stern = mood === 'angry' || mood === 'stern'
+    const sad = ['sad', 'fear', 'cry'].includes(mood)
+    const tilt = stern ? -0.36 : sad ? 0.22 : mood === 'confused' ? side * 0.23 : -0.05
+    c.save()
+    c.translate(x, y + 4)
+    c.scale(side, 1)
+    c.rotate(tilt)
+    c.fillStyle = '#100d14'
+    c.beginPath()
+    const top = wide ? -67 : stern ? -15 : -38
+    const bottom = wide ? 58 : stern ? 32 : 44
+    if (closed) {
+      const bend = mood === 'laugh' ? -52 : 29
+      c.moveTo(-54, 0)
+      c.quadraticCurveTo(0, bend - 10, 70, -10)
+      c.quadraticCurveTo(0, bend + 20, -54, 0)
+    } else {
+      c.moveTo(-56, top + 9)
+      c.quadraticCurveTo(-9, top - (wide ? 20 : 4), 54, top)
+      c.lineTo(77, top - 11)
+      c.lineTo(59, top + 17)
+      c.bezierCurveTo(60, bottom, 32, bottom, -5, bottom)
+      c.quadraticCurveTo(-57, bottom, -56, top + 9)
+    }
+    c.closePath()
+    c.fill()
+    if (!closed) {
+      // Keep the lashes fixed while the iris moves behind the lid.
+      c.save()
+      c.beginPath()
+      c.moveTo(-49, top + 17)
+      c.quadraticCurveTo(-9, top + (wide ? -9 : 6), 51, top + 10)
+      c.bezierCurveTo(53, bottom - 7, 27, bottom - 7, -5, bottom - 7)
+      c.quadraticCurveTo(-48, bottom - 7, -49, top + 17)
+      c.closePath()
+      c.clip()
+      c.fillStyle = '#fffdf1'
+      c.fill()
+      const look = side * Math.max(-1, Math.min(1, gaze))
+      const radius = (bottom - top) * 0.48
+      c.fillStyle = '#100d14'
+      c.beginPath()
+      c.ellipse(-2 + 17 * look, bottom - 13 - radius, 42, radius, 0, 0, TAU)
+      c.fill()
+      c.restore()
+    }
+    // Taper the outer lashes so the silhouette stays clear in wide shots.
+    const edge = closed ? (mood === 'laugh' ? -13 : 7) : wide ? 36 : stern ? 12 : 24
+    const length = closed ? 0.7 : 1
+    c.beginPath()
+    c.moveTo(43, edge)
+    c.lineTo(66, edge + 22 * length)
+    c.lineTo(34, edge + 6)
+    c.lineTo(39, edge + 37 * length)
+    c.lineTo(16, edge + (closed ? 3 : 12))
+    c.fill()
+    c.restore()
+  }
+  function mask(p, eyes) {
     let map = paint(512, 320, () => {}),
       ctx = map.image.getContext('2d'),
       prev = ''
@@ -284,7 +346,9 @@ export function createVillage(stage, cam, st, track = []) {
       for (let k of [-1, 1]) {
         let x = 256 + k * 92,
           y = 122
-        if (blink || mood === 'eyes' || mood === 'laugh' || mood === 'cry') {
+        if (eyes === 'lashes') {
+          drawLashEye(c, x, y, k, mood, blink, gaze)
+        } else if (blink || mood === 'eyes' || mood === 'laugh' || mood === 'cry') {
           stroke(x - 55, y, x, y + (mood === 'laugh' ? -57 : 31), x + 55, y)
         } else {
           oval(x, y, shock ? 71 : 63, shock ? 68 : 56, '#fffdf1', 7, -0.13 * k)
@@ -601,6 +665,7 @@ export function createVillage(stage, cam, st, track = []) {
     view,
     lighting,
     surface,
+    mask,
     box: B,
     group: G,
     hair: { brun, blond, silver, jet },

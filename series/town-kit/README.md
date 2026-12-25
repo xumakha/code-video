@@ -43,3 +43,58 @@ node --test series/town-kit/test.mjs
 node series/preview.mjs lang
 node core/render/readcheck.mjs series/check.html --aspect both
 ```
+
+## Thư viện diễn viên và đạo cụ cục bộ
+
+Chạy từ thư mục gốc sau khi cài phụ thuộc của project. Cần Python có NumPy.
+Bộ nhập chạy các module Python chuyển động của Town Story Engine. Chỉ trỏ
+đến bản nguồn tin cậy. Nếu bỏ đường dẫn, công cụ tìm town-story-engine-main
+nằm cạnh project này.
+
+```sh
+python series/town-kit/import_town.py ../town-story-engine-main
+npm run town:cast
+npm run town:verify -- --film
+```
+
+Trên Windows có thể thay python bằng out/venv/Scripts/python.exe và npm bằng npm.cmd.
+Lệnh town:cast phục vụ trang chọn nhân vật tại http://127.0.0.1:18846/series/town-kit/cast.html.
+Đổi cổng qua TOWN_PORT. Lệnh town:verify chạy độc lập và tạo các bảng ảnh trong
+out/town-library. Tùy chọn --film xuất thêm video mẫu 12 giây không âm thanh bằng FFmpeg.
+
+```js
+import { townLibrary } from './town-kit/library.js'
+import { townSet } from './town-kit/sets.js'
+
+const lib = await townLibrary()
+const school = await townSet(lib, rig, world, 'school')
+const mai = await lib.actor(world, 'lily', {
+  clothes: 'nora', hair: 'mom', rig, eyes: 'lashes'
+})
+mai.root.position.set(0, 0, 0)
+const mug = lib.prop(world, 'mug')
+mai.hold(mug, 'Right')
+const cues = [
+  { start: 0, clip: 'idle', face: 'smile' },
+  { start: 1, end: 3, clip: 'bounce_nod', face: 'happy', series: false }
+]
+// Trong vòng lặp, sau rig.begin(t), truyền các lượt thoại riêng của Mai.
+mai.perform(t, cues, [{start: 1, end: 2, fps: 5, amp: [0, .4, .8, .2, 0]}])
+```
+
+- Truyền rig để dùng nét mặt series, eyes chọn classic hoặc lashes. Bỏ rig
+  hoặc đặt series thành false để dùng biểu cảm từ project nguồn. Chọn original
+  cho mặt mặc định, classic/happy cho biến thể cổ điển. Khẩu hình dùng biên độ
+  đã chuẩn hóa theo từng mẫu. API play nhận thời gian cục bộ và perform nhận
+  thời gian toàn phim. Đặt blend bằng 0 khi chuyển cảnh cứng.
+- Danh mục lib.catalog chứa actors, faces, clips, props, models, sounds, fonts,
+  seats, surfaces và sets. Tạo model bằng await lib.model(world, tên hoặc ID).
+  Dùng ID khi tên trùng nhau. Xem stats.mesh_fail và stats.skipped để kiểm tra
+  dữ liệu thiếu của model nguồn. Chỉ street, school và clinic là cảnh 3D lắp sẵn.
+  Các mục sets khác là thông tin bố trí gốc theo trục Z hướng lên.
+- Tệp âm thanh nằm trong out/town-library/sfx. lib.sound trả đường dẫn WAV.
+  Nhạc nền và giọng đọc vẫn theo quy trình của từng series.
+- Nguồn chuyển động từ bounce/core, bounce/moves và assets/anims/r6.json.
+  Mã dựng đạo cụ chuyển từ bounce/render/proplib.py. Xem LICENSE.
+  Các vật phẩm Roblox, hiệu ứng âm thanh và phông chữ giữ điều khoản nguồn.
+  Không đưa out/town-library, dữ liệu riêng hoặc bản render vào Git.

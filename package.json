@@ -38,6 +38,8 @@
     "studio:setup": "node series/setup.mjs",
     "studio:check": "node series/check.mjs",
     "studio:preview": "node series/preview.mjs",
+    "town:cast": "node series/town-kit/serve.mjs",
+    "town:verify": "node series/town-kit/verify.mjs",
     "render": "node core/render/render-video.mjs",
     "readcheck": "node core/render/readcheck.mjs",
     "serve": "node core/render/server.mjs",
