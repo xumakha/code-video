@@ -10,6 +10,7 @@
       import * as T from 'three'
       import { ExplainerStage } from '/core/runtime/stage.js'
       import { createVillage } from './village.js'
+      import { street, poseTrack } from './town-kit/index.js'
       import { createInvention } from './invention.js'
 
       const mechanism = new URLSearchParams(location.search).has('invention')
@@ -30,7 +31,11 @@
         const rig = createVillage(world, camera, st)
         const nam = rig.hero()
         const light = rig.lighting(renderer)
-        rig.box(world, rig.surface('b8b6ae', 2), 0, -0.055, 0, 25, 0.11, 25).receiveShadow = true
+        await street(rig, world)
+        const react = poseTrack([
+          [4, { lean: -0.12, turn: 0.31, right: -0.85, rightOut: 0.27 }],
+          [4.4, { lean: 0, turn: -0.17, right: 0, rightOut: 0 }],
+        ])
         const grip = rig.box(world, 'ffb423', 0, 0, 0, 0.14, 0.14, 0.14, 0.01)
         st.start((t) => {
           rig.begin(t)
@@ -38,7 +43,10 @@
           grip.visible = t >= 5
           if (t < 2) rig.person(nam, x, 0, Math.PI * t, 'smile')
           else if (t < 4) rig.walk(nam, x, 0, 0.64, (t - 2) * 1.2, 'calm')
-          else if (t < 5) rig.person(nam, x, 0, 0, 'shock', { look: Math.sin(t * 7) })
+          else if (t < 5) {
+            rig.person(nam, x, 0, 0, 'shock', { look: Math.sin(t * 7) })
+            react(nam, t)
+          }
           else {
             rig.person(nam, x, 0, 0, 'grin')
             grip.position.set(0.59, 1.29 + 0.12 * Math.sin(t * 5), 0.43)
