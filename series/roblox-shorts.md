@@ -44,7 +44,7 @@ Thang 10: hook trực quan (3), khả năng giữ chân nhờ câu hỏi và leo
 | R22 Khởi nghiệp bằng cách farm Aura | — | — | — | — | — |
 | R23 Cấm đào sâu quá 1 mét • ba tiếng gõ | — | — | — | — | — |
 | R24 Độ yêu thích • bố ghét tôi | — | — | — | — | — |
-| R25 Bức tượng của bố • người mất để lại tượng | — | — | — | — | — |
+| R25 Bức tượng của bố • người mất để lại tượng | Bước thứ ba | Tượng lưu khoảnh khắc hạnh phúc nhất. | Đôi tất rách và cuộn băng sao đỏ. | Bố đón Minh khi con mới đi được hai bước. | — |
 | R26 Tắm là phạm pháp | — | — | — | — | — |
 | R27 Gương chậm 10 giây | — | — | — | — | — |
 | R28 Chợ bán tuổi thọ | — | — | — | — | — |
