@@ -1,0 +1,147 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>An Bình × An Phú • Ở cái làng này</title>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#102329;font:900 12px Montserrat,system-ui;color:#ffefd8}canvas{display:block;width:100vw;height:100dvh}nav{position:fixed;left:16px;right:16px;top:12px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;pointer-events:none}nav>*{pointer-events:auto;background:#112d32ee;color:#fff4da;padding:10px;border:1px solid #ffffff40;border-radius:10px;font:inherit}button{cursor:pointer}b{color:#ffce73!important;font-weight:900!important}aside{position:fixed;bottom:12px;left:16px;background:#0d222aeb;border-radius:8px;padding:8px;pointer-events:none}#load{position:absolute;top:45%;width:100%;text-align:center}#pick{max-height:50vh;overflow:auto}</style>
+<body><div id="load">Đang dựng An Bình và An Phú…</div>
+<nav><b>AN BÌNH × AN PHÚ</b><select id="place" aria-label="Địa điểm"></select><select id="mode" aria-label="Góc máy"><option value="wide">Toàn cảnh</option><option value="actor">Toàn thân</option><option value="close">Cận mặt</option><option value="map">Từ trên cao</option></select><select id="weather" aria-label="Ánh sáng"><option value="day">Ban ngày</option><option value="sunset">Hoàng hôn</option><option value="night">Ban đêm</option><option value="rain">Trời mưa</option></select><button id="play">Chạy máy</button><button id="npc">Dân làng ✓</button><button id="nam">Nam –</button><button id="portrait">Khung dọc</button><button id="save">Lưu góc</button><select id="saved" aria-label="Góc đã lưu"><option>Góc đã lưu</option></select><button id="copy">Chép góc máy</button></nav><aside>Kéo để xoay · Chuột phải để di chuyển · Lăn để thu phóng · ← → đổi cảnh · H ẩn bảng</aside>
+<script type="module">
+import * as T from 'three'
+import { OrbitControls } from '/node_modules/three/examples/jsm/controls/OrbitControls.js'
+import {createValley} from './valley.js'
+const $=s=>document.querySelector(s)
+const capture=location.search.includes('capture')
+const world=new T.Scene(),cam=new T.PerspectiveCamera(48,16/9,.05,750)
+const renderer=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:capture,powerPreference:'high-performance'})
+document.body.append(renderer.domElement)
+const map=await createValley(world,cam,renderer)
+const {places,mark,shot}=map
+const hero=map.rig.hero()
+const hud=document.querySelector('nav')
+if(!capture){
+ const button=document.createElement('button')
+ button.textContent='Bản đồ • M'
+ button.id='atlas'
+ hud.prepend(button)
+}
+function resize(w,h){
+ renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()
+}
+function pose(id,t,show){
+ map.rig.begin(t)
+ const [x,y,z]=mark(id)
+ if(show&&!['overview','valley','01'].includes(id))map.rig.person(hero,x,z,Math.atan2(cam.position.x-x,cam.position.z-z)-.09,'smile',{y:y+.04})
+}
+function draw(id,t,opts={}){
+ map.view(id,t,opts)
+ pose(id,t,opts.nam??false)
+ renderer.render(world,cam)
+}
+window.api={draw,resize,map,world,cam,renderer}
+$('#load').remove()
+if(capture){
+ $('nav').remove();$('aside').remove()
+}else{
+ const controls=new OrbitControls(cam,renderer.domElement)
+ controls.maxPolarAngle=1.66;controls.minDistance=1;controls.maxDistance=720
+ const place=$('#place'),mode=$('#mode'),weather=$('#weather')
+ for(const [name,rows] of [['Liên xã',places.filter(p=>p.point)],['An Phú',places.filter(p=>!p.A&&!p.point)],['An Bình',places.filter(p=>p.A)]]){
+  const group=document.createElement('optgroup');group.label=name;place.append(group)
+  for(const p of rows)group.append(new Option(p.label,p.id))
+ }
+ place.value=places.some(p=>p.id===location.hash.slice(1))?location.hash.slice(1):'gate'
+ let extras=true,nam=false,portrait=location.search.includes('portrait'),run=null
+ $('#play').onclick=()=>{run=run===null?{start:null}:null;$('#play').textContent=run?'Dừng':'Chạy máy'}
+ const reset=()=>{
+   run=null;$('#play').textContent='Chạy máy'
+   resize(portrait?720:innerWidth,portrait?1280:innerHeight)
+   Object.assign(renderer.domElement.style,{width:portrait?'min(56.25dvh,100vw)':'100vw',height:portrait?'min(100dvh,177.78vw)':'100dvh',margin:'auto'})
+   const id=place.value
+   history.replaceState(null,'','#'+id)
+   const [,to]=shot(id,mode.value,cam.aspect)
+   map.view(id,0,{mode:mode.value,progress:.28})
+   controls.target.fromArray(to);controls.update()
+ }
+ place.onchange=mode.onchange=window.onresize=reset
+ $('#npc').onclick=e=>{extras=!extras;e.target.textContent='Dân làng '+(extras?'✓':'–')}
+ $('#nam').onclick=e=>{nam=!nam;e.target.textContent='Nam '+(nam?'✓':'–')}
+ $('#portrait').onclick=e=>{portrait=!portrait;e.target.textContent=portrait?'Toàn màn hình':'Khung dọc';reset()}
+ const snapshot=()=>({id:place.value,from:cam.position.toArray(),to:controls.target.toArray(),fov:cam.fov,weather:weather.value,extras,nam})
+ const saved=$('#saved')
+ let bookmark=[]
+ try{bookmark=JSON.parse(localStorage.getItem('an-phu-cameras-v1')||'[]')}catch{}
+ for(const v of bookmark)saved.add(new Option(v.title))
+ $('#save').onclick=()=>{
+  const title=prompt('Đặt tên cho góc máy',place.selectedOptions[0].text+' • '+(bookmark.length+1))
+  if(!title)return
+  bookmark.push({title,...snapshot()});saved.add(new Option(title));saved.selectedIndex=bookmark.length
+  try{localStorage.setItem('an-phu-cameras-v1',JSON.stringify(bookmark))}catch{alert('Trình duyệt chỉ giữ góc trong phiên này. Hãy chép góc máy để lưu lâu dài.')}
+ }
+ saved.onchange=()=>{
+  const q=bookmark[saved.selectedIndex-1];if(!q)return
+  place.value=q.id;weather.value=q.weather;mode.value='wide';reset()
+  if(nam!==q.nam)$('#nam').click()
+  if(extras!==q.extras)$('#npc').click()
+  cam.position.fromArray(q.from);controls.target.fromArray(q.to);cam.fov=q.fov;cam.updateProjectionMatrix();controls.update()
+ }
+ const atlas=document.createElement('dialog')
+ atlas.style.cssText='border:0;border-radius:16px;background:#163739;color:white;width:min(1080px,92vw);padding:10px'
+ atlas.innerHTML='<div style="padding:7px">AN BÌNH　←　ĐƯỜNG LIÊN XÃ　→　AN PHÚ　 •　Chọn một điểm để đến đó <button style="float:right">Đóng ×</button></div><div id="plan" style="position:relative;margin-top:12px"></div>'
+ document.body.append(atlas)
+ atlas.querySelector('button').onclick=()=>atlas.close()
+ const plan=$('#plan')
+ const points=[['02','Cổng'],['07','Trường'],['13','Tiệm in'],['20','Chợ'],['22','Đài nước'],['27','Nhà Nam'],['30','Đình'],['32','Sân bóng'],['34','Bệnh viện'],['37','Kho'],['39','Cao ốc'],['42','Cầu đỏ'],['44','Ruộng'],['rest','Trạm nghỉ'],['road','Đường liên xã'],['forest','Rừng'],['lab','Viện'],['energy','Điện gió'],['school','Trường'],['hospital','Bệnh viện'],['home','Nhà Nam'],['market','Chợ'],['coast','Biển'],['pond','Ao sen'],['gate','Cổng'],['bridge','Cầu'],['farm','Trại'],['pier','Bến đò']]
+ const openPlan=()=>{
+  if(atlas.open){atlas.close();return}
+  if(!plan.children.length){
+   const img=document.createElement('img')
+   img.src=globalThis.atlasURL||'/out/an-phu/atlas.jpg'
+   img.style.cssText='width:100%;display:block;aspect-ratio:2/1;border-radius:8px'
+   plan.append(img)
+   for(const [id,title] of points){
+    let [x,,z]=mark(id)
+    if(id==='rest'){x-=24;z-=19}
+    if(id==='road'){x+=17;z+=14}
+    const btn=document.createElement('button');btn.textContent=title
+    btn.title=title;btn.style.cssText='position:absolute;transform:translate(-50%,-50%);font:900 clamp(8px,.84vw,11px) Montserrat;border:1px solid #faf1c8;border-radius:7px;background:#102e32e8;color:white;padding:4px;white-space:nowrap;left:'+((x+618)/800*100)+'%;top:'+((z+196)/400*100)+'%'
+    btn.onclick=()=>{place.value=id;mode.value='wide';reset();atlas.close()}
+    plan.append(btn)
+   }
+  }
+  atlas.showModal()
+ }
+ $('#atlas').onclick=openPlan
+ $('#copy').onclick=async e=>{
+  const arr=v=>v.toArray().map(n=>+n.toFixed(3))
+  const preset=JSON.stringify({...snapshot(),from:arr(cam.position),to:arr(controls.target)})
+  try{await navigator.clipboard.writeText(preset)}catch{prompt('Sao chép thông số này',preset);return}
+  e.target.textContent='Đã chép'
+ }
+ window.onkeydown=e=>{
+  if(e.key.toLowerCase()==='m')openPlan()
+  if(e.key.toLowerCase()==='h')for(const el of [$('nav'),$('aside')])el.style.display=el.style.display==='none'?'':'none'
+  if(e.target.tagName!=='SELECT'&&['ArrowLeft','ArrowRight'].includes(e.key)){
+   place.selectedIndex=(place.selectedIndex+(e.key==='ArrowRight'?1:-1)+places.length)%places.length;reset()
+  }
+ }
+ reset()
+ renderer.setAnimationLoop(ms=>{
+  if(atlas.open)return
+  const t=ms/1000
+  if(run){
+   run.start??=t
+   const p=places.find(q=>q.id===place.value)
+   const u=Math.min(1,(t-run.start)/(p.Giay??5))
+   const [from,to]=shot(p.id,mode.value,cam.aspect,u)
+   if(!p.A)from[0]+=3*(1-u)
+   cam.position.fromArray(from);controls.target.fromArray(to)
+   if(u>=1){run=null;$('#play').textContent='Chạy máy'}
+  }
+  controls.update()
+  map.update(t,{id:place.value,target:controls.target.toArray(),weather:weather.value,extras,traffic:true,wide:controls.getDistance()>55})
+  pose(place.value,t,nam)
+  renderer.render(world,cam)
+ })
+}
+window.READY=true
+</script></body></html>

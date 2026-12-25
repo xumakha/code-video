@@ -1,0 +1,16 @@
+﻿export const names={
+poly:'Vòi nước ngoài sân|Vòi nước nhà bếp|Vòi nước lavabo|Bóng bay xanh|Chùm bóng bay|Bóng bay có dây|Khinh khí cầu|Cờ lê|Cưa tay|Búa gỗ|Thang chữ A|Hộp dụng cụ|Xà beng|Búa tạ|Ống nước|Xe đạp|Xe máy|Điện thoại|Điện thoại thông minh|Ba lô|Cặp da|Nồi cơm điện|Gà trống|Chợ làng|Sạp chợ|Sách màu|Luống rau|Nhà kho nông trại|Tháp chứa hạt|Nông trại|Vàng thỏi|Túi tiền|Đồng xu|Đồng hồ báo thức|Đồng hồ đếm ngược|Kính thiên văn|Nhà gỗ|Nhà mái xám|Dãy nhà phố|Nhà mái ngói|Chòi gỗ|Nhà gỗ mái đỏ|Nhà phố ba tầng|Nhà tranh|Giếng nước|Cây tre|Bụi tre|Cây dừa|Hoa dại|Bụi hoa|Hoa súng|Đài phun nước|Tháp nước|Bồn nước|Cột điện cao thế|Ăng ten|Hàng rào|Ghế công viên|Đèn đường|Đèn lồng|Bàn học|Xe buýt trường học (trục dọc)|Thỏ bông|Mũ lưỡi trai|Pin|Tấm pin mặt trời|Đập nước|Xe cứu thương|Cầu gỗ cong|Xe buýt vàng|Thỏi vàng đơn|Rèm đôi|Đá quý|Thỏi vàng|Hành tây cắt đôi|Đèn sân khấu|Sân khấu|Hộp khăn giấy|Phòng chiếu|Rạp chiếu phim|Rạp nhỏ|Nội thất cà phê|Quán góc phố|Hộp bắp rang|Xe bắp rang|Mèo|Cà phê đá xay|Máy in|Sách xếp đứng|Quầy chợ|Máy quay phim|Quầy hội chợ|Cúp vô địch|Băng VHS|Đầu video|Máy ảnh|Găng quyền anh|Võ đài quyền anh',
+'city-suburban':Array.from('ABCDEFGHIJKLMNO',c=>'Nhà ngoại ô '+c).join('|')+'|Cây ven đường|Bồn cây|Rào thấp',
+'city-commercial':'Tòa nhà A|Tòa nhà C|Tòa nhà F|Tòa nhà H|Tòa nhà J|Cao ốc A|Cao ốc D',
+furniture:'Bồn rửa mặt|Bồn rửa vuông|Bồn tắm|Buồng tắm|Bồn cầu|Gương phòng tắm|Máy giặt|Máy sấy|Giường tầng|Giường đôi|Giường đơn|Đèn bàn|Đèn đứng|Ghế sofa|Ghế bành|Tivi màn phẳng|Tivi cổ|Đài radio|Tủ lạnh|Tủ lạnh đôi|Bồn rửa bát|Bếp nấu|Máy xay sinh tố|Lò vi sóng|Máy pha cà phê|Tủ bếp|Bàn làm việc|Máy tính xách tay|Ghế xoay|Màn hình máy tính|Bàn phím|Chuột máy tính|Ghế gỗ|Sách|Giá sách|Bàn nhỏ|Bàn ăn|Bàn tròn|Bàn trà|Thùng giấy mở|Thùng giấy đóng|Thùng rác|Chậu cây|Quạt trần|Ghế dài|Gấu bông|Thảm',
+'mini-market':'Máy tính tiền|Quầy bánh mì|Quầy trái cây|Tủ đông|Tủ mát|Kệ hàng túi|Kệ hàng hộp|Giỏ mua hàng|Xe đẩy siêu thị',
+survival:'Xô nước|Rìu|Búa|Cuốc|Cuốc chim|Xẻng|Bàn chế tạo|Lều|Bếp lửa|Cá lớn|Chai nước|Thùng phuy|Rương|Ván gỗ|Tảng đá|Khúc gỗ',
+car:'Xe giao hàng|Xe cứu hỏa|Xe rác|Xe cảnh sát|Xe đua|Xe thể thao|Ô tô con|Taxi|Máy kéo|Xe xúc|Xe tải|Xe van|Xe SUV',
+food:'Táo|Chuối|Bánh mì|Súp lơ|Burger|Bánh sinh nhật|Cà rốt|Bắp cải|Phô mai|Dừa|Trứng|Cá|Nho|Bánh mì xúc xích|Cơm nắm|Rau trộn|Bánh kẹp|Bí ngô|Bát súp|Bát|Đĩa|Tách trà|Lon nước|Chai tương cà|Dao bếp|Thìa|Chảo|Nồi|Thớt|Đũa|Sô cô la|Khoai tây chiên|Hộp sữa',
+factory:'Bánh răng|Băng chuyền|Băng chuyền dài|Cần cẩu|Cần gạt|Máy công nghiệp|Ống nối máy|Nút bấm|Ống thủy tinh',
+nature:'Thuyền|Xương rồng|Củi lửa trại|Cầu gỗ|Đá lớn|Cây sồi|Cây cọ'
+}
+export const categories={'city-suburban':'Nhà cửa','city-commercial':'Nhà cửa',furniture:'Nội thất','mini-market':'Chợ & cửa hàng',survival:'Dụng cụ',food:'Đồ ăn & bếp',factory:'Máy móc',nature:'Cảnh quan',car:'Xe cộ'}
+export function tag(i){
+ for(const [limit,label] of [[3,'Vòi nước'],[7,'Lễ hội'],[15,'Dụng cụ'],[17,'Xe cộ'],[22,'Đời sống'],[25,'Chợ & cửa hàng'],[26,'Đời sống'],[30,'Nông trại'],[36,'Đời sống'],[44,'Nhà cửa'],[61,'Cảnh quan'],[62,'Xe cộ'],[66,'Đời sống'],[67,'Cảnh quan'],[68,'Xe cộ'],[69,'Cảnh quan'],[70,'Xe cộ'],[78,'Đời sống'],[83,'Nhà cửa'],[98,'Đời sống']])if(i<limit)return label
+}

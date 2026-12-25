@@ -98,3 +98,56 @@ mai.perform(t, cues, [{start: 1, end: 2, fps: 5, amp: [0, .4, .8, .2, 0]}])
   Mã dựng đạo cụ chuyển từ bounce/render/proplib.py. Xem LICENSE.
   Các vật phẩm Roblox, hiệu ứng âm thanh và phông chữ giữ điều khoản nguồn.
   Không đưa out/town-library, dữ liệu riêng hoặc bản render vào Git.
+
+## Phòng diễn R6
+
+Mở /series/town-kit/motions.html từ máy chủ của dự án. Chạy node series/town-kit/pack-motions.mjs để đóng gói Town-Kit-100.html dùng ngoại tuyến. Trang này trình diễn 100 clip mới, 8 cặp và 5 nhóm. Danh sách lib.catalog.clips trong lúc chạy bao gồm cả 80 clip gốc. Các clip mới dùng tiền tố v_, được biên dịch khi dùng lần đầu với tối thiểu 60 mẫu mỗi giây.
+
+~~~js
+const nam = await lib.actor(world, 'jax', { rig, eyes:'classic' })
+const mai = await lib.actor(world, 'lily', { rig, eyes:'lashes' })
+const cues = [
+  { start:0, clip:'v_ponder', loop:true },
+  { start:1.7, clip:'v_doubletake', blend:.14 },
+  { start:3.3, clip:'v_explain', blend:.18 }
+]
+nam.perform(t, cues, speech)
+~~~
+
+Dùng một cách điều khiển cho mỗi nhân vật trong một cảnh. Clip bước đi, bay và leo chạy tại chỗ. Đặt đường di chuyển của root theo thời gian trong cảnh. Dùng actor.hold cho đạo cụ cầm tay. Các động tác cần điểm tiếp xúc nên được kiểm tra lại theo tỉ lệ và trang phục của diễn viên.
+
+~~~js
+// Hai diễn viên và quà ở cùng một nhóm. Đặt vị trí của nhóm trong cảnh.
+lib.duet(nam, mai, 'handoff', t, gift)
+
+// Trong một cảnh khác, truyền danh sách theo thứ tự từ trái sang phải.
+lib.ensemble(cast, 'applause', t, 3)
+~~~
+
+Các cặp gồm handshake, greeting, handoff, collision, apology, argument, embrace, highfive. Các nhóm gồm applause, audience, celebration, surprise, conversation. Nhóm cấp tối đa 10 clip khác nhau trước khi quay vòng. Nếu có nhiều hàng, chọn seed lệch nhau giữa các hàng và kiểm tra góc máy. Không dùng cùng clip cho các nhân vật đứng cạnh nhau. Có thể truyền tùy chọn biểu cảm và âm lượng thoại riêng ở tham số thứ năm theo thứ tự diễn viên.
+
+Kiểm tra bằng node --test series/town-kit/motion-bank.test.mjs và node series/town-kit/verify-motions.mjs. Ảnh thử nằm trong out/motion-qa.
+
+## Kho đạo cụ 3D có sẵn
+
+Mở Kho-dao-cu.html trong thư mục Downloads/video 3d/kho-dao-cu để tìm theo tên tiếng Việt, mã, tác giả hoặc giấy phép. HTML chứa ảnh xem trước. Mô hình và texture nằm trong series/town-kit/local-props, tách khỏi out của các tập. Nguồn Kenney CC0 được tải qua bản lưu shorepine/kenney cố định theo commit. Mỗi mẫu từ Poly Pizza lưu trang gốc, tác giả và giấy phép.
+
+~~~js
+const props = await lib.everyday()
+const house = await props.place(world, 'poly/cabin', {at:[0,0,-8], size:8, yaw:.24})
+const tap = await props.place(world, 'poly/faucet', {at:[-1.4,1.1,0]})
+const balloon = await props.place(world, 'poly/balloon', {at:[.6,1,0]})
+const credits = props.credits()
+~~~
+
+size đặt cạnh dài nhất của hộp bao theo đơn vị cảnh. at đặt giữa đáy, hoặc tâm nếu dùng center:true. yaw tính bằng radian. Các bản sao dùng chung vật liệu, cần clone vật liệu trước khi đổi màu riêng. Đối với đạo cụ chuyển động, tự đặt điểm xoay và đường chuyển động. Xem props-check.html để tham khảo cách dựng cảnh. Khi làm video dùng credits() sau khi thêm mô hình, chuyển chuỗi từ trang render về tiến trình xuất để ghi công. Có thể truyền danh sách mã thực sự xuất hiện cho credits(ids) nếu đã tải trước nhiều mẫu.
+
+Các mô hình và texture có sẵn sau khi kéo Git. Xem [nguồn và giấy phép](local-props/CREDITS.md). Chỉ cần Python với requests và lệnh get-props.py nếu phải tải lại tệp thiếu. Sau khi cài phụ thuộc, chạy hai lệnh Node từ thư mục gốc để kiểm tra và dựng trang tra cứu.
+
+~~~sh
+python series/town-kit/get-props.py
+node series/town-kit/verify-props.mjs
+node series/town-kit/prop-catalog.mjs
+~~~
+
+Đặt CODE_VIDEO_DIR cho bước cuối nếu muốn đổi thư mục chứa HTML. Trang tra cứu chạy ngoại tuyến và không cần Roblox Studio.

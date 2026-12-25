@@ -1,10 +1,12 @@
 import * as T from 'three'
 import { RoundedBoxGeometry } from '/node_modules/three/examples/jsm/geometries/RoundedBoxGeometry.js'
+import { haircut, hairStyles, makeHairLibrary } from './hairstyles.js'
 
 // Shared original R6-style character factory. +Y up, +Z forward, origin at feet.
 // Build once per scene. Call begin(seconds) before posing visible actors each frame.
 export function createVillage(stage, cam, st, track = []) {
   const cast = []
+  const addHair = makeHairLibrary()
   let t = 0
   const pi = Math.PI,
     { sin, cos, abs } = Math,
@@ -396,7 +398,10 @@ export function createVillage(stage, cam, st, track = []) {
     blond = ['ed9b22', 'ffcf34', 'fff071'],
     brun = ['562a19', '8e3a16', 'ae5427'],
     jet = ['251f2b', '151119', '332c36']
-  function actor(who, shirt, trousers, hair, skinTone = 'ffd16c', scale = 1, uniform = false) {
+  function actor(
+    who, shirt, trousers, hair, skinTone = 'ffd16c', scale = 1, uniform = false,
+    { eyes = who === 'M' || who === 'N' ? 'lashes' : 'classic' } = {},
+  ) {
     let root = G(stage),
       rig = G(root),
       body = G(rig),
@@ -412,8 +417,9 @@ export function createVillage(stage, cam, st, track = []) {
     cyl(head, skinTone, 0, 0.203, 0, 0.255, 0.054, 0.302)
     cyl(head, skinTone, 0, -0.203, 0, 0.302, 0.054, 0.255)
     cyl(body, skinTone, 0, 0.761, 0, 0.167, 0.129)
-    const update = mask(head)
-    if (hair) hairdo(head, hair, who)
+    const update = mask(head, eyes)
+    const hairstyle = hair?.style ? addHair(head, hair) : null
+    if (hair && !hairstyle) hairdo(head, hair, who)
 
     if (hero) {
       const tx = paint(256, 256, (c) => {
@@ -472,7 +478,7 @@ export function createVillage(stage, cam, st, track = []) {
 
     if (!hero && !uniform && who !== 'F')
       for (let y of [0.141, 0.588]) B(body, white, 0, y, 0, 0.778, 0.04, 0.397)
-    const a = { who, root, rig, body, head, update, sh, lim, specs, scale }
+    const a = { who, root, rig, body, head, update, sh, lim, specs, scale, hairstyle }
     root.traverse((o) => {
       if (o.isMesh && !o.material.transparent) o.castShadow = true
     })
@@ -620,8 +626,8 @@ export function createVillage(stage, cam, st, track = []) {
     t = seconds
     for (const a of cast) a.root.visible = false
   }
-  function hero() {
-    return actor('H', 'ed303b', '213359', brun)
+  function hero(hair = brun) {
+    return actor('H', 'ed303b', '213359', hair)
   }
   function lighting(renderer) {
     const sky = new T.HemisphereLight(0xfff7ec, 0xbab2cc, 1.75)
@@ -668,6 +674,8 @@ export function createVillage(stage, cam, st, track = []) {
     mask,
     box: B,
     group: G,
+    haircut,
+    hairStyles,
     hair: { brun, blond, silver, jet },
   }
 }

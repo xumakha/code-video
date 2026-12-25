@@ -1,0 +1,31 @@
+﻿<!doctype html><html lang=vi><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Town Kit • Kho đạo cụ</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff3f6;color:#192e3a;font:15px system-ui}main,header{padding:22px 4vw}header{background:#122c38;color:white}h1{margin:0 0 13px;letter-spacing:-1px}small{color:#9ce8ca;font-size:14px;letter-spacing:1px}nav{display:flex;gap:10px;flex-wrap:wrap}button,select,input{font:inherit;border-radius:9px;padding:12px;border:0;background:white;color:#162f40}input{flex:1;min-width:145px}button,select{cursor:pointer}button{font-size:13px;font-weight:650;background:#125446;color:white}button:hover{background:#187c66}#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}article{border-radius:15px;overflow:hidden;background:white;box-shadow:0 2px 7px #1231}img{width:100%;aspect-ratio:1;object-fit:contain;background:#d6e6ef}section{padding:14px}h3{margin:0;font-size:17px}a{color:#316272}p,code{display:block;margin:7px 0 11px;color:#55707e;font-size:12px;overflow-wrap:anywhere}summary{font-size:12px;margin:9px 0;cursor:pointer}section button{width:100%}#total{margin-bottom:16px}details span{display:block;font-size:12px;padding-bottom:8px}
+</style>
+<header><small>TOWN KIT &nbsp; / &nbsp; THƯ VIỆN 3D</small><h1>Kho đạo cụ</h1>
+<nav><input id=q placeholder="Tìm vòi nước, bóng bay, nhà…"><select id=group><option value="">Tất cả nhóm</option></select><select id=license><option value="">Mọi giấy phép</option><option>CC0 1.0</option><option>CC-BY 3.0</option></select></nav></header>
+<main><div id=total></div><div id=grid></div></main>
+<script>
+const data=/*DATA*/[]
+const $=id=>document.getElementById(id)
+for(const name of new Set(data.map(r=>r.type)))$('group').add(new Option(name,name))
+function clean(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('đ','d')}
+function show(){
+ const query=clean($('q').value).trim()
+ const rows=data.filter(r=>(!$('group').value||$('group').value===r.type)&&(!$('license').value||$('license').value===r.license)&&clean([r.label,r.type,r.id,r.author,r.title].join(' ')).includes(query))
+ $('total').textContent=rows.length+' / '+data.length+' mẫu • Ảnh dựng trực tiếp bằng Three.js'
+ $('grid').replaceChildren(...rows.map(r=>{
+ const box=document.createElement('article')
+ box.innerHTML='<img loading=lazy><section><h3></h3><p><a target=_blank rel=noopener></a></p><code></code><button>Sao chép mã</button><details><summary>Thông tin sử dụng</summary><span></span></details></section>'
+ box.querySelector('img').src=r.image;box.querySelector('h3').textContent=r.label
+ const a=box.querySelector('a');a.href=r.source;a.textContent=r.author+' · '+r.license
+ const code=box.querySelector('code');code.textContent=r.id
+ const str="await props.place(scene, '"+r.id+"')"
+ box.querySelector('button').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(str);b.textContent='Đã chép'}catch{code.textContent=str;getSelection().selectAllChildren(code)}}
+ box.querySelector('span').textContent=r.dims.map(n=>n.toFixed(2)).join(' × ')+' đơn vị. '+(r.license.startsWith('CC0')?'CC0':r.title+' — '+r.author+' • '+r.source+' • CC BY 3.0 https://creativecommons.org/licenses/by/3.0/ • Scaled and staged in 3D.')
+ return box
+ }))
+}
+for(const id of ['q','group','license'])$(id).oninput=show
+show()
+</script></html>

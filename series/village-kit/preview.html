@@ -1,0 +1,36 @@
+﻿<!doctype html><link rel=icon href=data:,><meta charset="utf-8"><style>@font-face{font-family:Mont;src:url(/valley-ta/Montserrat-Black.ttf);font-weight:900}body{margin:0}</style>
+<script type=importmap>{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script>
+<canvas></canvas><script type=module>
+import * as T from 'three'
+import {createVillage} from '../village.js'
+import {villageSquare} from './scenery.js'
+await document.fonts.load('900 60px Mont')
+const W=innerWidth,H=innerHeight,c=document.querySelector('canvas');c.width=W;c.height=H
+const scene=new T.Scene(),cam=new T.PerspectiveCamera(47,W/H,.03,140),ren=new T.WebGLRenderer({canvas:c,antialias:true,preserveDrawingBuffer:true})
+ren.setSize(W,H,false)
+const R=createVillage(scene,cam,{W,H,isPortrait:H>W,safe:{w:W*.89,bottom:.82*H},ctx:null},[])
+R.lighting(ren);scene.add(new T.AmbientLight(0xfff5ec,.52))
+scene.background=new T.Color('#9ce2ff');scene.fog=new T.Fog(0xffedd2,13,44)
+const village=await villageSquare(scene,R)
+const boy=R.hero(R.haircut('curtains',['362030','552934','97462b'])),mom=R.actor('M','e3647c','24324f',R.haircut('chignon'),'ffca93',1.06,true,{eyes:'lashes'})
+const friends=['crop','braids','waves','pony'].map((s,i)=>R.actor('E'+i,['ffae27','f15b81','3999af','7569bf'][i],'214765',R.haircut(s),'ffd099',.9+i*.04,true,{eyes:i%2?'lashes':'classic'}))
+import {loadWardrobe} from './wardrobe.js'
+const {wear}=await loadWardrobe()
+wear(boy,'hoodie')
+wear(mom,'vendor')
+friends.forEach((a,i)=>wear(a,['builder','teacher','delivery','student'][i]))
+window.DUR=8
+window.seek=t=>{
+ R.begin(t);village.seek(t)
+ let z=-6+t*1.19
+ R.person(boy,-.12+.17*Math.sin(t),z,0,'smile',{walk:1,d:z,turn:.39*Math.sin(t*2.13),tilt:.04*Math.sin(t*4)})
+ R.person(mom,-3.92,.17,.68,'smile',{turn:.27*Math.sin(t)})
+ R.lift(mom,-1,1.91+.36*Math.sin(t*5))
+ friends.forEach((a,i)=>R.person(a,i%2?-1.87:1.61,[-1.1,-8.5,6.7,-3.24][i]+1.13*t*(i%2?1:-1),i%2?0:3.14,'smile',{walk:1,d:1.13*t}))
+ let k=.5-.5*Math.cos(t*Math.PI/8)
+ cam.position.set(1.21*Math.cos(t*.89)-3.6*Math.max(0,1-t/3),7.26-5.72*k,8.34+z+5*(1-k))
+ cam.lookAt(-.42,1.71-.38*k,z-.4)
+ ren.render(scene,cam)
+}
+window.seek(0);window.READY=true
+</script>

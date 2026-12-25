@@ -15,6 +15,17 @@ AI thực hiện các bước này từ gốc dự án.
 
 ## Ở cái làng này
 
+Dùng [hướng dẫn sản xuất](../AGENTS.md) và [Town Kit](town-kit/README.md) cho tập mới. Nhân vật chính trong phim và thumbnail dùng Jax tóc vàng nhạt, hoodie xanh. Chọn vai phụ theo mô tả và dựng lại bối cảnh theo kịch bản.
+
+~~~js
+import { seriesHero } from '/series/town-kit/series-hero.js'
+import { townLibrary } from '/series/town-kit/library.js'
+const lib = await townLibrary()
+const minh = await seriesHero(lib, world, rig)
+~~~
+
+### Ví dụ rig cũ dùng cho các tập trước
+
 **Dùng chung hình học của nhân vật giữa các tập.** Nhập [village.js](village.js) qua ES module như [check.html](check.html), bao gồm import map của Three.js. Dựng tất cả bằng Three.js. Ảnh kiểm tra chỉ dùng để so tỷ lệ và biểu cảm. Tự thiết kế bối cảnh có chiều sâu cho từng câu chuyện.
 
 ```js
@@ -34,12 +45,50 @@ renderer.render(world, camera)
 st.ctx.drawImage(renderer.domElement, 0, 0, st.W, st.H)
 ```
 
-- Giữ nguyên Nam cho cả phim và thumbnail. Mã `H` có tóc nâu dựng theo từng lọn, áo đỏ sao kem, hai sọc tay, quần xanh đậm và giày đỏ. Thân rộng 0,769, cao 0,758, sâu 0,388. Đầu trụ bán kính 0,302 có hai mép vát. Tay rộng khoảng 0,377 và chân rộng 0,381. Đổi góc máy để quay cận. Giữ nguyên tỷ lệ đầu, thân và tay chân.
+- Giữ nguyên Nam cho cả phim và thumbnail. Mặc định mã `H` có tóc nâu dựng theo từng lọn, áo đỏ sao kem, hai sọc tay, quần xanh đậm và giày đỏ. Thân rộng 0,769, cao 0,758, sâu 0,388. Đầu trụ bán kính 0,302 có hai mép vát. Tay rộng khoảng 0,377 và chân rộng 0,381. Đổi góc máy để quay cận. Giữ nguyên tỷ lệ đầu, thân và tay chân.
 - Nhân vật phụ dùng cùng khớp qua `rig.actor('N','f2a820','187259',rig.hair.brun,'ffd16c',0.8)`. Chọn mã riêng từng người. N có hai bím, M búi tóc, F đeo kính. Màu là chuỗi hex sáu ký tự.
 - Trục Y hướng lên, mặt nhìn theo +Z, gốc ở chân. Gọi `begin(t)` trước khi tạo dáng mỗi khung. Dùng `person` hoặc `walk(nam,x,z,yaw,quãngĐường,mood)` rồi mới gọi `lift` hay `reach(nam,1,điểmNắm)`. Điểm nắm là Vector3 trong không gian thế giới. Kiểm tra sai số trả về, chỉnh vị trí người khi vật ở quá xa. Dùng `hand(nam,1)` để gắn vật vào tay. Hai phía tương ứng −1 và 1.
 - Mắt, mày, miệng vẽ trên mặt trụ. Chọn calm, confused, fear, shock, angry, sad, cry, smile, grin hay laugh theo tình huống. Dùng turn, nod, tilt, look, lean và sit để kể chuyện bằng động tác. Truyền `track` gồm các mục `{role,start,end,amp}`, với role trùng mã nhân vật, amp là biên độ chuẩn hóa 0–1 mỗi 1/30 giây của câu thoại. Lời kể dùng mã V để Nam không nhép miệng thay người kể.
 - Tạo chất liệu nền bằng `rig.surface(màu,kiểu)`, cho sàn nhận bóng. Luân phiên toàn cảnh, động tác, chi tiết vật chứng và phản ứng. Phụ đề Montserrat Black cỡ khoảng 73 trên khung dọc 1080, trắng viền đen, nhấn đỏ ít, mỗi cụm 2–5 từ. Giữ trong st.safe.
 - Mở lời và phụ đề bằng “Ở cái làng này”. Đặt một luật kỳ lạ, cho thấy luật qua hành động, cài dấu hiệu, đẩy hậu quả lên cao rồi giải thích cú đảo bằng dấu hiệu đó. Kết bằng một lựa chọn có hậu quả rõ. Để đủ thời gian nhìn phản ứng sau câu cuối.
+
+### Chọn mắt cho từng nhân vật
+
+Nhân vật nữ có tròng đen lớn, lộ một ít lòng trắng ở khóe và dưới mắt, mí trên hơi xếch và mi ngắn ở đuôi mắt (`lashes`). Nhân vật nam giữ mắt tròn có lòng trắng (`classic`). Giữ cùng kiểu mắt ở mọi biểu cảm, trong phim và trên thumbnail. Mặc định hai mã `M`, `N` dùng `lashes`, các mã còn lại dùng `classic`. Khi đặt mã riêng cho từng vai, kể cả vai phụ, chọn mắt theo nhân vật, độc lập với tóc và giọng.
+
+```js
+const mai = rig.actor('Mai', 'ce1530', '142131', rig.haircut('bob'), 'ffc284', 1, false, { eyes: 'lashes' })
+const huy = rig.actor('Huy', '267a95', '142131', rig.haircut('crop'), 'ffc284', 1, false, { eyes: 'classic' })
+```
+
+### Chọn tóc cho từng nhân vật
+
+Chọn kiểu tóc khi tạo dàn nhân vật. Ưu tiên dáng tóc khác nhau cho người xuất hiện cùng cảnh, phù hợp độ tuổi và tính cách. Dùng lại lựa chọn đó ở mọi góc máy và trên thumbnail. Với vai mới ở tập sau, thay đổi cả đường mái và dáng tóc.
+
+```js
+const nam = rig.hero(rig.haircut('curtains'))
+const bo = rig.actor('F', '2c5674', '273342', rig.haircut('sidePart'), 'eeb584', 1.11)
+const em = rig.actor('N', 'ee7133', '152341', rig.haircut('braids', rig.hair.jet), 'ffd397', 0.82)
+```
+
+| Kiểu trong `rig.hairStyles` | Dáng tóc | Kiểu trong `rig.hairStyles` | Dáng tóc |
+| --- | --- | --- | --- |
+| `quiff` | Vuốt dựng | `bob` | Bob mái bằng |
+| `curtains` | Rẽ ngôi giữa | `pony` | Đuôi ngựa |
+| `curls` | Xoăn ngắn | `braids` | Hai bím |
+| `crop` | Mái ngắn | `doubleBun` | Búi đôi |
+| `sidePart` | Chải lệch, bạc hai bên | `waves` | Sóng dài |
+| `receding` | Hói đỉnh | `chignon` | Búi trâm |
+
+Mỗi kiểu có sẵn màu. Tham số thứ hai của `rig.haircut` cho phép thay màu bằng bộ ba mã hex theo thứ tự tối, trung bình, sáng. Tóc mới nằm trong `nhanVat.hairstyle`. Kiểm tra mái với kính, mũ và phần tóc dài khi nhân vật quay đầu.
+
+### Thumbnail riêng cho từng câu chuyện
+
+Chọn một khoảnh khắc khiến người xem muốn biết chuyện gì sẽ xảy ra tiếp theo. Có thể dàn lại cảnh riêng cho ảnh bìa bằng nhân vật của tập. Ví dụ, ở tập “Lời hứa”, tảng đá đè lên đầu cậu bé giúp người xem hình dung ngay sức nặng của lời hứa.
+
+Để tình huống quyết định bối cảnh, màu sắc, hướng sáng và góc máy. Có thể lấy đạo cụ làm điểm nhìn chính, đặt hai người đối diện nhau hoặc chỉ quay cận một phản ứng. Tránh lặp lại bộ ba nền xanh tỏa tia, nhân vật chính giữa và băng đỏ phía trên. Khi giá tiền hay chỉ số là chi tiết gây tò mò, thử đặt nó ngay trên vật thể trong cảnh.
+
+Giữ câu móc ngắn, chữ đậm ở phần dưới, chừa mặt và đạo cụ chính. Thu nhỏ ảnh về kích thước hiển thị trên điện thoại và xem cạnh vài tập gần nhất để kiểm tra độ dễ đọc và sự khác biệt.
 
 ## Bạn đã phát minh
 
@@ -84,3 +133,10 @@ Mã vai chọn hiệu ứng cao độ. Trên Mac, truyền thêm `reference=(t�
 3. Dựng thử hành động toàn thân, cận mặt và bối cảnh hoặc góc toàn máy, mặt cắt và kết quả. Xem ở cỡ điện thoại, sửa lỗi xuyên vật, chữ che mặt, chuyển động giật hoặc chi tiết khó thấy. Chạy `node core/render/readcheck.mjs episodes/<slug>/index.html --aspect both`. Khi sửa thư viện hay demo chạy thêm `npm test`.
 4. Đặt CODE_VIDEO_DIR cho riêng tiến trình xuất thành `~/Downloads/video 3d/<slug>` đã mở rộng theo máy. Dùng `videoPath` trong `core/render/video-path.mjs` và `renderExplainer` trong `core/render/render-video.mjs` với aspect 9:16, fps 30, scale 2/3, outMp4 và audioPath trỏ tới bản phối đã kiểm tra. Xuất cùng thư mục MP4, thumbnail PNG, SRT, prompt.txt và caption.txt UTF-8. Nếu có caption người dùng cung cấp, giữ nguyên văn.
 5. Dùng ffprobe kiểm tra MP4 có hình H.264 720 × 1280, tiếng AAC, 30 fps và thời lượng dưới 180 giây cho Shorts. Kiểm tra tiếng và hình khớp ở đầu, giữa, cuối, xem hết đoạn kết. Trả đường dẫn tệp đã xác minh. Giữ mọi sản phẩm trên máy. Không đăng hay đẩy lên Git khi làm tập mới.
+
+Mẫu giọng nữ Miu nằm tại `~/.code-video/voicewoman.mp3`. Trước khi dùng cho một tập, thử vài câu tiếng Việt và đối chiếu từng câu với kịch bản. Nếu lời đọc sai hoặc lẫn ngôn ngữ, dùng giọng tiếng Việt đã kiểm tra cho tập đó. Ở những đoạn trầm xuống, lấy từ đầu `~/.code-video/burningmemory.mp3`, chuyển nhạc nhẹ và hạ âm lượng dưới lời thoại.
+
+### Cảnh quan làng cho các tập sau
+Dùng [thư viện cảnh làng cục bộ](village-kit/README.md) để phối cây, ruộng, phố, quầy hàng, nhà và xe theo từng tập. Giữ nhân vật, khuôn mặt và tóc của series/village.js. Không cần mở Studio khi dựng phim.
+
+Chọn trang phục theo vai cho nhân vật chính và NPC bằng loadWardrobe trong series/village-kit/wardrobe.js. Giữ nhất quán giữa cảnh và thumbnail, đa dạng kiểu và màu giữa các nhân vật. Giữ nguyên mặt, mắt và tóc.

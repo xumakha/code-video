@@ -1,0 +1,96 @@
+﻿<!doctype html><html lang="vi"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Town Kit • Phòng diễn</title>
+<script type=importmap>{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#e5edea;background:#101821;font:15px system-ui;display:grid;grid-template-columns:300px 1fr;height:100dvh}aside,main{padding:22px;min-height:0;display:flex;flex-direction:column;gap:13px}aside{background:#16222d}h1,h2,p{margin:0}h1{font-size:21px}h2{font-size:clamp(18px,3vw,31px)}small,code{color:#7ae3b6}input,select,button{font:inherit;color:inherit;border:1px solid #39505c;padding:10px;border-radius:9px;background:#203240;min-width:0}button,select{cursor:pointer}button:hover,button.on{background:#85edbb;color:#103232}#list{overflow:auto;display:flex;flex-direction:column;gap:5px}#list button{text-align:left;border:none;line-height:1.3}header,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header>div{flex:1}#screen{position:relative;flex:1;overflow:hidden;border-radius:17px;min-height:0}canvas{display:block}#scrub{flex:1;accent-color:#85edbb;padding:0}#time{font-variant-numeric:tabular-nums}code{font-size:14px}#msg{padding:24px}#list button:first-letter{font-weight:700}@media(max-width:740px){body{display:flex;flex-direction:column-reverse}main,aside{padding:12px;gap:7px}main{height:63dvh}aside{height:37dvh;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr}h1{display:none}#list{grid-column:1/-1}header select{width:100px}button,select{padding:7px}footer{gap:4px}}
+</style>
+<aside><h1>Phòng diễn <small>• R6</small></h1><input id=find placeholder="Tìm động tác…" aria-label="Tìm động tác"><select id=genre aria-label="Nhóm"></select><div id=list></div></aside>
+<main><header><div><h2 id=title>Tải nhân vật…</h2><code id=code></code></div><select id=cast aria-label="Diễn viên"></select><button id=copy>Sao chép mã</button></header>
+<div id=screen><p id=msg>Đang nạp Town Kit…</p></div>
+<footer><button id=play>Tạm dừng</button><input type=range id=scrub min=0 step=.001 value=0 aria-label="Thời gian"><span id=time></span><select id=rate aria-label="Tốc độ"><option value=".25">¼×</option><option value=".5">½×</option><option selected value="1">1×</option><option value="1.5">1.5×</option></select><button id=angle>Góc quay</button></footer></main>
+<script type=module>
+import * as T from 'three'
+import {townLibrary} from './library.js'
+import {motions,ensemble,duet,pairs,groupNames} from './motion-bank.js'
+import {createVillage} from '../village.js'
+const $=s=>document.getElementById(s)
+const scene=new T.Scene(),cam=new T.PerspectiveCamera(35,1,.04,90)
+const lib=await townLibrary(), rig=createVillage(scene,cam,{isPortrait:false})
+const ren=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true})
+ren.setPixelRatio(Math.min(2,devicePixelRatio))
+$('screen').replaceChildren(ren.domElement)
+scene.background=new T.Color(0xffddac)
+scene.fog=new T.Fog(0xffddac,15,33)
+rig.lighting(ren)
+const floor=new T.Mesh(new T.PlaneGeometry(90,90),new T.MeshStandardMaterial({color:0x8dc5c2}))
+floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor)
+const grid=new T.GridHelper(50,50,0x6daaa6,0x7ab3b0)
+grid.position.y=.003;scene.add(grid)
+function box(x,y,z,w,h,d,c){
+ const m=new T.Mesh(new T.BoxGeometry(w,h,d),new T.MeshStandardMaterial({color:c}))
+ m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;scene.add(m);return m
+}
+for(let i=-18;i<=18;i++){
+ let h=2+1.7*Math.sin(i*1.79)
+ box(i*1.7,h/2,-11,1.6,h,1.4,[0xc78a76,0xe6b176,0x577878][Math.abs(i)%3])
+}
+const riser=box(.8,.48,-2.2,10,.98,1.88,0x4c8886);const gift=box(0,0,0,.5,.49,.48,0xe54d36)
+for(let [w,d] of [[.1,.49],[.51,.1]])gift.add(new T.Mesh(new T.BoxGeometry(w,.503,d),new T.MeshStandardMaterial({color:0xffd251})))
+const names=['jax','lily','kai','nora','teacher','grandma','mayor','remy','ivy','ben']
+const cast=await Promise.all(names.map((name,i)=>lib.actor(scene,name,{rig,eyes:[1,3,5,8].includes(i)?'lashes':'classic'})))
+names.forEach((name,i)=>$('cast').add(new Option(name,i)))
+const rows=Object.entries(motions).map(([key,m])=>({key,...m}))
+for(const [key,[title,a,b]] of Object.entries(pairs))rows.push({key,title,category:'Hai người',duration:Math.max(2.5,motions['v_'+a].duration,motions['v_'+b].duration),pair:true})
+groupNames.forEach((key,i)=>rows.push({key,title:['Vỗ tay','Xem biểu diễn','Ăn mừng','Bất ngờ','Trò chuyện'][i],category:'Đám đông',duration:3.4,group:true}))
+const all='100 động tác + cảnh nhóm'
+for(const c of [all,'Đám đông','Hai người',...new Set(Object.values(motions).map(m=>m.category))])$('genre').add(new Option(c,c))
+let current,at=0,view=0,playing=!location.search.includes('capture'),last,visible
+const normalize=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('đ','d')
+function list(){
+ const q=normalize($('find').value),c=$('genre').value
+ visible=rows.filter(r=>(c===all||c===r.category)&&normalize(r.title+' '+r.key).includes(q))
+ $('list').replaceChildren(...visible.map(r=>{
+ const b=document.createElement('button');b.textContent=r.title;b.classList.toggle('on',r===current);b.onclick=()=>choose(r);return b
+ }))
+ if(!visible.length)$('list').textContent='Không tìm thấy động tác'
+}
+function choose(r){
+ current=r;at=0;last=null
+ $('title').textContent=r.title
+ $('code').textContent=r.group?"lib.ensemble(cast, '"+r.key+"', t)":r.pair?"lib.duet(a, b, '"+r.key+"', t, gift)":"actor.play('"+r.key+"', t)"
+ $('scrub').max=r.duration;list();draw()
+}
+function draw(){
+ const {key,group,pair,duration}=current
+ const a=cast[+$('cast').value],b=cast[a===cast[1]?0:1]
+ cast.forEach(o=>{o.root.visible=false;o.root.position.set(0,0,0);o.root.rotation.y=0})
+ gift.visible=false;riser.visible=!!group;scene.fog.near=group?Math.max(24,23/cam.aspect):15;scene.fog.far=group?scene.fog.near+18:33
+ if(group){
+  const order=[a,...cast.filter(o=>o!==a)]
+  order.forEach((o,i)=>{o.root.visible=true;o.root.position.set((i%5-2)*2+(i>=5?.8:0),i>=5?.99:0,i>=5?-2.2:0)})
+  ensemble(order,key,at)
+ }else if(pair){
+  a.root.visible=b.root.visible=true;duet(a,b,key,at,gift)
+ }else{
+  a.root.visible=true;a.play(key,at,{blink:true})
+ }
+ const y=group?1.83:1.38
+ const radius=Math.max(group?7:4.1,(group?12:pair?5.7:4.6)/cam.aspect)/.63
+ const angle=[group?0:.23,1.35,2.87,0][view]
+ cam.position.set(radius*Math.sin(angle),y+radius*.175,radius*Math.cos(angle))
+ cam.lookAt(0,y,0);ren.render(scene,cam)
+ $('time').textContent=at.toFixed(2)+' / '+duration.toFixed(2)+' s';$('scrub').value=at
+}
+function resize(){const {clientWidth:w,clientHeight:h}=$('screen');cam.aspect=w/h;cam.updateProjectionMatrix();ren.setSize(w,h);if(current)draw()}
+new ResizeObserver(resize).observe($('screen'));resize()
+$('genre').onchange=$('find').oninput=()=>{list();if(visible.length)choose(visible[0])}
+$('cast').onchange=draw
+$('angle').onclick=()=>{view=(view+1)%4;draw()}
+function pause(on){playing=!on;last=null;$('play').textContent=on?'Phát':'Tạm dừng'}
+$('scrub').oninput=e=>{pause(true);at=+e.target.value;draw()}
+$('play').onclick=()=>pause(playing)
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('code').textContent);$('copy').textContent='Đã chép';setTimeout(()=>$('copy').textContent='Sao chép mã',900)}catch{getSelection().selectAllChildren($('code'))}}
+function tick(ms){if(playing){if(last!=null)at=(at+(ms-last)*.001*+$('rate').value)%current.duration;last=ms;draw()}requestAnimationFrame(tick)}
+choose(rows.find(r=>r.key===(location.hash.slice(1)||'applause'))||rows[0])
+window.preview=(i,t)=>{pause(true);choose(rows[i]);at=current.duration*t;draw();return ren.domElement.toDataURL('image/jpeg',.9)}
+window.count=lib.catalog.clips.length;window.ready=true;requestAnimationFrame(tick)
+</script>

@@ -1,0 +1,2315 @@
+{
+ "poly/faucet": {
+  "title": "Faucet",
+  "author": "Poly by Google",
+  "license": "CC-BY 3.0",
+  "source": "https://poly.pizza/m/cSdeSixvkMt",
+  "download": "https://static.poly.pizza/17fda4c8-e290-470a-8d9e-0c49fe59fe86.glb",
+  "file": "poly/faucet.glb",
+  "sha256": "1a2d75e348ed751d0a99c2f8c474fc1949e1045a00853e4c5e8a84c738b11741"
+ },
+ "poly/kitchen-tap": {
+  "title": "Kitchen Sink Faucet",
+  "author": "Jarlan Perez",
+  "license": "CC-BY 3.0",
+  "source": "https://poly.pizza/m/cW3fnGvJu2G",
+  "download": "https://static.poly.pizza/1d6f1a23-32f8-49ea-8b34-9f3f73cade9c.glb",
+  "file": "poly/kitchen-tap.glb",
+  "sha256": "90fb5415fe96fcfb050a6517097a19267dbfa3d38a3f4d7e7b5f13702977146c"
+ },
+ "poly/basin-tap": {
+  "title": "Bathroom Sink Faucet",
+  "author": "Jarlan Perez",
+  "license": "CC-BY 3.0",
+  "source": "https://poly.pizza/m/fMsbxbVj-sK",
+  "download": "https://static.poly.pizza/2e548dac-7212-4c91-bfbc-2f667859a75d.glb",
+  "file": "poly/basin-tap.glb",
+  "sha256": "29fccde753a07564d802cc1a4ce447f2f0099bae85200ad20c1db156f8e669bc"
+ },
+ "poly/balloon": {
+  "title": "Balloon",
+  "author": "Poly by Google",
+  "license": "CC-BY 3.0",
+  "source": "https://poly.pizza/m/d1gDDhM7pTf",
+  "download": "https://static.poly.pizza/7a51025e-d604-4282-b102-cdf80f92e693.glb",
+  "file": "poly/balloon.glb",
+  "sha256": "2dd7c3223db524ff2210c4a7e325720b218508d145ae17ad28d549dd31cbbabe"
+ },
+ "poly/balloons": {
+  "title": "Balloons",
+  "author": "Jarlan Perez",
+  "license": "CC-BY 3.0",
+  "source": "https://poly.pizza/m/eRag_AC3KiS",
+  "download": "https://static.poly.pizza/a0f6c39f-44cb-41bf-9d47-d9be49c0c58e.glb",
+  "file": "poly/balloons.glb",
+  "sha256": "bbd94169d463899273318d137acd7d0e5203a9efdba00a84f04892665ad64518"
+ },
+ "poly/balloon-alt": {
+  "title": "balloon",
+  "author": "M Smith Jonn",
+  "license": "CC-BY 3.0",
+  "source": "https://poly.pizza/m/9x7F2FaiIHl",
+  "download": "https://static.poly.pizza/247e4be5-602b-4a1b-b467-4c01146f7dbb.glb",
+  "file": "poly/balloon-alt.glb",
+  "sha256": "a7c61bf6f7706b3723a463ec7b1dabaf7b9a440b570455baef65c61912d1034e"
+ },
+ "poly/hot-air-balloon": {
+  "title": "Hot air balloon",
+  "author": "Poly by Google",
+  "license": "CC-BY 3.0",
+  "source": "https://poly.pizza/m/7Fej0Jd3_Di",
+  "download": "https://static.poly.pizza/776312e5-40ed-40bf-9d26-5fe5ee4e5ce8.glb",
+  "file": "poly/hot-air-balloon.glb",
+  "sha256": "57fee045a0fb017a5328abb713e544639c79d614930edc91760cb009c5f3bb04"
+ },
+ "poly/wrench": {
+  "title": "Wrench",
+  "author": "CreativeTrio",
+  "license": "CC0 1.0",
+  "source": "https://poly.pizza/m/POJHQLnLvB",
+  "download": "https://static.poly.pizza/cfa77cff-e66e-40d4-8ad9-aecafe283475.glb",
+  "file": "poly/wrench.glb",
+  "sha256": "82b9f58ef167a1d9d042996a47156e6697a3f766d5957e1c66865f89204c7d3f"
+ },
+ "poly/saw": {
+  "title": "Hand Saw",
+  "author": "CreativeTrio",
+  "license": "CC0 1.0",
+  "source": "https://poly.pizza/m/rbZHkFchEk",
+  "download": "https://static.poly.pizza/1a46c407-6675-4e40-b3e4-786a4c0ac395.glb",
+  "file": "poly/saw.glb",
+  "sha256": "922e589c729384dd92cec2c9ee0f5fe8dc7b1b23291eff6650ad6ccd9343c47d"
+ },
+ "poly/mallet": {
+  "title": "Mallet",
+  "author": "CreativeTrio",
+  "license": "CC0 1.0",
+  "source": "https://poly.pizza/m/OwK7SlAysq",
+  "download": "https://static.poly.pizza/1f9d5fed-23e9-4288-97a8-2defe4bf1269.glb",
+  "file": "poly/mallet.glb",
+  "sha256": "5f6e051b9a8a42276a9f0052a2bfb0274b37c0c4a70414464281718ac61b6603"
+ },
+ "poly/ladder": {
+  "title": "Ladder",
+  "author": "CreativeTrio",
+  "license": "CC0 1.0",
+  "source": "https://poly.pizza/m/p1RR8Ls9EH",
+  "download": "https://static.poly.pizza/b103cfda-4dea-47b9-a0c6-439eed17d9ee.glb",
+  "file": "poly/ladder.glb",
+  "sha256": "4a5cf9f602befcee1aa3b7b55a79bc74a39239f1b1c48ba8f77ef12478f47891"
+ },
+ "poly/toolbox": {
+  "title": "Toolbox",
+  "author": "CreativeTrio",
+  "license": "CC0 1.0",
+  "source": "https://poly.pizza/m/3ImQcIK0Gp",
+  "download": "https://static.poly.pizza/7c2b3946-0ee2-4626-b582-c280f1704dfc.glb",
+  "file": "poly/toolbox.glb",
+  "sha256": "7f0daa0eab14257aa6b6dac2e959289c5ce5b8fff88750b5644f97b6f29831fd"
+ },
+ "poly/crowbar": {
+  "title": "Crowbar",
+  "author": "CreativeTrio",
+  "license": "CC0 1.0",
+  "source": "https://poly.pizza/m/MkTjC7C7bN",
+  "download": "https://static.poly.pizza/8fbe677c-0063-48ff-8f00-b843c6ceb0e3.glb",
+  "file": "poly/crowbar.glb",
+  "sha256": "e4106206b051459e4d675e68b8b372f23320a3fe544fe985c30cf23aad5eadaf"
+ },
+ "poly/sledgehammer": {
+  "title": "Sledge Hammer",
+  "author": "CreativeTrio",
+  "license": "CC0 1.0",
+  "source": "https://poly.pizza/m/yfAhQ8PECT",
+  "download": "https://static.poly.pizza/a1b4c095-befd-4c14-a36a-cb87bd409f0d.glb",
+  "file": "poly/sledgehammer.glb",
+  "sha256": "79ffff03cf78fb16b023ec0b122cb147bcef4940e3da21d396c83fcca9a76a12"
+ },
+ "poly/pipes": {
+  "title": "Pipes",
+  "author": "Quaternius",
+  "license": "CC0 1.0",
+  "source": "https://poly.pizza/m/GB6AFkoiZb",
+  "download": "https://static.poly.pizza/ab52d5ee-95b3-4842-b2b8-27151a67275b.glb",
+  "file": "poly/pipes.glb",
+  "sha256": "57b6f324117a1d4ab92b12dedbf272bd8989f9f40638e30d6c9ceec26aee765a"
+ },
+ "poly/bike": {
+  "title": "Bicycle",
+  "author": "Poly by Google",
+  "license": "CC-BY 3.0",
+  "source": "https://poly.pizza/m/19VoUuA2pcN",
+  "download": "https://static.poly.pizza/6048701b-fa87-426b-9242-c786ca25fa3a.glb",
+  "file": "poly/bike.glb",
+  "sha256": "197063f35b41c2c571666792ac7154d45a11d7c96c7f2aa9030e91c5037dc23e"
+ },
+ "poly/motorbike": {
+  "title": "Cartoony Purple Motorcycle",
+  "author": "AliceCassie",
+  "license": "CC0 1.0",
+  "source": "https://poly.pizza/m/j20srJUjpB",
+  "download": "https://static.poly.pizza/3ff04d85-dfe6-487c-b01d-5ce92103cf30.glb",
+  "file": "poly/motorbike.glb",
+  "sha256": "86219f3bd3c14d50f822def3ce080db11b3d0f45123db5f3b9ace4d7b44a8124"
+ },
+ "poly/phone": {
+  "title": "Phone",
+  "author": "Quaternius",
+  "license": "CC0 1.0",
+  "source": "https://poly.pizza/m/k2kgBepoMU",
+  "download": "https://static.poly.pizza/bb788859-3dca-4a80-b4da-f5f26e6148f6.glb",
+  "file": "poly/phone.glb",
+  "sha256": "7fcaf1ebff050a793f4083e5c4daacd4a7708a4938a97ac2b33b3677e9e0c2e8"
+ },
+ "poly/smartphone": {
+  "title": "Smartphone",
+  "author": "smallbigsquare",
+  "license": "CC0 1.0",
+  "source": "https://poly.pizza/m/4DRZmTs3jq",
+  "download": "https://static.poly.pizza/68a8586b-e540-431c-b42e-e3c6bc691e11.glb",
+  "file": "poly/smartphone.glb",
+  "sha256": "868e2d7b191defae7b7c8e2908d3cd41d1c7be1a940945737010590e89b35e90"
+ },
+ "poly/backpack": {
+  "title": "Backpack",
+  "author": "Quaternius",
+  "license": "CC0 1.0",
+  "source": "https://poly.pizza/m/vF7TuXCPDH",
+  "download": "https://static.poly.pizza/2eb5178b-0c98-4a0d-b0ea-ad8925525d1e.glb",
+  "file": "poly/backpack.glb",
+  "sha256": "404af15a4bc0a955d9d8133d16de7a4b900663f3a11f5364624ab8e7e9b6f68a"
+ },
+ "poly/bag": {
+  "title": "Bag",
+  "author": "Quaternius",
+  "license": "CC0 1.0",
+  "source": "https://poly.pizza/m/Wq1JPPqHZS",
+  "download": "https://static.poly.pizza/2bc244a8-c709-4cb1-aba1-1f24beb6b9c5.glb",
+  "file": "poly/bag.glb",
+  "sha256": "23e88aee3b14b9763555e242a95679957fa4334917c9f87d222b7ea390589c58"
+ },
+ "poly/ricecooker": {
+  "title": "Rice Cooker",
+  "author": "MilkAndBanana",
+  "license": "CC0 1.0",
+  "source": "https://poly.pizza/m/b1UsSWf1sy",
+  "download": "https://static.poly.pizza/70b722f7-0f5d-4988-a432-b25df5681219.glb",
+  "file": "poly/ricecooker.glb",
+  "sha256": "45e109a320c35830bc3c75cfeeeedbbccdaf2a652b311801387738b00161e933"
+ },
+ "poly/chicken": {
+  "title": "Chicken",
+  "author": "Quaternius",
+  "license": "CC0 1.0",
+  "source": "https://poly.pizza/m/ineV9pU5VL",
+  "download": "https://static.poly.pizza/a0001762-9352-48c3-9abd-be91e42db114.glb",
+  "file": "poly/chicken.glb",
+  "sha256": "3390f6f6944210ed9f612bd0010165d1c443c6186638f9fc4380574bd9e5fce1"
+ },
+ "poly/market": {
+  "title": "Village Market",
+  "author": "Quaternius",
+  "license": "CC0 1.0",
+  "source": "https://poly.pizza/m/0TsHLxX6CB",
+  "download": "https://static.poly.pizza/d99b4be3-5157-4dda-b308-ad77acbe8801.glb",
+  "file": "poly/market.glb",
+  "sha256": "a9ded34097efad3bb34f097f885805e96dd4c0d7f0f7a516cfe539d0b0139b3f"
+ },
+ "poly/stalls": {
+  "title": "Market Stalls Compact",
+  "author": "Quaternius",
+  "license": "CC0 1.0",
+  "source": "https://poly.pizza/m/fmHUuX9AS3",
+  "download": "https://static.poly.pizza/5448d0ab-edfe-49fa-9c0e-e270fb2ed2b8.glb",
+  "file": "poly/stalls.glb",
+  "sha256": "ceb40decc76f7045cae5c5a882ed528c5d9c79f31e9be2e647d9a0971b5b9e04"
+ },
+ "poly/book": {
+  "title": "Book",
+  "author": "Alperen",
+  "license": "CC0 1.0",
+  "source": "https://poly.pizza/m/JjaLifEZON",
+  "download": "https://static.poly.pizza/d93ff668-d9a3-42f9-b4f9-8124641f9b98.glb",
+  "file": "poly/book.glb",
+  "sha256": "2c66b160e5f48c11addd50251f07e75926ad19349a2d71ede38c2ad445c459c1"
+ },
+ "poly/crops": {
+  "title": "Crops",
+  "author": "Quaternius",
+  "license": "CC0 1.0",
+  "source": "https://poly.pizza/m/Ro6K0Yg7mx",
+  "download": "https://static.poly.pizza/2df95a2a-38b4-40dd-ac8d-9b290b550c63.glb",
+  "file": "poly/crops.glb",
+  "sha256": "6e1cd75a7a9287c09f72a72f30cef4a75542932b7bff087454435b85228dc27b"
+ },
+ "poly/barn": {
+  "title": "Big Barn",
+  "author": "Quaternius",
+  "license": "CC0 1.0",
+  "source": "https://poly.pizza/m/q1N3xn2SpC",
+  "download": "https://static.poly.pizza/613c3274-c1d2-409e-82f7-9ae4db261e56.glb",
+  "file": "poly/barn.glb",
+  "sha256": "ff8421485e91a392d64e32784f1aba3aa85150641ec7feeeeb130c346be1ccf5"
+ },
+ "poly/silo": {
+  "title": "Silo",
+  "author": "Quaternius",
+  "license": "CC0 1.0",
+  "source": "https://poly.pizza/m/5GhLrv5Ce3",
+  "download": "https://static.poly.pizza/3944662c-ccdd-440d-94bf-a1e37624a536.glb",
+  "file": "poly/silo.glb",
+  "sha256": "5894991c0371129fa12b858181b60dfb2c732494c07fa2a5b3afbba0f25d4e1d"
+ },
+ "poly/farm": {
+  "title": "Small Farm",
+  "author": "Quaternius",
+  "license": "CC0 1.0",
+  "source": "https://poly.pizza/m/nELNHkk0Uh",
+  "download": "https://static.poly.pizza/78185f81-eaee-42bb-896b-03b4af09985f.glb",
+  "file": "poly/farm.glb",
+  "sha256": "19fa8812875e26d6853d24a3ce0e2ea02bc9e11378d4808d54b59dd312b6e578"
+ },
+ "poly/gold": {
+  "title": "Gold Bars",
+  "author": "hat_my_guy",
+  "license": "CC0 1.0",
+  "source": "https://poly.pizza/m/O8IbRMytLf",
+  "download": "https://static.poly.pizza/7cf09c1e-4e91-4f23-8c13-12c0d4336e1f.glb",
+  "file": "poly/gold.glb",
+  "sha256": "e059e57eee4e04c3f9e4a8a6f86db232ffdd93b77cc1892887bc2492af650bfe"
+ },
+ "poly/moneybag": {
+  "title": "Gold Bag",
+  "author": "Quaternius",
+  "license": "CC0 1.0",
+  "source": "https://poly.pizza/m/vFFblhnHtb",
+  "download": "https://static.poly.pizza/2ccec256-4c6e-4179-8668-3c72721ddeb9.glb",
+  "file": "poly/moneybag.glb",
+  "sha256": "81270b2e1281e0635eeca48552e3cc920d01745eeeb3eb226e63516c8a76aa0e"
+ },
+ "poly/coin": {
+  "title": "Coin",
+  "author": "Quaternius",
+  "license": "CC0 1.0",
+  "source": "https://poly.pizza/m/7IrL01B97W",
+  "download": "https://static.poly.pizza/b39a14ae-3c2f-4b28-ad1d-79d457f9b8b1.glb",
+  "file": "poly/coin.glb",
+  "sha256": "7163e6e639c6f7251cd8eef817a64c3038c9a6ce45668b177cc5c65ea45c0a6b"
+ },
+ "poly/clock": {
+  "title": "Alarm Clock",
+  "author": "CreativeTrio",
+  "license": "CC0 1.0",
+  "source": "https://poly.pizza/m/y5f363OS9C",
+  "download": "https://static.poly.pizza/d86c60be-ae6e-4757-9c9c-0531796c24c2.glb",
+  "file": "poly/clock.glb",
+  "sha256": "b490a9368022da646019382fcf8ab125799dc8798261d052351ee166f6fb52eb"
+ },
+ "poly/timer": {
+  "title": "Timer",
+  "author": "scaranto",
+  "license": "CC0 1.0",
+  "source": "https://poly.pizza/m/wZOaCBBiJ9",
+  "download": "https://static.poly.pizza/b41e877c-0af1-4239-8f92-970c71141cbe.glb",
+  "file": "poly/timer.glb",
+  "sha256": "12949aeb4d2bbc8baa26ba163be377542ebe5152a258bee4fd4c0e610c8679b9"
+ },
+ "poly/telescope": {
+  "title": "Telescope",
+  "author": "CreativeTrio",
+  "license": "CC0 1.0",
+  "source": "https://poly.pizza/m/RjyTCQvA8b",
+  "download": "https://static.poly.pizza/2c0070d8-e239-4a8f-939f-be5b2007ce93.glb",
+  "file": "poly/telescope.glb",
+  "sha256": "01311b0f92d7a61795ecfc7693d9886461c9572fcab28fdcd533df540d2eb387"
+ },
+ "poly/cottage": {
+  "title": "Cottage",
+  "author": "CreativeTrio",
+  "license": "CC0 1.0",
+  "source": "https://poly.pizza/m/YDGLLT0emC",
+  "download": "https://static.poly.pizza/8ab3d7cd-dcce-4535-8c64-a22aa0487050.glb",
+  "file": "poly/cottage.glb",
+  "sha256": "d7f893526ede117c52cbc9651142ca9d40a46f9eb06aa367165263fa548e71a6"
+ },
+ "poly/house": {
+  "title": "House",
+  "author": "Quaternius",
+  "license": "CC0 1.0",
+  "source": "https://poly.pizza/m/roqiHdrpgc",
+  "download": "https://static.poly.pizza/d42ffe97-ae91-40b8-9189-24fab8a608fb.glb",
+  "file": "poly/house.glb",
+  "sha256": "fc94607515c4f83da254143fbb1610aa60fbef176400bbd17afe44c7bbd9dec6"
+ },
+ "poly/townhouse": {
+  "title": "Town House",
+  "author": "Quaternius",
+  "license": "CC0 1.0",
+  "source": "https://poly.pizza/m/imVkxz7oZD",
+  "download": "https://static.poly.pizza/8467654d-d4e7-460e-9484-969bd122a40a.glb",
+  "file": "poly/townhouse.glb",
+  "sha256": "98f546b93ac2c62234746b615fa74420dfc2327918086941a861a9121cf30c1e"
+ },
+ "poly/villa": {
+  "title": "House",
+  "author": "Quaternius",
+  "license": "CC0 1.0",
+  "source": "https://poly.pizza/m/RSwoYSLblu",
+  "download": "https://static.poly.pizza/d1ec68ce-6b50-45b8-9806-47dc8bfddd84.glb",
+  "file": "poly/villa.glb",
+  "sha256": "2fa386ba7809ff1a40d9a66aebce9bb4902382726e630d76128d107b92773c60"
+ },
+ "poly/shed": {
+  "title": "Cabin Shed",
+  "author": "CreativeTrio",
+  "license": "CC0 1.0",
+  "source": "https://poly.pizza/m/HTx7PZt6Zm",
+  "download": "https://static.poly.pizza/9f69cf1b-e9f0-495a-9f68-0dab4bffd6d2.glb",
+  "file": "poly/shed.glb",
+  "sha256": "c1ff1683101d3b532fa031b239e02d03d3fb24916e9a4515b7ebe2d9137ba280"
+ },
+ "poly/cabin": {
+  "title": "House",
+  "author": "Quaternius",
+  "license": "CC0 1.0",
+  "source": "https://poly.pizza/m/oJJIRwv6Bo",
+  "download": "https://static.poly.pizza/65d155f6-705c-4e6c-9e3a-b9974bb82324.glb",
+  "file": "poly/cabin.glb",
+  "sha256": "a0c6912d60898de574f3e03b7112cc989c466e372ff671f4aae61057ab5c4947"
+ },
+ "poly/shop": {
+  "title": "Town House",
+  "author": "Quaternius",
+  "license": "CC0 1.0",
+  "source": "https://poly.pizza/m/sDQJBImZuw",
+  "download": "https://static.poly.pizza/58662a37-93d7-47c0-8c68-490bb7100a1a.glb",
+  "file": "poly/shop.glb",
+  "sha256": "f2f463c5d09aa7a851e8094064df80fbd3a80211aa6d336535cc0ee982fac740"
+ },
+ "poly/countryhouse": {
+  "title": "House",
+  "author": "Quaternius",
+  "license": "CC0 1.0",
+  "source": "https://poly.pizza/m/L7h0SjZX2K",
+  "download": "https://static.poly.pizza/502869d8-98f4-42c5-a634-905add0d07b3.glb",
+  "file": "poly/countryhouse.glb",
+  "sha256": "371193a0d0065a58daffe0f1d4aebca86ab3da85af23d8af734544039fb79246"
+ },
+ "poly/well": {
+  "title": "Well",
+  "author": "Quaternius",
+  "license": "CC0 1.0",
+  "source": "https://poly.pizza/m/QlqncKYxXb",
+  "download": "https://static.poly.pizza/0e044203-f62e-4dad-ad3e-c3cb6cb393ac.glb",
+  "file": "poly/well.glb",
+  "sha256": "8e5158984421cfd8ec5040a318a2627911a6dcd7e4b43172bdd7d36f367ad3db"
+ },
+ "poly/bamboo": {
+  "title": "Bamboo",
+  "author": "Quaternius",
+  "license": "CC0 1.0",
+  "source": "https://poly.pizza/m/xBPj13w3JQ",
+  "download": "https://static.poly.pizza/f7195512-33f0-4383-ac1f-eeb6b3824b75.glb",
+  "file": "poly/bamboo.glb",
+  "sha256": "dd21caf43856420562dde0ac5d61210149ddcdcc24097534df01af6b42ef2a9d"
+ },
+ "poly/bamboogrove": {
+  "title": "Bamboo",
+  "author": "Quaternius",
+  "license": "CC0 1.0",
+  "source": "https://poly.pizza/m/FUgtfvqgMx",
+  "download": "https://static.poly.pizza/7f76e9d4-49f0-4582-8da9-8141d9756058.glb",
+  "file": "poly/bamboogrove.glb",
+  "sha256": "dd50a4430d8e6cd26832862c35c1fe6c238a7456c30e2aacea5c65e91a33fbea"
+ },
+ "poly/palm": {
+  "title": "Palm Tree",
+  "author": "Quaternius",
+  "license": "CC0 1.0",
+  "source": "https://poly.pizza/m/A6cKJYFsIb",
+  "download": "https://static.poly.pizza/4c17decd-3087-4afe-9611-cfd92cca47cd.glb",
+  "file": "poly/palm.glb",
+  "sha256": "ae8c66e5e2206c5efd12c2cf96b9064f643076c2d8bac5f3c5f457b2ee6491ca"
+ },
+ "poly/flowers": {
+  "title": "Flowers",
+  "author": "Quaternius",
+  "license": "CC0 1.0",
+  "source": "https://poly.pizza/m/NBUxHir6FJ",
+  "download": "https://static.poly.pizza/c25cb5dc-3cd3-470c-a08c-045af0c0fe3d.glb",
+  "file": "poly/flowers.glb",
+  "sha256": "e221f4204af6c1e76d8bd95f4fb4abd60ea55d401ab5f9d31726ae1feb1b21a1"
+ },
+ "poly/hedge": {
+  "title": "Bush with Flowers",
+  "author": "Quaternius",
+  "license": "CC0 1.0",
+  "source": "https://poly.pizza/m/U1ymDy8tbY",
+  "download": "https://static.poly.pizza/af83abca-9b41-4229-9652-e336a5f5eaba.glb",
+  "file": "poly/hedge.glb",
+  "sha256": "a7f0e022aa77a70a4681d4d435ddada1992b36f32c762cf6c3d0cab794dcf13a"
+ },
+ "poly/lilypad": {
+  "title": "Lilypad",
+  "author": "Quaternius",
+  "license": "CC0 1.0",
+  "source": "https://poly.pizza/m/TI6ukUlsLh",
+  "download": "https://static.poly.pizza/ae432cca-6422-42ef-a982-b74bd0fc99b2.glb",
+  "file": "poly/lilypad.glb",
+  "sha256": "6982fa8504bb22b62cfafe8e03d749ffb79b5e905620844665cc37946c1bd62e"
+ },
+ "poly/fountain": {
+  "title": "Fountain",
+  "author": "Isa Lousberg",
+  "license": "CC0 1.0",
+  "source": "https://poly.pizza/m/WHc7dwttlk",
+  "download": "https://static.poly.pizza/45b4ed51-5391-4d9b-8788-726eb883fb9a.glb",
+  "file": "poly/fountain.glb",
+  "sha256": "0a8f2884303228dc19764684dfaba94e7de4c305916466d5f33688647122526c"
+ },
+ "poly/waterTower": {
+  "title": "Water Tower",
+  "author": "Quaternius",
+  "license": "CC0 1.0",
+  "source": "https://poly.pizza/m/tMK8bhapAK",
+  "download": "https://static.poly.pizza/abaa700a-0aaf-4baa-aa8b-b29d1fc12a0a.glb",
+  "file": "poly/waterTower.glb",
+  "sha256": "d340f6c9d872bdd2eb8cba3f1192c1a745910eddd99fadcf90294cf61c5d141d"
+ },
+ "poly/waterTank": {
+  "title": "Water Tank",
+  "author": "Quaternius",
+  "license": "CC0 1.0",
+  "source": "https://poly.pizza/m/XVB8vUbnZb",
+  "download": "https://static.poly.pizza/90ce7828-ec94-4b41-9e44-e524af7aafa5.glb",
+  "file": "poly/waterTank.glb",
+  "sha256": "09c9575645014476c2b274e29446c731675254f7a1ab540245d16ab9e230bf19"
+ },
+ "poly/powerline": {
+  "title": "Transmission Tower",
+  "author": "iPoly3D",
+  "license": "CC0 1.0",
+  "source": "https://poly.pizza/m/TYK3rPu7E5",
+  "download": "https://static.poly.pizza/b233f7ce-a3fd-4aac-94a1-716bf5f29400.glb",
+  "file": "poly/powerline.glb",
+  "sha256": "b0ab9d357e5fb70714db6a4322d3b73c326e959954a5c8962acefc0d1db0494e"
+ },
+ "poly/antenna": {
+  "title": "Roof Antenna",
+  "author": "Quaternius",
+  "license": "CC0 1.0",
+  "source": "https://poly.pizza/m/Fbdg52kqJ6",
+  "download": "https://static.poly.pizza/f11fe705-f599-4b9f-8a1b-3b1fb81b40a6.glb",
+  "file": "poly/antenna.glb",
+  "sha256": "26a099187aae0bcef5f189065ef7a57da559c53723a049a98053f24f75855cb0"
+ },
+ "poly/fence": {
+  "title": "Fence",
+  "author": "Quaternius",
+  "license": "CC0 1.0",
+  "source": "https://poly.pizza/m/e02PFKKhbr",
+  "download": "https://static.poly.pizza/ee42b0f4-fbcd-425f-804e-02d791bc35f6.glb",
+  "file": "poly/fence.glb",
+  "sha256": "0c35f9fb6b9ff69501463834e3f6cf7d565979aa4caae19445344d87400c70c8"
+ },
+ "poly/bench": {
+  "title": "Bench",
+  "author": "Quaternius",
+  "license": "CC0 1.0",
+  "source": "https://poly.pizza/m/jLxjFxFRpw",
+  "download": "https://static.poly.pizza/1361c268-20f7-4e73-a931-ce434c6b503e.glb",
+  "file": "poly/bench.glb",
+  "sha256": "9e923fef29388cca35f8eb473e95bc5ef32fea733682e9e54b6b944e3c055204"
+ },
+ "poly/lamp": {
+  "title": "Street Light",
+  "author": "Quaternius",
+  "license": "CC0 1.0",
+  "source": "https://poly.pizza/m/nFwrlcLvM5",
+  "download": "https://static.poly.pizza/9a8aac3e-d1ee-4860-b294-edca62ef50be.glb",
+  "file": "poly/lamp.glb",
+  "sha256": "812b82718233f91850490805b67afd6166a17ed802907521ccc8a2280839f275"
+ },
+ "poly/lantern": {
+  "title": "Hanging Lantern",
+  "author": "Kay Lousberg",
+  "license": "CC0 1.0",
+  "source": "https://poly.pizza/m/3jzk3YShv1",
+  "download": "https://static.poly.pizza/31b8c80d-3607-4f84-a857-749419e4742e.glb",
+  "file": "poly/lantern.glb",
+  "sha256": "7e85a7265542f682bd1b954ec7e525b3edf473edb7f40303e315c93cc39bcf61"
+ },
+ "poly/schooldesk": {
+  "title": "Desk",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://poly.pizza/m/6PbVkqPzEU",
+  "download": "https://static.poly.pizza/0716218b-3aae-48e6-8ddd-185cf7f7b7d7.glb",
+  "file": "poly/schooldesk.glb",
+  "sha256": "ec34cdca21215d1cb90a3c63eec1d1d1a3b8592043783c67184158490c34b4f1"
+ },
+ "poly/schoolbus": {
+  "title": "SCHOOL BUS",
+  "author": "Kyle Li",
+  "license": "CC-BY 3.0",
+  "source": "https://poly.pizza/m/2_1dZHNPJqJ",
+  "download": "https://static.poly.pizza/90875552-dda2-4f1c-868b-0c63971a8347.glb",
+  "file": "poly/schoolbus.glb",
+  "sha256": "8d53270bf4ac5f84a07ecd021141dfc0d42b487152368d377494a212ed764898"
+ },
+ "poly/rabbit": {
+  "title": "Bunny",
+  "author": "Quaternius",
+  "license": "CC0 1.0",
+  "source": "https://poly.pizza/m/irZjWFARyl",
+  "download": "https://static.poly.pizza/084b5ebe-c3eb-4e64-9b17-06e2d1e3da5d.glb",
+  "file": "poly/rabbit.glb",
+  "sha256": "4a71eb8a80a573560fd93b39cd3c547c978d54ddd288b63000667df757dd50a2"
+ },
+ "poly/cap": {
+  "title": "Baseball cap",
+  "author": "Poly by Google",
+  "license": "CC-BY 3.0",
+  "source": "https://poly.pizza/m/aaC5GgcWEhM",
+  "download": "https://static.poly.pizza/a219ef96-7e9b-47f1-8801-8d4509f51d09.glb",
+  "file": "poly/cap.glb",
+  "sha256": "fef98d1bfd0066297e03c99b348c5e59e3598d04d043edecd0632e191ad6c2be"
+ },
+ "poly/cell": {
+  "title": "Battery",
+  "author": "Quaternius",
+  "license": "CC0 1.0",
+  "source": "https://poly.pizza/m/MYa3uWdwPU",
+  "download": "https://static.poly.pizza/efd35cc3-a593-4482-a0c4-dc495eadabf0.glb",
+  "file": "poly/cell.glb",
+  "sha256": "3b6abff3aefbaed8fb10d5b85b88266624106f3ab8f249523b0cc472bf47d8ea"
+ },
+ "poly/solar": {
+  "title": "Solar Panel",
+  "author": "Quaternius",
+  "license": "CC0 1.0",
+  "source": "https://poly.pizza/m/ah89Y79JdT",
+  "download": "https://static.poly.pizza/7a7d151e-b40a-4f5f-9372-7d5c9fb18072.glb",
+  "file": "poly/solar.glb",
+  "sha256": "2e7d429ad216bb8d2ac08d6d11c4d56359264ee1067d8b32726c387f284dd2ff"
+ },
+ "poly/dam": {
+  "title": "Dam",
+  "author": "NateGazzard",
+  "license": "CC-BY 3.0",
+  "source": "https://poly.pizza/m/R17ff2k5aE",
+  "download": "https://static.poly.pizza/2df85493-2b6d-4e2e-96af-89731106cb6c.glb",
+  "file": "poly/dam.glb",
+  "sha256": "1e5dd5b05591e869223d88c597cf641b32dce70d7be08bfb23a76983ce305ff7"
+ },
+ "poly/ambulance": {
+  "title": "Ambulance",
+  "author": "Poly by Google",
+  "license": "CC-BY 3.0",
+  "source": "https://poly.pizza/m/8NOFImgkI5N",
+  "download": "https://static.poly.pizza/46aa6a5a-154b-4c65-96f6-519dbb058bd8.glb",
+  "file": "poly/ambulance.glb",
+  "sha256": "ea107ab0a6fee0e56bcb043f8147dca6ecf29160e8287a0772c953347f740d1b"
+ },
+ "poly/footbridge": {
+  "title": "Small Bridge",
+  "author": "Quaternius",
+  "license": "CC0 1.0",
+  "source": "https://poly.pizza/m/j4KsIuJYnq",
+  "download": "https://static.poly.pizza/e36966b4-e13e-46e8-aa2c-f9b643536d46.glb",
+  "file": "poly/footbridge.glb",
+  "sha256": "055ec4fa6c401f655641894ee4b0bd360c28b7907bc00183ef3b1eabd6fc0890"
+ },
+ "poly/bus2": {
+  "title": "Schoolbus",
+  "author": "Poly by Google",
+  "license": "CC-BY 3.0",
+  "source": "https://poly.pizza/m/8xacyNqdJ3t",
+  "download": "https://static.poly.pizza/b79bb5fb-28e1-43cb-b821-75a7dcecd89c.glb",
+  "file": "poly/bus2.glb",
+  "sha256": "01ea32f7cb042e1531f905173c4920eba007f559177bb0734c6c155e6ccd688d"
+ },
+ "poly/goldbar": {
+  "title": "Gold Bar",
+  "author": "Zsky",
+  "license": "CC-BY 3.0",
+  "source": "https://poly.pizza/m/hUGdwBznGN",
+  "download": "https://static.poly.pizza/4ffe4777-9c45-46f6-b8da-c90a5c5cbda4.glb",
+  "file": "poly/goldbar.glb",
+  "sha256": "bd304a2b69beb8b667830ca9ca3c1ba40c8e0a3f7391a4c04255b1000ccc6294"
+ },
+ "poly/drapes": {
+  "title": "Curtains Double",
+  "author": "Quaternius",
+  "license": "CC0 1.0",
+  "source": "https://poly.pizza/m/kkeII96j9N",
+  "download": "https://static.poly.pizza/cf707f1b-8d82-467d-b89e-e4c1322f4515.glb",
+  "file": "poly/drapes.glb",
+  "sha256": "3e1c17ee803414382470f1316825005ba4808f5c665602f8223880b1578f76b9"
+ },
+ "poly/gem": {
+  "title": "Gem Green",
+  "author": "Quaternius",
+  "license": "CC0 1.0",
+  "source": "https://poly.pizza/m/kbgiCMzdxg",
+  "download": "https://static.poly.pizza/975e55e6-5400-4fd1-97a1-6deaebb19c1a.glb",
+  "file": "poly/gem.glb",
+  "sha256": "6a29e5681bd6525af84f1016e3e32b18c9008efba128de8131232911504b1515"
+ },
+ "poly/ingots": {
+  "title": "Gold Ingots",
+  "author": "Quaternius",
+  "license": "CC0 1.0",
+  "source": "https://poly.pizza/m/3jRhAgbc6t",
+  "download": "https://static.poly.pizza/1a8d43b5-9376-442a-84f9-35827779aab6.glb",
+  "file": "poly/ingots.glb",
+  "sha256": "fea904965ac800dde95a79dc5de4c5c4bf8f6532f21ea515e6d87c76cb3e4bb4"
+ },
+ "poly/onion": {
+  "title": "Onion cut",
+  "author": "Kay Lousberg",
+  "license": "CC0 1.0",
+  "source": "https://poly.pizza/m/AGppEeLlph",
+  "download": "https://static.poly.pizza/658b39ae-87b9-4800-8773-63962f512b5a.glb",
+  "file": "poly/onion.glb",
+  "sha256": "63422000ca0faea6b73c2be6dd3bc2812278867626f40b14ed883d06f0da5f0a"
+ },
+ "poly/spot": {
+  "title": "Theater spotlight",
+  "author": "lakescorp",
+  "license": "CC0 1.0",
+  "source": "https://poly.pizza/m/Thhuwj9HCg",
+  "download": "https://static.poly.pizza/164d67f5-1d1f-4f57-b4ae-3aeedf6172f3.glb",
+  "file": "poly/spot.glb",
+  "sha256": "70b9424c7728459162cf58e0c12cc1a420f97c0ba099f7c4a0a578a1936704c2"
+ },
+ "poly/stage": {
+  "title": "Stage",
+  "author": "iPoly3D",
+  "license": "CC0 1.0",
+  "source": "https://poly.pizza/m/dGRAisemWy",
+  "download": "https://static.poly.pizza/c80d1c03-682b-440e-b746-8f94b47d52cd.glb",
+  "file": "poly/stage.glb",
+  "sha256": "a1888f20b303a77ef3b50095d7d0aad5b04ffff863d8d8cff8b5ec59ea82d476"
+ },
+ "poly/tissues": {
+  "title": "Tissue Box",
+  "author": "CreativeTrio",
+  "license": "CC0 1.0",
+  "source": "https://poly.pizza/m/dS4MQQH5EM",
+  "download": "https://static.poly.pizza/09b34c21-b4c9-445c-b83a-2b3b439a9d36.glb",
+  "file": "poly/tissues.glb",
+  "sha256": "3dfa2c62aa707956b2daa8b54b781f66e339e0737c447624caac74f0000e44c8"
+ },
+ "poly/cinema": {
+  "title": "Cinema",
+  "author": "Poly by Google",
+  "license": "CC-BY 3.0",
+  "source": "https://poly.pizza/m/dld8Okgvz4V",
+  "download": "https://static.poly.pizza/9daeef0b-c2b4-43e3-8f14-e6e933326547.glb",
+  "file": "poly/cinema.glb",
+  "sha256": "5f41ccf3d0a4da957809a6ea385552dffec3449f8bf6d97e89e83ebccd03836f"
+ },
+ "poly/cinemaB": {
+  "title": "Cinema",
+  "author": "Poly by Google",
+  "license": "CC-BY 3.0",
+  "source": "https://poly.pizza/m/c-5balfj4bu",
+  "download": "https://static.poly.pizza/b3b7c8b2-f64a-4d6f-9e26-ccd9ad8face1.glb",
+  "file": "poly/cinemaB.glb",
+  "sha256": "95ae6ed2a7f8088da4d2552439e20b1635a3af719e73efbd2aef748fda46a356"
+ },
+ "poly/cinemaC": {
+  "title": "Cinema",
+  "author": "Poly by Google",
+  "license": "CC-BY 3.0",
+  "source": "https://poly.pizza/m/cbks0DZ25y3",
+  "download": "https://static.poly.pizza/1dd41630-3e95-45aa-abd9-a145ea9cac57.glb",
+  "file": "poly/cinemaC.glb",
+  "sha256": "ad31c38bd32e1ac2cdd4fb45f4109f52012d2dc41180dda317153b65510ffd6b"
+ },
+ "poly/coffeeShop": {
+  "title": "Coffee Shop",
+  "author": "majesticmaje",
+  "license": "CC-BY 3.0",
+  "source": "https://poly.pizza/m/FDG8rFhvv7",
+  "download": "https://static.poly.pizza/d787b628-f60b-4280-ac48-3a6a9e115928.glb",
+  "file": "poly/coffeeShop.glb",
+  "sha256": "bca4819eefb96491d41446ba9fb5bd6cf1b43082eae09925d6c8a3834d9bd096"
+ },
+ "poly/cafeB": {
+  "title": "Coffee Shop",
+  "author": "Alex Safayan",
+  "license": "CC-BY 3.0",
+  "source": "https://poly.pizza/m/3UkBPfkJwu6",
+  "download": "https://static.poly.pizza/47db1d49-fe95-46ba-8515-ced8cdc36527.glb",
+  "file": "poly/cafeB.glb",
+  "sha256": "dff7c847dde6e809a0e29e7f8933c47ccdf114d6aa37e2963b7aed9247dfb934"
+ },
+ "poly/popcorn": {
+  "title": "Box of popcorn",
+  "author": "Andrew McHugh",
+  "license": "CC-BY 3.0",
+  "source": "https://poly.pizza/m/3wfnERy7Ylh",
+  "download": "https://static.poly.pizza/ef34a0ab-c05f-4bbd-8a14-354c71ae0f6f.glb",
+  "file": "poly/popcorn.glb",
+  "sha256": "9b44f8ceecfcea03531ed63269fa4cafc6bff6dcb823363742b23edce8502a17"
+ },
+ "poly/popcart": {
+  "title": "Popcorn Cart",
+  "author": "Don Carson",
+  "license": "CC-BY 3.0",
+  "source": "https://poly.pizza/m/1T9untmohmj",
+  "download": "https://static.poly.pizza/4ff230cb-9f40-4f65-907d-59b9ed41abe0.glb",
+  "file": "poly/popcart.glb",
+  "sha256": "11ee5475fa691e64c003012ef2d4f31d017600e53d5ea9b1f806588c1d1b5c27"
+ },
+ "poly/cat": {
+  "title": "Cat",
+  "author": "Quaternius",
+  "license": "CC0 1.0",
+  "source": "https://poly.pizza/m/qKICY6xla2",
+  "download": "https://static.poly.pizza/67f5e3fe-37ee-4c86-95c8-d269d8c9f8ba.glb",
+  "file": "poly/cat.glb",
+  "sha256": "842c5f96c480b9a7800994345ed83be5e9ba5fc8e18be633f2b7cfe09cf8fef7"
+ },
+ "poly/frappe": {
+  "title": "Frappe",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://poly.pizza/m/ZvYPiZeN0V",
+  "download": "https://static.poly.pizza/a3c0d8bc-884d-41b1-a0b3-1c2c01b65286.glb",
+  "file": "poly/frappe.glb",
+  "sha256": "c2d295e51dca9bc249fe63de4163c6a73f9dddc511cc07726595b65dff497972"
+ },
+ "poly/printer": {
+  "title": "Printer",
+  "author": "CreativeTrio",
+  "license": "CC0 1.0",
+  "source": "https://poly.pizza/m/77K2TCL5Lz",
+  "download": "https://static.poly.pizza/d113dfe6-cda8-4153-b95e-e33bb54e6171.glb",
+  "file": "poly/printer.glb",
+  "sha256": "57339092a6c88504ef4e2874700206419ba552606d0f7cfc39ee55178fad37c5"
+ },
+ "poly/bookstack": {
+  "title": "Books",
+  "author": "CreativeTrio",
+  "license": "CC0 1.0",
+  "source": "https://poly.pizza/m/dxt7dETAy9",
+  "download": "https://static.poly.pizza/dfbb9f38-a5de-41d7-bcbf-0a0929f3c53d.glb",
+  "file": "poly/bookstack.glb",
+  "sha256": "beb13bec381d4a95cbcd8f174791c767f53c5d768117505c13fcee472890b4bf"
+ },
+ "poly/stand": {
+  "title": "Market Stand",
+  "author": "Quaternius",
+  "license": "CC0 1.0",
+  "source": "https://poly.pizza/m/DGIM5HGISb",
+  "download": "https://static.poly.pizza/e2633001-4cf5-46fa-ac68-575c9954f4ba.glb",
+  "file": "poly/stand.glb",
+  "sha256": "19b9b99c84d41c0b1124fe286ac3b99668d2f2d489d44affa559188881448d75"
+ },
+ "poly/filmcam": {
+  "title": "Movie / film camera on tripod",
+  "author": "Franziska Haaf",
+  "license": "CC-BY 3.0",
+  "source": "https://poly.pizza/m/3-paG1j-iYS",
+  "download": "https://static.poly.pizza/f629aff6-d013-42e4-b3ce-ca98129550df.glb",
+  "file": "poly/filmcam.glb",
+  "sha256": "7f05fbd2efd1028d588cc2b2abcbe168c2eefaefaf6e625100d8b81aad4591b7"
+ },
+ "poly/booth": {
+  "title": "Carnival Booth",
+  "author": "sirkitree",
+  "license": "CC-BY 3.0",
+  "source": "https://poly.pizza/m/4NizXJZsuO2",
+  "download": "https://static.poly.pizza/6113848a-df98-4e37-928f-42d1d67c6feb.glb",
+  "file": "poly/booth.glb",
+  "sha256": "818fec378e7058982beff5d9c731d44d00e66f44a1d8bde3eabf4f6e8e8a4b9f"
+ },
+ "poly/cupwin": {
+  "title": "Trophy",
+  "author": "CreativeTrio",
+  "license": "CC0 1.0",
+  "source": "https://poly.pizza/m/fLy8KmmD1t",
+  "download": "https://static.poly.pizza/b56b0827-c9f6-46e6-9a5d-160225686ee7.glb",
+  "file": "poly/cupwin.glb",
+  "sha256": "81c34ea241b8c670185c6ecd24c75053278f31cedb3109f091494190ae354c2f"
+ },
+ "poly/vhs": {
+  "title": "VHS",
+  "author": "Guillaume Brette",
+  "license": "CC-BY 3.0",
+  "source": "https://poly.pizza/m/8vBswoRHx8o",
+  "download": "https://static.poly.pizza/362f9060-1f4a-4c06-b6be-5e5d47468e08.glb",
+  "file": "poly/vhs.glb",
+  "sha256": "c60f4448a4dc32be8cabe2777cc16180ae57dee8bcba97250fa2cb9f88dea14c"
+ },
+ "poly/vcr": {
+  "title": "VHS Player",
+  "author": "Guillaume Brette",
+  "license": "CC-BY 3.0",
+  "source": "https://poly.pizza/m/aKbbEPJanoJ",
+  "download": "https://static.poly.pizza/0a1445a0-986c-414b-b83c-b8b0dfc914f7.glb",
+  "file": "poly/vcr.glb",
+  "sha256": "bd662cb1b22b6e523c396d19972d57806c7ba33c2301f73c33396f3aa9a0cc4f"
+ },
+ "poly/dslr": {
+  "title": "Camera",
+  "author": "Poly by Google",
+  "license": "CC-BY 3.0",
+  "source": "https://poly.pizza/m/0nfSsetwy0Z",
+  "download": "https://static.poly.pizza/5816c144-82dc-4e1b-a0d9-7f3609d6887c.glb",
+  "file": "poly/dslr.glb",
+  "sha256": "eee68c9c9e936459c76fe5ae3b2259e407f549e076793ae34ccd3d45e50b25c5"
+ },
+ "poly/glove": {
+  "title": "Boxing Glove",
+  "author": "J-Toastie",
+  "license": "CC-BY 3.0",
+  "source": "https://poly.pizza/m/35PCBHLrd4",
+  "download": "https://static.poly.pizza/56f7645f-9cab-4613-a2df-60e92b73a207.glb",
+  "file": "poly/glove.glb",
+  "sha256": "dd3ba8db63a14551504c29fe46f78c5b312277932fc54a37acb0a5942d99d1d3"
+ },
+ "poly/boxingring": {
+  "title": "Boxing Ring",
+  "author": "Zaw Imagineering",
+  "license": "CC-BY 3.0",
+  "source": "https://poly.pizza/m/52-2oyc8wzE",
+  "download": "https://static.poly.pizza/602a7881-7de7-449d-9602-5334d1361ff5.glb",
+  "file": "poly/boxingring.glb",
+  "sha256": "42877be78289d786a677eeecccb2ca013a30ac7f4f5b631bd8aa708da1a89f2f"
+ },
+ "city-suburban/building-type-a": {
+  "title": "building-type-a",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/city-suburban",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/city-suburban/building-type-a.glb",
+  "file": "city-suburban/building-type-a.glb",
+  "sha256": "49f32e20b9dcd24b1c8f6d6488807b8c8cb684cbb595bfb0bb36ad903e470faa"
+ },
+ "city-suburban/building-type-b": {
+  "title": "building-type-b",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/city-suburban",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/city-suburban/building-type-b.glb",
+  "file": "city-suburban/building-type-b.glb",
+  "sha256": "a964a10c51bb334be677657fd8fa483531974dd15b4243575990192818e2300e"
+ },
+ "city-suburban/building-type-c": {
+  "title": "building-type-c",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/city-suburban",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/city-suburban/building-type-c.glb",
+  "file": "city-suburban/building-type-c.glb",
+  "sha256": "86a69f30f1a09461283e158514945ae5cc9d56357b0ddc83a9a3f0eecd113591"
+ },
+ "city-suburban/building-type-d": {
+  "title": "building-type-d",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/city-suburban",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/city-suburban/building-type-d.glb",
+  "file": "city-suburban/building-type-d.glb",
+  "sha256": "a41cd28265b2b224e700373c3a8356562619699998b7fa4d70ed41de629a6731"
+ },
+ "city-suburban/building-type-e": {
+  "title": "building-type-e",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/city-suburban",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/city-suburban/building-type-e.glb",
+  "file": "city-suburban/building-type-e.glb",
+  "sha256": "9ec43994c8c332b1ae5b058d8b9646255831fd91047c1a35b1fc1ecae4c082fc"
+ },
+ "city-suburban/building-type-f": {
+  "title": "building-type-f",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/city-suburban",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/city-suburban/building-type-f.glb",
+  "file": "city-suburban/building-type-f.glb",
+  "sha256": "6f778f50d7f03c86f9a018e428cf8ffdd9e918df09954c0651d1c9559584a22b"
+ },
+ "city-suburban/building-type-g": {
+  "title": "building-type-g",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/city-suburban",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/city-suburban/building-type-g.glb",
+  "file": "city-suburban/building-type-g.glb",
+  "sha256": "f497a7bc3a8e6b6273ba99f090042d1cfb3141da57d3c51998c57a479a0ece11"
+ },
+ "city-suburban/building-type-h": {
+  "title": "building-type-h",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/city-suburban",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/city-suburban/building-type-h.glb",
+  "file": "city-suburban/building-type-h.glb",
+  "sha256": "b8b8eb7a50f85fa20b4862723e133157f553d69a0daad39b850ddbd2099ebb84"
+ },
+ "city-suburban/building-type-i": {
+  "title": "building-type-i",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/city-suburban",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/city-suburban/building-type-i.glb",
+  "file": "city-suburban/building-type-i.glb",
+  "sha256": "798bb0f1eb644b64a19584e6765da23750f04a86c3703704ce56bc63e5512b39"
+ },
+ "city-suburban/building-type-j": {
+  "title": "building-type-j",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/city-suburban",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/city-suburban/building-type-j.glb",
+  "file": "city-suburban/building-type-j.glb",
+  "sha256": "fbdce9cb6bb6cf60a861bab36a896403aff604afbf2cb2b86676ae6f49fa2de3"
+ },
+ "city-suburban/building-type-k": {
+  "title": "building-type-k",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/city-suburban",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/city-suburban/building-type-k.glb",
+  "file": "city-suburban/building-type-k.glb",
+  "sha256": "c1b819a526bbcf9663bc40c98e22337cded7fff7c50c14679132d5d98d75f583"
+ },
+ "city-suburban/building-type-l": {
+  "title": "building-type-l",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/city-suburban",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/city-suburban/building-type-l.glb",
+  "file": "city-suburban/building-type-l.glb",
+  "sha256": "5f03bf2e65a3a795afc18f7e56a5da891908d59d937e660be8478b66905d2cee"
+ },
+ "city-suburban/building-type-m": {
+  "title": "building-type-m",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/city-suburban",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/city-suburban/building-type-m.glb",
+  "file": "city-suburban/building-type-m.glb",
+  "sha256": "36d31f4e45498f6229805b6a7a1577ef00230daeea4c6a4469481e9d5a0fdb7c"
+ },
+ "city-suburban/building-type-n": {
+  "title": "building-type-n",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/city-suburban",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/city-suburban/building-type-n.glb",
+  "file": "city-suburban/building-type-n.glb",
+  "sha256": "f2a29ececcca4a27bbef187caba0e7bb0e35de7a0de9742a8b8440ce6874c48c"
+ },
+ "city-suburban/building-type-o": {
+  "title": "building-type-o",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/city-suburban",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/city-suburban/building-type-o.glb",
+  "file": "city-suburban/building-type-o.glb",
+  "sha256": "aa256fa55613bb4c5fbdf379123454e4f98cde4d07a68bc826bb143d287ae0c1"
+ },
+ "city-suburban/tree-large": {
+  "title": "tree-large",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/city-suburban",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/city-suburban/tree-large.glb",
+  "file": "city-suburban/tree-large.glb",
+  "sha256": "16d1f95c149bc727a953a473cf20bf21de9bf1a88747c4f9d2eeb4ac7d43e291"
+ },
+ "city-suburban/planter": {
+  "title": "planter",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/city-suburban",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/city-suburban/planter.glb",
+  "file": "city-suburban/planter.glb",
+  "sha256": "a876e87d908f0397dcaf94b7705835447825c4c5b39195319535415386542c17"
+ },
+ "city-suburban/fence-low": {
+  "title": "fence-low",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/city-suburban",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/city-suburban/fence-low.glb",
+  "file": "city-suburban/fence-low.glb",
+  "sha256": "fe0272d73820bb4c8db3bed408a28cbd5c042da1373142bd13122a1ac9d1a168"
+ },
+ "city-commercial/building-a": {
+  "title": "building-a",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/city-commercial",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/city-commercial/building-a.glb",
+  "file": "city-commercial/building-a.glb",
+  "sha256": "5cf220f90ee3f21e7abe38055ca409a48aa8ef1d5ffab6e2deb99e5a5e1ed5e0"
+ },
+ "city-commercial/building-c": {
+  "title": "building-c",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/city-commercial",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/city-commercial/building-c.glb",
+  "file": "city-commercial/building-c.glb",
+  "sha256": "f6887608a95a165503561730252c30506938803731c6546efca12bd47b1666bd"
+ },
+ "city-commercial/building-f": {
+  "title": "building-f",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/city-commercial",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/city-commercial/building-f.glb",
+  "file": "city-commercial/building-f.glb",
+  "sha256": "633a25f7fb3ccf98e304a885a36ed900aecee5bde7ecd554729dec753cceea78"
+ },
+ "city-commercial/building-h": {
+  "title": "building-h",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/city-commercial",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/city-commercial/building-h.glb",
+  "file": "city-commercial/building-h.glb",
+  "sha256": "6881613ce218bb33a0f56137d4d33b00d307c47e518fbb21ccba1083efbea896"
+ },
+ "city-commercial/building-j": {
+  "title": "building-j",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/city-commercial",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/city-commercial/building-j.glb",
+  "file": "city-commercial/building-j.glb",
+  "sha256": "eedc2690cda345b62351f03a218a817a6ad59f399c12e064ca5ff37333d059f5"
+ },
+ "city-commercial/building-skyscraper-a": {
+  "title": "building-skyscraper-a",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/city-commercial",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/city-commercial/building-skyscraper-a.glb",
+  "file": "city-commercial/building-skyscraper-a.glb",
+  "sha256": "d8339bbb75944ff91d1ec9a70ec6dead71bd98b94a42d3dd0fc1f3b107ddbe85"
+ },
+ "city-commercial/building-skyscraper-d": {
+  "title": "building-skyscraper-d",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/city-commercial",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/city-commercial/building-skyscraper-d.glb",
+  "file": "city-commercial/building-skyscraper-d.glb",
+  "sha256": "5c524ec13be53fff85ace8b328bc2587cba4e93962230e4a0ba98998e53d30b5"
+ },
+ "furniture/bathroomSink": {
+  "title": "bathroomSink",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/furniture",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/furniture/bathroomSink.glb",
+  "file": "furniture/bathroomSink.glb",
+  "sha256": "39d4f19608cab7e0fed52303b2c689f5f51fae1bad9b6913cb53d838875e797e"
+ },
+ "furniture/bathroomSinkSquare": {
+  "title": "bathroomSinkSquare",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/furniture",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/furniture/bathroomSinkSquare.glb",
+  "file": "furniture/bathroomSinkSquare.glb",
+  "sha256": "360853c822f268e7267c62ef20cf646f170a13d76254cc0804a1d397a4a3ea67"
+ },
+ "furniture/bathtub": {
+  "title": "bathtub",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/furniture",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/furniture/bathtub.glb",
+  "file": "furniture/bathtub.glb",
+  "sha256": "54c405c7035aab63dc41e709dc3c50fc5bcfbc4cddc91ffc54188075a6d25d01"
+ },
+ "furniture/shower": {
+  "title": "shower",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/furniture",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/furniture/shower.glb",
+  "file": "furniture/shower.glb",
+  "sha256": "25c1cebad681fe369dc04839a8f08f5da2ccbd99b3a70aa83fe2e4d1590c6951"
+ },
+ "furniture/toilet": {
+  "title": "toilet",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/furniture",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/furniture/toilet.glb",
+  "file": "furniture/toilet.glb",
+  "sha256": "16165cfd03c56c2cb443b800570810a22ef770f65e7a468f6761d9dc14eaaeae"
+ },
+ "furniture/bathroomMirror": {
+  "title": "bathroomMirror",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/furniture",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/furniture/bathroomMirror.glb",
+  "file": "furniture/bathroomMirror.glb",
+  "sha256": "940b986894101ea59b50541554b6dc608a22b133057975849259009012984175"
+ },
+ "furniture/washer": {
+  "title": "washer",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/furniture",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/furniture/washer.glb",
+  "file": "furniture/washer.glb",
+  "sha256": "0c9704df1817d2699b72305b96cde097c9558bacabaef2fd5ab1ff4c03b81abf"
+ },
+ "furniture/dryer": {
+  "title": "dryer",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/furniture",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/furniture/dryer.glb",
+  "file": "furniture/dryer.glb",
+  "sha256": "d8b727612fdfc141c0b56360f75b897f1b71d3420c8c0942b5ec626bd3c8303c"
+ },
+ "furniture/bedBunk": {
+  "title": "bedBunk",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/furniture",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/furniture/bedBunk.glb",
+  "file": "furniture/bedBunk.glb",
+  "sha256": "a3eccbc4a04340dd84878d959e15eede76f517fb8d4de6862ca46877c88d764e"
+ },
+ "furniture/bedDouble": {
+  "title": "bedDouble",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/furniture",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/furniture/bedDouble.glb",
+  "file": "furniture/bedDouble.glb",
+  "sha256": "c49b33e7d797d2ba1111895587dba7ff63b17a712eb9b4ceeb40a598f73e476c"
+ },
+ "furniture/bedSingle": {
+  "title": "bedSingle",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/furniture",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/furniture/bedSingle.glb",
+  "file": "furniture/bedSingle.glb",
+  "sha256": "ca00c63f9a12da3138d902b2f5f18e0360fb6e8a5ac42ccb4bc3f185724b65d1"
+ },
+ "furniture/lampRoundTable": {
+  "title": "lampRoundTable",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/furniture",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/furniture/lampRoundTable.glb",
+  "file": "furniture/lampRoundTable.glb",
+  "sha256": "75bb644caaa3da003b4fcad7a931722dd61cd2858aab70cf660021d5061fa1b2"
+ },
+ "furniture/lampRoundFloor": {
+  "title": "lampRoundFloor",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/furniture",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/furniture/lampRoundFloor.glb",
+  "file": "furniture/lampRoundFloor.glb",
+  "sha256": "50fe1b5b588edf15bfa9cc880f71a02a4fda6036350b24733d0ef4de5cc5e908"
+ },
+ "furniture/loungeSofa": {
+  "title": "loungeSofa",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/furniture",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/furniture/loungeSofa.glb",
+  "file": "furniture/loungeSofa.glb",
+  "sha256": "1886b811c0d3ad0d8525a4fd43adf4112c497c8e0ed906f06877ca3517f4c7dd"
+ },
+ "furniture/loungeChair": {
+  "title": "loungeChair",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/furniture",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/furniture/loungeChair.glb",
+  "file": "furniture/loungeChair.glb",
+  "sha256": "ddfe6bc4b3451bca61666d7b614552d6ed2a03d82fc76244b72ae3155874dc6c"
+ },
+ "furniture/televisionModern": {
+  "title": "televisionModern",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/furniture",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/furniture/televisionModern.glb",
+  "file": "furniture/televisionModern.glb",
+  "sha256": "d89519ad0a5f28b5b0dccb0d83209dccf610cda959578238dd21bbf9e219cfc6"
+ },
+ "furniture/televisionVintage": {
+  "title": "televisionVintage",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/furniture",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/furniture/televisionVintage.glb",
+  "file": "furniture/televisionVintage.glb",
+  "sha256": "eb144cc8fb1e7f761e3665226e4266c8868679421d21d6548f24d2abad7c67cf"
+ },
+ "furniture/radio": {
+  "title": "radio",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/furniture",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/furniture/radio.glb",
+  "file": "furniture/radio.glb",
+  "sha256": "1ba93d6ba6f049750853b4652b92f286f2898e527695a0705b75cc7615897fed"
+ },
+ "furniture/kitchenFridge": {
+  "title": "kitchenFridge",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/furniture",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/furniture/kitchenFridge.glb",
+  "file": "furniture/kitchenFridge.glb",
+  "sha256": "8af4f4bbb1b5525ad8226e97926a5af60fa8fb20a3cb74dbda5328a9d320dbab"
+ },
+ "furniture/kitchenFridgeLarge": {
+  "title": "kitchenFridgeLarge",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/furniture",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/furniture/kitchenFridgeLarge.glb",
+  "file": "furniture/kitchenFridgeLarge.glb",
+  "sha256": "5851cc59c7e12f6f34a01a2ea93d5b9540be4078c1b703f517239fcede98fb32"
+ },
+ "furniture/kitchenSink": {
+  "title": "kitchenSink",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/furniture",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/furniture/kitchenSink.glb",
+  "file": "furniture/kitchenSink.glb",
+  "sha256": "7b9610277d71f00dcf1bba49cf4d98d77ce5177e84bf76c7da2f8893e542f743"
+ },
+ "furniture/kitchenStove": {
+  "title": "kitchenStove",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/furniture",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/furniture/kitchenStove.glb",
+  "file": "furniture/kitchenStove.glb",
+  "sha256": "3239edb36295dfca9530a9b9a6ad0aff98ce62e7cf8d13ca2a5a1a6b2a904656"
+ },
+ "furniture/kitchenBlender": {
+  "title": "kitchenBlender",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/furniture",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/furniture/kitchenBlender.glb",
+  "file": "furniture/kitchenBlender.glb",
+  "sha256": "f471defb5b2b1cf3b949a1a8aaef0a8b727afe662b0815068cf4e963325a3c1f"
+ },
+ "furniture/kitchenMicrowave": {
+  "title": "kitchenMicrowave",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/furniture",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/furniture/kitchenMicrowave.glb",
+  "file": "furniture/kitchenMicrowave.glb",
+  "sha256": "dd6a6c919f4bebc6e2080fe419262cf97a0d6461ead3f3998aa3c9edf4d2bd27"
+ },
+ "furniture/kitchenCoffeeMachine": {
+  "title": "kitchenCoffeeMachine",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/furniture",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/furniture/kitchenCoffeeMachine.glb",
+  "file": "furniture/kitchenCoffeeMachine.glb",
+  "sha256": "063f582c6fa0f00a9f24e3393dac2295491c4becdaf5513c893ab1a2826b6ec3"
+ },
+ "furniture/kitchenCabinet": {
+  "title": "kitchenCabinet",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/furniture",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/furniture/kitchenCabinet.glb",
+  "file": "furniture/kitchenCabinet.glb",
+  "sha256": "7238c57778935ae25db5e57e9f7af3ba7068c71b005ff7cfbff3b6f3b1a13200"
+ },
+ "furniture/desk": {
+  "title": "desk",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/furniture",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/furniture/desk.glb",
+  "file": "furniture/desk.glb",
+  "sha256": "0164fe828f028b321730fb8c74502e353583f751be74da1682d42fff7d3c5a42"
+ },
+ "furniture/laptop": {
+  "title": "laptop",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/furniture",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/furniture/laptop.glb",
+  "file": "furniture/laptop.glb",
+  "sha256": "5fa8a1f4a71ab8d82ef64da77a6973ffd350c6d4557516069a4ffd4bb8d808af"
+ },
+ "furniture/chairDesk": {
+  "title": "chairDesk",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/furniture",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/furniture/chairDesk.glb",
+  "file": "furniture/chairDesk.glb",
+  "sha256": "46406619186034cbe92b19b79a5f1a8e3f442a17a70a7524ef2c0ad0f35095c6"
+ },
+ "furniture/computerScreen": {
+  "title": "computerScreen",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/furniture",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/furniture/computerScreen.glb",
+  "file": "furniture/computerScreen.glb",
+  "sha256": "5942cbad29a2d2b956619569926e81d50a4174403d592fece6556e57632dc643"
+ },
+ "furniture/computerKeyboard": {
+  "title": "computerKeyboard",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/furniture",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/furniture/computerKeyboard.glb",
+  "file": "furniture/computerKeyboard.glb",
+  "sha256": "9d9135789de2120e9f41ce3f0a56dd1b15f40adcc7888739bb842a2d820da322"
+ },
+ "furniture/computerMouse": {
+  "title": "computerMouse",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/furniture",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/furniture/computerMouse.glb",
+  "file": "furniture/computerMouse.glb",
+  "sha256": "d3ad1a923f0f7707ef367bb969eb94c9076e211c98c830ba52e133fadc5cdfc0"
+ },
+ "furniture/chair": {
+  "title": "chair",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/furniture",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/furniture/chair.glb",
+  "file": "furniture/chair.glb",
+  "sha256": "c8a11eec93e89e31250ba91afc1b8d56c3bec7ae86640fd1239f595ff4180883"
+ },
+ "furniture/books": {
+  "title": "books",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/furniture",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/furniture/books.glb",
+  "file": "furniture/books.glb",
+  "sha256": "b8dc56e5d29f6fc1f4727fccb1b9642627fee9942c48060a00034e98df02701c"
+ },
+ "furniture/bookcaseOpen": {
+  "title": "bookcaseOpen",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/furniture",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/furniture/bookcaseOpen.glb",
+  "file": "furniture/bookcaseOpen.glb",
+  "sha256": "750702218d68c062b15dfef6ab06a4014d1cfa8bd05f02e57c53b7e13bec157c"
+ },
+ "furniture/sideTable": {
+  "title": "sideTable",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/furniture",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/furniture/sideTable.glb",
+  "file": "furniture/sideTable.glb",
+  "sha256": "8227810584f7d37582e4e9ec821c56f1dc54b99c88a8dc74242ea3b7402bc472"
+ },
+ "furniture/table": {
+  "title": "table",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/furniture",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/furniture/table.glb",
+  "file": "furniture/table.glb",
+  "sha256": "ff1a94498d023957f4bc3ff6f55a7a82977d336dbf01a573b3364f03afe5ff61"
+ },
+ "furniture/tableRound": {
+  "title": "tableRound",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/furniture",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/furniture/tableRound.glb",
+  "file": "furniture/tableRound.glb",
+  "sha256": "f8daea9124a542a00b7bdacfddac82dc468573d43e44d7b54dd6316e9695754b"
+ },
+ "furniture/tableCoffee": {
+  "title": "tableCoffee",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/furniture",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/furniture/tableCoffee.glb",
+  "file": "furniture/tableCoffee.glb",
+  "sha256": "e38bea760fbd514efbb75528d09b4752c91af44677bbb97e6d4386c263525179"
+ },
+ "furniture/cardboardBoxOpen": {
+  "title": "cardboardBoxOpen",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/furniture",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/furniture/cardboardBoxOpen.glb",
+  "file": "furniture/cardboardBoxOpen.glb",
+  "sha256": "960da412564774c75e7b32f9af0100895e1edb877fc1e70dd34ee2422a2196d4"
+ },
+ "furniture/cardboardBoxClosed": {
+  "title": "cardboardBoxClosed",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/furniture",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/furniture/cardboardBoxClosed.glb",
+  "file": "furniture/cardboardBoxClosed.glb",
+  "sha256": "4af079dca52960912764574950f0549ff2ae1224b3db1528718629473a2d5d81"
+ },
+ "furniture/trashcan": {
+  "title": "trashcan",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/furniture",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/furniture/trashcan.glb",
+  "file": "furniture/trashcan.glb",
+  "sha256": "e0ccc1fe50cbd05386477fdff527171d1cf7c0de2ba7ff3233f8d9561feb2561"
+ },
+ "furniture/pottedPlant": {
+  "title": "pottedPlant",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/furniture",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/furniture/pottedPlant.glb",
+  "file": "furniture/pottedPlant.glb",
+  "sha256": "5b760eda2766f75fda36b2c5df652a1662f82981ef64cd8fa7fe7bcd386b3a15"
+ },
+ "furniture/ceilingFan": {
+  "title": "ceilingFan",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/furniture",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/furniture/ceilingFan.glb",
+  "file": "furniture/ceilingFan.glb",
+  "sha256": "5fdf7b3c4328875462c9887c6b1f2fad08126ea42e758cf86534639b9ea72044"
+ },
+ "furniture/bench": {
+  "title": "bench",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/furniture",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/furniture/bench.glb",
+  "file": "furniture/bench.glb",
+  "sha256": "ba05a6d23a5a5a44da016757632070e47ff7587ce10e2f6d6d52328b4cf5489b"
+ },
+ "furniture/bear": {
+  "title": "bear",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/furniture",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/furniture/bear.glb",
+  "file": "furniture/bear.glb",
+  "sha256": "fd87c08f81dcd652b1f7f61afae9d1f040fa1322ac4ddda6f543ed423b954aed"
+ },
+ "furniture/rugRectangle": {
+  "title": "rugRectangle",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/furniture",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/furniture/rugRectangle.glb",
+  "file": "furniture/rugRectangle.glb",
+  "sha256": "a989d2d59c04e3071e0c90388b113a9a8f339ce1814ef984c51cb6dcd7c8e0eb"
+ },
+ "mini-market/cash-register": {
+  "title": "cash-register",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/mini-market",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/mini-market/cash-register.glb",
+  "file": "mini-market/cash-register.glb",
+  "sha256": "155f2eb666dea3a931d133a4953379898c8adb4b827ab60b86cae07235b9b598"
+ },
+ "mini-market/display-bread": {
+  "title": "display-bread",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/mini-market",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/mini-market/display-bread.glb",
+  "file": "mini-market/display-bread.glb",
+  "sha256": "33a57fee0e331e5e40df5f0dc7af302e93266fd978dda810ab9f0ea4a2c205d1"
+ },
+ "mini-market/display-fruit": {
+  "title": "display-fruit",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/mini-market",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/mini-market/display-fruit.glb",
+  "file": "mini-market/display-fruit.glb",
+  "sha256": "4cc38dcbd0f703d5bc829ff4a627648872dd3f6578f3e7e01fdcee066367873b"
+ },
+ "mini-market/freezer": {
+  "title": "freezer",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/mini-market",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/mini-market/freezer.glb",
+  "file": "mini-market/freezer.glb",
+  "sha256": "caaa456e8bc9c7322c0f42dd7cc3ef871963cba890e84b492a57bdce66cfe5c7"
+ },
+ "mini-market/freezers-standing": {
+  "title": "freezers-standing",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/mini-market",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/mini-market/freezers-standing.glb",
+  "file": "mini-market/freezers-standing.glb",
+  "sha256": "0fe103e694d7b9a733d2c1a8dde3fcb15fd355d63aba376aa8d7aa8e752ed9a1"
+ },
+ "mini-market/shelf-bags": {
+  "title": "shelf-bags",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/mini-market",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/mini-market/shelf-bags.glb",
+  "file": "mini-market/shelf-bags.glb",
+  "sha256": "17725a5f680aff17dbc6ac3398ef0339d78b5b76bbfaa29292a5084479c4bd69"
+ },
+ "mini-market/shelf-boxes": {
+  "title": "shelf-boxes",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/mini-market",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/mini-market/shelf-boxes.glb",
+  "file": "mini-market/shelf-boxes.glb",
+  "sha256": "3f340fe9207a4b85739d8d11104cf5b4cad3a130afcbfc1fadb47c17d6a9e210"
+ },
+ "mini-market/shopping-basket": {
+  "title": "shopping-basket",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/mini-market",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/mini-market/shopping-basket.glb",
+  "file": "mini-market/shopping-basket.glb",
+  "sha256": "a7704926cb56c5a9ab74488230fc7c4d7b914387c59e9c1b6f62376965c0ea7d"
+ },
+ "mini-market/shopping-cart": {
+  "title": "shopping-cart",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/mini-market",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/mini-market/shopping-cart.glb",
+  "file": "mini-market/shopping-cart.glb",
+  "sha256": "8933fdece5c43b619ea6902fa03a5fea9f490486048ae7543cc8b03ee98c98dd"
+ },
+ "survival/bucket": {
+  "title": "bucket",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/survival",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/survival/bucket.glb",
+  "file": "survival/bucket.glb",
+  "sha256": "ff173908480929067cd634d5edfedba038428f1503db487521492975fa5c8274"
+ },
+ "survival/tool-axe": {
+  "title": "tool-axe",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/survival",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/survival/tool-axe.glb",
+  "file": "survival/tool-axe.glb",
+  "sha256": "de5c6cc51cdb5bcfad8bd7128b7ff0e37a34e6f4f8deddec82bb8634c25cc20d"
+ },
+ "survival/tool-hammer": {
+  "title": "tool-hammer",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/survival",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/survival/tool-hammer.glb",
+  "file": "survival/tool-hammer.glb",
+  "sha256": "9b27f03c26dabd49a7ea358615e63fe65e1c3d0157887d4ee1ecdfa1f0e688f3"
+ },
+ "survival/tool-hoe": {
+  "title": "tool-hoe",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/survival",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/survival/tool-hoe.glb",
+  "file": "survival/tool-hoe.glb",
+  "sha256": "5286bd677d5cf5266ac1a8f06ef034e1d30d442c4387bfc1b7e0dea6bcb34686"
+ },
+ "survival/tool-pickaxe": {
+  "title": "tool-pickaxe",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/survival",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/survival/tool-pickaxe.glb",
+  "file": "survival/tool-pickaxe.glb",
+  "sha256": "2b77a238b8666338094d83fc5561984643c335c49ccacd9e0e0a50fb2849c542"
+ },
+ "survival/tool-shovel": {
+  "title": "tool-shovel",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/survival",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/survival/tool-shovel.glb",
+  "file": "survival/tool-shovel.glb",
+  "sha256": "20abb2420f0215c59694287207b7a6324114552b9f59846ab2a2673e3a7c1147"
+ },
+ "survival/workbench": {
+  "title": "workbench",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/survival",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/survival/workbench.glb",
+  "file": "survival/workbench.glb",
+  "sha256": "bf72d2d535fa29127e5078a6c4c2023a74fa5cd7d02d91ad550e897e088e1dc8"
+ },
+ "survival/tent": {
+  "title": "tent",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/survival",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/survival/tent.glb",
+  "file": "survival/tent.glb",
+  "sha256": "2c1c5fcc213929af0904a84921084361599ffab5077423a44d3d72a81d8c87c6"
+ },
+ "survival/campfire-pit": {
+  "title": "campfire-pit",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/survival",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/survival/campfire-pit.glb",
+  "file": "survival/campfire-pit.glb",
+  "sha256": "a78ce38de408456649146077e1917d70bb39f7c87c3c7370276d809d2409b0ab"
+ },
+ "survival/fish": {
+  "title": "fish",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/survival",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/survival/fish.glb",
+  "file": "survival/fish.glb",
+  "sha256": "274842585f064b42baa84cb4ec086c8613971726a16acd5c955d2bf90dabe6c2"
+ },
+ "survival/bottle": {
+  "title": "bottle",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/survival",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/survival/bottle.glb",
+  "file": "survival/bottle.glb",
+  "sha256": "23f847b8812838830df686fb8b472fa225693a3b85c526f2796f7b0790831a9a"
+ },
+ "survival/barrel": {
+  "title": "barrel",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/survival",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/survival/barrel.glb",
+  "file": "survival/barrel.glb",
+  "sha256": "3a0d12f6bdd1badd361f64ce0fbbf878a4ccfc2de8ff1ac4ed4c1aea2a9ee04a"
+ },
+ "survival/chest": {
+  "title": "chest",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/survival",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/survival/chest.glb",
+  "file": "survival/chest.glb",
+  "sha256": "84b03023e425cc1f96c6d0b0f352608be9e8e01b112790e6b00b8651bf84379b"
+ },
+ "survival/resource-planks": {
+  "title": "resource-planks",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/survival",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/survival/resource-planks.glb",
+  "file": "survival/resource-planks.glb",
+  "sha256": "d3804257474a3baab7ac067be91de5c3d6d18d5803775dc876cb6d9442c30873"
+ },
+ "survival/resource-stone": {
+  "title": "resource-stone",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/survival",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/survival/resource-stone.glb",
+  "file": "survival/resource-stone.glb",
+  "sha256": "c0ad4ecc890f99dc7c62da067824e31de0f0515de4437e73d8690136bd06e3c0"
+ },
+ "survival/tree-log": {
+  "title": "tree-log",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/survival",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/survival/tree-log.glb",
+  "file": "survival/tree-log.glb",
+  "sha256": "bd358e55e63a75bd54bea1e4b40ed362baa937ce8e503f2aa2370a5a1d9da11c"
+ },
+ "car/delivery": {
+  "title": "delivery",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/car",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/car/delivery.glb",
+  "file": "car/delivery.glb",
+  "sha256": "426a3e3a2c242c05c889b1445ba02ef95b2c8b7cd6f597e1275ef736a826014b"
+ },
+ "car/firetruck": {
+  "title": "firetruck",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/car",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/car/firetruck.glb",
+  "file": "car/firetruck.glb",
+  "sha256": "c0c0a22809316536468da7e9c7f57b8ec1a8e387ec3a1cde032976c6d8a6c7a4"
+ },
+ "car/garbage-truck": {
+  "title": "garbage-truck",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/car",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/car/garbage-truck.glb",
+  "file": "car/garbage-truck.glb",
+  "sha256": "6f2943e0ba4c6d86eb69a9243224259d6e0f169f474228439cda0579d49d3509"
+ },
+ "car/police": {
+  "title": "police",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/car",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/car/police.glb",
+  "file": "car/police.glb",
+  "sha256": "a617b880594f56239b7ac4cf6fd4d74ebdae3ba6c5d842e77c76a5906eff352a"
+ },
+ "car/race": {
+  "title": "race",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/car",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/car/race.glb",
+  "file": "car/race.glb",
+  "sha256": "e1408c4c6e135f5a39c5f34cbfbcac9ae21c5c491e793fdee74bccac8334d942"
+ },
+ "car/sedan-sports": {
+  "title": "sedan-sports",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/car",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/car/sedan-sports.glb",
+  "file": "car/sedan-sports.glb",
+  "sha256": "2889c428ca1dd9c975c3ff760eb8757883490410555ab60b818f712f583826d6"
+ },
+ "car/sedan": {
+  "title": "sedan",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/car",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/car/sedan.glb",
+  "file": "car/sedan.glb",
+  "sha256": "b532ea7d2c59f7f6b22b138cf1955218a2c1898f1cea932af4d3fd563c3959b7"
+ },
+ "car/taxi": {
+  "title": "taxi",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/car",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/car/taxi.glb",
+  "file": "car/taxi.glb",
+  "sha256": "3803539718ffd3b84b515dbce8ed6b489f1ff5be58edb1903d2c5db5c584bdc7"
+ },
+ "car/tractor": {
+  "title": "tractor",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/car",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/car/tractor.glb",
+  "file": "car/tractor.glb",
+  "sha256": "48b30b3e4bb0adb48378c473dc27ee5ae4d9296ec758c85816f17121a3ce8371"
+ },
+ "car/tractor-shovel": {
+  "title": "tractor-shovel",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/car",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/car/tractor-shovel.glb",
+  "file": "car/tractor-shovel.glb",
+  "sha256": "1bc67bcc36dc563baf7b5060e2a790f67a5a0b42fbdf17c18ab933fcc8a4aa53"
+ },
+ "car/truck": {
+  "title": "truck",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/car",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/car/truck.glb",
+  "file": "car/truck.glb",
+  "sha256": "5e1bc66c343501dd7d5734b57e672dd949bf95d7abdce680c6508cef99d374f8"
+ },
+ "car/van": {
+  "title": "van",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/car",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/car/van.glb",
+  "file": "car/van.glb",
+  "sha256": "ed4ed56e8e5ed98db050af09ed2062b3b6bb7b93eab1e563cb6774b387b233a1"
+ },
+ "car/suv": {
+  "title": "suv",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/car",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/car/suv.glb",
+  "file": "car/suv.glb",
+  "sha256": "9df31f6e89e927a8176fc792aa125f0b19dc1ba29d2025bfef7c4f4d6ab1778a"
+ },
+ "food/apple": {
+  "title": "apple",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/food",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/food/apple.glb",
+  "file": "food/apple.glb",
+  "sha256": "2a80ab65d5bc2cb4f2bca1e8176cbb591849a288596d4b2e76e411338761a526"
+ },
+ "food/banana": {
+  "title": "banana",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/food",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/food/banana.glb",
+  "file": "food/banana.glb",
+  "sha256": "67c90aa8bef35b8886d6b67c0c4c3249556e28176c893d451b95cd83a156908c"
+ },
+ "food/bread": {
+  "title": "bread",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/food",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/food/bread.glb",
+  "file": "food/bread.glb",
+  "sha256": "9bd9db117db654cf1157439d1257a8fc5915ea77a94fb876a5056522b9e49f46"
+ },
+ "food/broccoli": {
+  "title": "broccoli",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/food",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/food/broccoli.glb",
+  "file": "food/broccoli.glb",
+  "sha256": "ea4f789cf8ca924eba1f031d88e7984ff4705acdfb23977a1211cea9c77f2a41"
+ },
+ "food/burger-cheese": {
+  "title": "burger-cheese",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/food",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/food/burger-cheese.glb",
+  "file": "food/burger-cheese.glb",
+  "sha256": "1797e8031017d9d8ebdad93103f59e8ad56482b58665dcb2c6376172f997ef5b"
+ },
+ "food/cake-birthday": {
+  "title": "cake-birthday",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/food",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/food/cake-birthday.glb",
+  "file": "food/cake-birthday.glb",
+  "sha256": "3102379c244fa77cdd4818c316037f576f3fb172d28f161ae9e8deead55dac69"
+ },
+ "food/carrot": {
+  "title": "carrot",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/food",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/food/carrot.glb",
+  "file": "food/carrot.glb",
+  "sha256": "621949f7fb7947a810a3f6adca7d6166c8f7ef5a1016737cd0d245d12d60ab4e"
+ },
+ "food/cabbage": {
+  "title": "cabbage",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/food",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/food/cabbage.glb",
+  "file": "food/cabbage.glb",
+  "sha256": "6ec1db20d0d1900ed72ff66cb836fe0b0b6bcf63387fb0ff1c15ff80b7647a5c"
+ },
+ "food/cheese": {
+  "title": "cheese",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/food",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/food/cheese.glb",
+  "file": "food/cheese.glb",
+  "sha256": "092c9326a27fc51edfaa0353c411875993ac109ee5e8923b681cc39fbb6312d1"
+ },
+ "food/coconut": {
+  "title": "coconut",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/food",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/food/coconut.glb",
+  "file": "food/coconut.glb",
+  "sha256": "83b11a829c26c75068db48f4f89dd2e7143a076d00d181630975c73d5608c6c5"
+ },
+ "food/egg": {
+  "title": "egg",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/food",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/food/egg.glb",
+  "file": "food/egg.glb",
+  "sha256": "32e20b7ed798e42e3f121bc39813cd557fe1606f6e6a943478f1fd02c8cfbec3"
+ },
+ "food/fish": {
+  "title": "fish",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/food",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/food/fish.glb",
+  "file": "food/fish.glb",
+  "sha256": "5bb8109f83f7ec4609427c6d6de76572c4fc4d055dfc16d47f2c397290c0e29d"
+ },
+ "food/grapes": {
+  "title": "grapes",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/food",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/food/grapes.glb",
+  "file": "food/grapes.glb",
+  "sha256": "4ea095cc74bbea4215b4e1a35a95af0b6997b9290091a2babc480ad6840ea5b2"
+ },
+ "food/hot-dog": {
+  "title": "hot-dog",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/food",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/food/hot-dog.glb",
+  "file": "food/hot-dog.glb",
+  "sha256": "9248794c75184c195d495d93281a756e850a0f299e9734ac2bd88aa900d720d6"
+ },
+ "food/rice-ball": {
+  "title": "rice-ball",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/food",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/food/rice-ball.glb",
+  "file": "food/rice-ball.glb",
+  "sha256": "1c68253d36c0705da38a63226521be1f949bd9ce4b7ff8f8529878cd0aae6e08"
+ },
+ "food/salad": {
+  "title": "salad",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/food",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/food/salad.glb",
+  "file": "food/salad.glb",
+  "sha256": "efed57fb8b4263057e27137daf92171879f71a12036d18de58b357ccbac25aa6"
+ },
+ "food/sandwich": {
+  "title": "sandwich",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/food",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/food/sandwich.glb",
+  "file": "food/sandwich.glb",
+  "sha256": "eba221f9fc24bdaad73467e58ce9c09ec4134baeec01f178e7bb3e87ce3b941e"
+ },
+ "food/pumpkin": {
+  "title": "pumpkin",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/food",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/food/pumpkin.glb",
+  "file": "food/pumpkin.glb",
+  "sha256": "57f1667bfd266afd5eb650e81a7d207078f5d76cbd1a17351bf7503794f69592"
+ },
+ "food/bowl-soup": {
+  "title": "bowl-soup",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/food",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/food/bowl-soup.glb",
+  "file": "food/bowl-soup.glb",
+  "sha256": "0ff11d6a54ed9b0592ff24e02ca1dd4d12f47762dd7f571e985b48f3d1467e58"
+ },
+ "food/bowl": {
+  "title": "bowl",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/food",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/food/bowl.glb",
+  "file": "food/bowl.glb",
+  "sha256": "92463570dced6e0898cdc11c218c477efa9b1693d6d3c0e661b67119f294ca7b"
+ },
+ "food/plate": {
+  "title": "plate",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/food",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/food/plate.glb",
+  "file": "food/plate.glb",
+  "sha256": "4c1de567b854264b2a9407ec221d33dfd13c7fc18563ea1f33cb8abe3a3d11be"
+ },
+ "food/cup-tea": {
+  "title": "cup-tea",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/food",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/food/cup-tea.glb",
+  "file": "food/cup-tea.glb",
+  "sha256": "c2d60aeca48197b75ddb9f1ba145bd5e9c9e66e720b8ab67947f0b2a49ee1edd"
+ },
+ "food/can": {
+  "title": "can",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/food",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/food/can.glb",
+  "file": "food/can.glb",
+  "sha256": "f3ee6aad23adb6251adbc988652dff430abc781506759a53a8cc7aca6a87db48"
+ },
+ "food/bottle-ketchup": {
+  "title": "bottle-ketchup",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/food",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/food/bottle-ketchup.glb",
+  "file": "food/bottle-ketchup.glb",
+  "sha256": "26b0cd52d36be6c432ba7862cc817f39e5ce74482013a3ac3ba6a6d4730489be"
+ },
+ "food/cooking-knife": {
+  "title": "cooking-knife",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/food",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/food/cooking-knife.glb",
+  "file": "food/cooking-knife.glb",
+  "sha256": "4bec734243cb3e8fa636e17a4ef27828bdaecfc8ac23bd847b9b86f6945cb4d2"
+ },
+ "food/cooking-spoon": {
+  "title": "cooking-spoon",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/food",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/food/cooking-spoon.glb",
+  "file": "food/cooking-spoon.glb",
+  "sha256": "113270dd61d3a45929f8ed7ead0d16d6c129aab1131e108dd9304a28a51053a4"
+ },
+ "food/frying-pan": {
+  "title": "frying-pan",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/food",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/food/frying-pan.glb",
+  "file": "food/frying-pan.glb",
+  "sha256": "66cd36e3361d47f068cd1fc06df422b550058adde2017f306ed93dad7c3d2b9f"
+ },
+ "food/pot": {
+  "title": "pot",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/food",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/food/pot.glb",
+  "file": "food/pot.glb",
+  "sha256": "ba84c5ebd769849b7cb0365adf1f6044680e024ba29e0bc1bec93d54100f72b3"
+ },
+ "food/cutting-board": {
+  "title": "cutting-board",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/food",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/food/cutting-board.glb",
+  "file": "food/cutting-board.glb",
+  "sha256": "067f8a9331d16c65487a748747de2cddab2a77826f23bd7379e4f5da186c78ea"
+ },
+ "food/chopstick": {
+  "title": "chopstick",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/food",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/food/chopstick.glb",
+  "file": "food/chopstick.glb",
+  "sha256": "4cc0380c714daf7a7996d9c5591983a92609c9771ca544089e962ef338788a59"
+ },
+ "food/chocolate": {
+  "title": "chocolate",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/food",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/food/chocolate.glb",
+  "file": "food/chocolate.glb",
+  "sha256": "40087c3e876830cfcc0a2fbd47f97d3727a4bef450689834f49d971406e4e80e"
+ },
+ "food/fries": {
+  "title": "fries",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/food",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/food/fries.glb",
+  "file": "food/fries.glb",
+  "sha256": "fa172a6333404a473db7b98a6c9a2b74adab1e1181d92bcd39625b89df55d377"
+ },
+ "food/carton": {
+  "title": "carton",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/food",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/food/carton.glb",
+  "file": "food/carton.glb",
+  "sha256": "b63a5081c6edbda7ba8172e6a776f222e781f886a011a887789b2fde42095d04"
+ },
+ "factory/cog-a": {
+  "title": "cog-a",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/factory",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/factory/cog-a.glb",
+  "file": "factory/cog-a.glb",
+  "sha256": "71fac911b6f760a97af12fe81814186e84b8d8f8b380f211afe8175baba96a12"
+ },
+ "factory/conveyor": {
+  "title": "conveyor",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/factory",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/factory/conveyor.glb",
+  "file": "factory/conveyor.glb",
+  "sha256": "879c75a74fdf972326f3f177738d893bce79bafc2f0f557cc5e84adcfda6d6d5"
+ },
+ "factory/conveyor-long-sides": {
+  "title": "conveyor-long-sides",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/factory",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/factory/conveyor-long-sides.glb",
+  "file": "factory/conveyor-long-sides.glb",
+  "sha256": "511a8f3613c20ccf8039cdc63b7635b9e2fba928c2c9a8a13a63b3e33864b310"
+ },
+ "factory/crane": {
+  "title": "crane",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/factory",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/factory/crane.glb",
+  "file": "factory/crane.glb",
+  "sha256": "ceaf20fb976ce0415d2b3d40e723b6ad377845818fa4fa68b55434108b1a6880"
+ },
+ "factory/lever-single": {
+  "title": "lever-single",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/factory",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/factory/lever-single.glb",
+  "file": "factory/lever-single.glb",
+  "sha256": "d7056a698ecb46c972d51848a77c8a9aca86f085cc5800347fce1c19c6c59477"
+ },
+ "factory/machine": {
+  "title": "machine",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/factory",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/factory/machine.glb",
+  "file": "factory/machine.glb",
+  "sha256": "a39e3042bcb7789274428357383317d70e1c31906e5301c99e7d9e90ac584863"
+ },
+ "factory/machine-connection-pipe": {
+  "title": "machine-connection-pipe",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/factory",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/factory/machine-connection-pipe.glb",
+  "file": "factory/machine-connection-pipe.glb",
+  "sha256": "b2893e5f6ae2484b8d5be0d4538bc90e50dba98715976ac8c82f55b413f8985f"
+ },
+ "factory/button-floor-round": {
+  "title": "button-floor-round",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/factory",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/factory/button-floor-round.glb",
+  "file": "factory/button-floor-round.glb",
+  "sha256": "154e93fa4613e5fcec4c0c4804ff3d0e4422b638385e1b9e08a6c39b9cd5fd5f"
+ },
+ "factory/pipe-glass-large-bend": {
+  "title": "pipe-glass-large-bend",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/factory",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/factory/pipe-glass-large-bend.glb",
+  "file": "factory/pipe-glass-large-bend.glb",
+  "sha256": "821d5ce62e358f19d3a2397d0023c4e7e3586184479ea76316b522f2d2da67cb"
+ },
+ "nature/canoe": {
+  "title": "canoe",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/nature",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/nature/canoe.glb",
+  "file": "nature/canoe.glb",
+  "sha256": "ad9c7a315f55accbce8d1ee3dc853f919f01f97ab4e3096bb235d1815aed6941"
+ },
+ "nature/cactus_short": {
+  "title": "cactus_short",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/nature",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/nature/cactus_short.glb",
+  "file": "nature/cactus_short.glb",
+  "sha256": "81ac9fc4c66eacceaf4aebcb6df3468ea450a2f5081151bb11400282efbc51bd"
+ },
+ "nature/campfire_logs": {
+  "title": "campfire_logs",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/nature",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/nature/campfire_logs.glb",
+  "file": "nature/campfire_logs.glb",
+  "sha256": "98d87cdcf9095b94fd348d0946e911dd4ca6c0956bac3318cfd2b0030b86055a"
+ },
+ "nature/bridge_wood": {
+  "title": "bridge_wood",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/nature",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/nature/bridge_wood.glb",
+  "file": "nature/bridge_wood.glb",
+  "sha256": "3da4c208b0f72b7f2ba42db521b62ec4b0278050c75256a6982c40d21aab5701"
+ },
+ "nature/rock_largeA": {
+  "title": "rock_largeA",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/nature",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/nature/rock_largeA.glb",
+  "file": "nature/rock_largeA.glb",
+  "sha256": "6dd15390fd96501dcd1454765a17ba61dbbd8d47705dfe5149c8dd92b353ce25"
+ },
+ "nature/tree_oak": {
+  "title": "tree_oak",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/nature",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/nature/tree_oak.glb",
+  "file": "nature/tree_oak.glb",
+  "sha256": "d7fd8773674928c50c11b66d12c636d49bdcc15a8b1c7fbb98e6f63a3439a3f3"
+ },
+ "nature/tree_palm": {
+  "title": "tree_palm",
+  "author": "Kenney",
+  "license": "CC0 1.0",
+  "source": "https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/nature",
+  "download": "https://cdn.jsdelivr.net/gh/shorepine/kenney@3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/nature/tree_palm.glb",
+  "file": "nature/tree_palm.glb",
+  "sha256": "27bbb23d26ed788d84de6df2f7fab0acc3fe0ff16c7d08cdcfa1fffcb11de324"
+ }
+}

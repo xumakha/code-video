@@ -1,4 +1,5 @@
 import * as T from 'three'
+import {motions as villageMoves, compileMotion, ensemble, duet} from './motion-bank.js'
 
 import { RoundedBoxGeometry } from '/node_modules/three/examples/jsm/geometries/RoundedBoxGeometry.js'
 const vec = a => new T.Vector3(...a)
@@ -66,6 +67,12 @@ export async function townLibrary(base = '/out/town-library/') {
   })
   const [catalog, motions, baked] = await Promise.all(['catalog.json','anims/r6.json','bounce.json'].map(n => file(n)))
   const clips = Object.fromEntries(catalog.clips.map(key => [key, compile(baked[key] ?? motions[key], !!baked[key])]))
+  for(const key of Object.keys(villageMoves)){
+    if(Object.hasOwn(clips,key))throw Error('Duplicate motion '+key)
+    catalog.clips.push(key)
+    let compiled
+    Object.defineProperty(clips,key,{enumerable:true,get:()=>compiled??=compileMotion(key)})
+  }
   const faces = {}
   await Promise.all(Object.entries(catalog.faces).flatMap(([set,names]) => names.map(async name => {
     faces[(set === 'faces' ? '' : 'classic/') + name] = await texture('generated/' + set + '/' + name + '.png')
@@ -137,7 +144,8 @@ export async function townLibrary(base = '/out/town-library/') {
         mask.visible = true
         face.visible = false
         const alias = {original:'calm',happy:'smile',grin:'smile',joy:'laugh',terror:'fear',sus:'confused',pain:'sad',scream:'shock'}
-        update(alias[mood] ?? mood,Math.round(3*T.MathUtils.clamp(opts.amp ?? 0,0,1)),blink || mood==='sleep',opts.gaze ?? 0,name)
+        const extra={neutral:'calm',furious:'angry',blushing:'smile',smug:'grin',dizzy:'confused'}
+        update(alias[mood] ?? (villageMoves[key] && extra[mood]) ?? mood,Math.round(3*T.MathUtils.clamp(opts.amp ?? 0,0,1)),blink || mood==='sleep',opts.gaze ?? 0,name)
       } else expression(blink ? 'sleep' : opts.amp > .22 ? 'talk' : mood)
       return root
     }
@@ -248,7 +256,8 @@ export async function townLibrary(base = '/out/town-library/') {
     obj.scale.setScalar(size)
     return add(parent,obj)
   }
-  return { actor, model, prop, catalog, clips, faces, sound: name => {
+  const everyday=()=>once('everyday',async()=> (await import('./everyday.js')).everyday())
+  return { actor, model, prop, everyday, catalog, clips, faces, villageMoves, ensemble, duet, sound: name => {
     if (!catalog.sounds.includes(name)) throw RangeError(name)
     return base+'sfx/'+name+'.wav'
   }}
