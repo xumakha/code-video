@@ -71,6 +71,7 @@ Thang 10: hook trực quan (3), khả năng giữ chân nhờ câu hỏi và leo
 | R49 Âm thanh phát lại sau 24 giờ • tiếng kêu cứu | — | — | — | — | — |
 | R50 Tiếng gõ cửa | — | — | — | — | — |
 | R51 5 phút sáng tạo mỗi ngày | — | Mỗi người được sáng tạo tự do 5 phút mỗi ngày. | Khi hệ thống bảo trì 30 ngày, các nhà gỗ của Nam dẫn xuống khu sản xuất ngầm. | Vừa được mở sáng tạo 24/24, Nam xây lâu đài vịt 800 mét. | — |
+| R52 Người đàn ông mang mã vạch đầu tiên | — | Quét mã sau gáy để biết chỉ số. | Ông Chín cứu dân khi đập vỡ. | Cư dân còn thiếu là chính người bảo vệ số 000001. | — |
 
 ## Phát minh
 
@@ -166,6 +167,7 @@ Thang 10: hook trực quan (3), khả năng giữ chân nhờ câu hỏi và leo
 | R49 | Âm thanh phát lại sau 24 giờ • tiếng kêu cứu | — | Đã xuất MP4 | Kiểm tra lịch đăng | — | — | — | — | — |
 | R50 | Tiếng gõ cửa | — | Đã xuất MP4 | Kiểm tra lịch đăng | — | — | — | — | — |
 | R51 | 5 phút sáng tạo mỗi ngày | — | Đã xuất MP4 | Kiểm tra lịch đăng | — | — | — | — | HD dọc 60 FPS |
+| R52 | Người đàn ông mang mã vạch đầu tiên | — | Đã xuất MP4 | Kiểm tra lịch đăng | — | — | — | — | HD dọc 60 FPS |
 | I01 | Phát minh ra giường | B | Ý tưởng | Chốt luật và twist | — | — | — | — | — |
 | I02 | Phát minh ra tiền | B | Ý tưởng | Chốt luật và twist | — | — | — | — | — |
 | I03 | Phát minh ra trường học | A | Ý tưởng | Chốt luật và twist | — | — | — | — | — |
