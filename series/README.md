@@ -137,6 +137,19 @@ Mã vai chọn hiệu ứng cao độ. Trên Mac, truyền thêm `reference=(t�
 Mẫu giọng nữ Miu nằm tại `~/.code-video/voicewoman.mp3`. Trước khi dùng cho một tập, thử vài câu tiếng Việt và đối chiếu từng câu với kịch bản. Nếu lời đọc sai hoặc lẫn ngôn ngữ, dùng giọng tiếng Việt đã kiểm tra cho tập đó. Ở những đoạn trầm xuống, lấy từ đầu `~/.code-video/burningmemory.mp3`, chuyển nhạc nhẹ và hạ âm lượng dưới lời thoại.
 
 ### Cảnh quan làng cho các tập sau
-Dùng [thư viện cảnh làng cục bộ](village-kit/README.md) để phối cây, ruộng, phố, quầy hàng, nhà và xe theo từng tập. Giữ nhân vật, khuôn mặt và tóc của series/village.js. Không cần mở Studio khi dựng phim.
+Dùng [thư viện cảnh làng cục bộ](village-kit/README.md) để phối cây, ruộng, phố, quầy hàng, nhà và xe theo từng tập. Giữ mẫu nhân vật theo AGENTS.md và series/town-kit/series-hero.js. Không cần mở Studio khi dựng phim.
 
 Chọn trang phục theo vai cho nhân vật chính và NPC bằng loadWardrobe trong series/village-kit/wardrobe.js. Giữ nhất quán giữa cảnh và thumbnail, đa dạng kiểu và màu giữa các nhân vật. Giữ nguyên mặt, mắt và tóc.
+
+### Nhạc chuyển cảnh cho “Ở cái làng này”
+
+Giữ bản MP3 người dùng cung cấp trong `~/.code-video/`, ngoài Git. Dùng `memory` (tệp `burning-memory.mp3`, tối đa 30 giây đầu) khi hồi tưởng, cô đơn. Dùng `cry` (tệp `cry-cigarettes-after-sex.mp3`, tối đa 48 giây đầu) cho đoạn lắng, xúc động hoặc đoàn tụ. Chọn theo nội dung từng cảnh. Sau khi chốt lời thoại, gọi hàm bên dưới trên nền nhạc stereo, trước khi cộng lời và hiệu ứng. Hàm chuyển nhạc tại chỗ, giữ tốc độ gốc và hạ nhạc khi có lời.
+
+```python
+from series.village_music import mix_intro
+
+mix_intro(bg, voice, sr, "memory", start=45, stop=67)
+mix_intro(bg, voice, sr, "cry", start=75, stop=112)
+```
+
+Khi dựng lời, để OmniVoice tự tính thời lượng. Nghe trọn từng câu trước khi căn phụ đề. Nếu đầu câu kéo dài hoặc cuối câu dồn chữ, thu lại theo cụm ý, kiểm tra chỗ ngắt và đo lại WAV. Tránh chèn im lặng giữa các tiếng để che lỗi đọc.

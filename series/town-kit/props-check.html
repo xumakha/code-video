@@ -1,9 +1,8 @@
 ﻿<!doctype html><meta charset="utf-8"><script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script>
 <script type=module>
 import * as T from 'three'
-import {townLibrary} from './library.js'
-import {createVillage} from '../village.js'
-const lib=await townLibrary(),kit=await lib.everyday()
+import {everyday} from './everyday.js'
+const kit=await everyday()
 const s=new T.Scene(),cam=new T.PerspectiveCamera(34,1,.005,500),renderer=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true})
 document.body.append(renderer.domElement)
 renderer.setSize(320,320)
@@ -24,9 +23,6 @@ window.shot=async id=>{
 }
 window.test=async()=>{
  root.clear()
- const rig=createVillage(s,cam,{isPortrait:false})
- const a=await lib.actor(root,'jax',{rig})
- a.play('v_wave',.46)
  const ground=new T.Mesh(new T.PlaneGeometry(120,120),new T.MeshStandardMaterial({color:0x88b65a}))
  ground.rotation.x=-Math.PI/2;root.add(ground)
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap
