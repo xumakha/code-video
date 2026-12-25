@@ -52,3 +52,9 @@ Welcome! This repository is an open-source (MIT) pure-code motion graphics & You
 1. **Deterministic Frame Function**: Scene visuals must depend strictly on `t` (seconds). Never use `Math.random()` or wall-clock `Date.now()`.
 2. **Dual-Aspect Native**: Every scene must adapt cleanly to `16:9` (`1920×1080`) and `9:16` (`1080×1920`) using `st.isPortrait` and `st.safe`.
 3. **Mandatory QA**: Always run `node core/render/readcheck.mjs <style-or-html> --aspect both` and `npm test` after modifying core runtime or style demos.
+
+## Kho ý tưởng Roblox Shorts
+
+- Trước khi đề xuất ý tưởng hoặc dựng tập làng, thị trấn hay phát minh, đọc [kho ý tưởng và tiến độ](series/roblox-shorts.md). Khi có mạng, fetch origin main và đối chiếu cả bản trên origin/main. So sánh tên, quy luật, cơ chế và cú kết để tránh lặp dù đổi tên.
+- Khi chốt tập, dùng lại ID nếu đã có. Với chủ đề mới, lấy số kế tiếp theo series R hoặc I, thêm vào cả kho ý tưởng và bảng theo dõi. Bản sửa hoặc dựng lại giữ nguyên ID. Sau khi kiểm tra MP4, cập nhật trạng thái thành Đã xuất MP4 và ghi tóm tắt đủ phân biệt tập. Giữ dữ liệu đăng và số liệu cũ, chỉ ghi Đã đăng khi có xác nhận.
+- Đồng bộ riêng series/roblox-shorts.md lên origin/main sau mỗi tập theo yêu cầu của chủ kênh. Đối chiếu thay đổi từ máy khác trước khi push, xử lý trùng ID, không force push. Ngoại lệ này chỉ áp dụng cho kho ý tưởng. Không đẩy tập phim, prompt đầy đủ, dữ liệu riêng hay thay đổi khác. Báo nếu chưa đồng bộ được.
