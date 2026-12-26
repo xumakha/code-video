@@ -74,6 +74,7 @@ Thang 10: hook trực quan (3), khả năng giữ chân nhờ câu hỏi và leo
 | R52 Người đàn ông mang mã vạch đầu tiên | — | Quét mã sau gáy để biết chỉ số. | Ông Chín cứu dân khi đập vỡ. | Cư dân còn thiếu là chính người bảo vệ số 000001. | — |
 | R53 Ngôi làng có nước mắt bằng vàng | — | Khóc vì buồn ra vàng. | Tuấn Anh mời cả làng xem bố diễn hài. | Nước mắt vui thành kim cương, mẹ bạn vẫn hứng vàng vì điểm 0. | — |
 | R54 Kẻ chỉ biết cộng điểm phòng thủ | — | Mỗi cấp thêm một điểm, không thể đổi. Khiên của Nam Phong xét riêng từng đòn. | Đại pháo phá thiên thạch thành một triệu mảnh, mạnh nhất 98. Khiên cả làng chặn được 100 mỗi đòn. | Sợ gặp viên 101, Phong cộng thêm 500 phòng thủ, mở phản sát thương đúng lúc mẹ cầm dép tới. | — |
+| R55 Bí mật tòa tháp 100 tầng | — | Cư dân phải mua quyền lên tầng cao để nhìn thấy mặt trời. Đạt tìm thấy nút −1. | Cả tháp là hầm 36, cửa sổ là màn hình. Ban quản lý giấu việc mặt đất đã an toàn 83 năm. | Đạt sơ tán dân và đưa mẹ ra nắng. Hầm 37 còn 98.752 người, xa hơn là hàng trăm nắp hầm. | — |
 
 ## Phát minh
 
@@ -172,6 +173,7 @@ Thang 10: hook trực quan (3), khả năng giữ chân nhờ câu hỏi và leo
 | R52 | Người đàn ông mang mã vạch đầu tiên | — | Đã xuất MP4 | Kiểm tra lịch đăng | — | — | — | — | HD dọc 60 FPS |
 | R53 | Ngôi làng có nước mắt bằng vàng | — | Đã xuất MP4 | Kiểm tra lịch đăng | — | — | — | — | HD dọc 60 FPS |
 | R54 | Kẻ chỉ biết cộng điểm phòng thủ | — | Đã xuất MP4 | Kiểm tra lịch đăng | — | — | — | — | Bản 3 · 2 phút 50 giây · Full HD dọc 30 FPS |
+| R55 | Bí mật tòa tháp 100 tầng | — | Đã xuất MP4 | Kiểm tra lịch đăng | — | — | — | — | 2 phút 33,6 giây · Full HD dọc 30 FPS |
 | I01 | Phát minh ra giường | B | Ý tưởng | Chốt luật và twist | — | — | — | — | — |
 | I02 | Phát minh ra tiền | B | Ý tưởng | Chốt luật và twist | — | — | — | — | — |
 | I03 | Phát minh ra trường học | A | Ý tưởng | Chốt luật và twist | — | — | — | — | — |
