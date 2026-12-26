@@ -1,0 +1,4 @@
+[{"id":"alley","role":"V","start":0,"end":2.6,"next":2.8,"cues":[[0,"Ở cái làng này,"],[1.1,"cuối ngõ có [ánh sáng]."]]},
+{"id":"face","role":"M","start":2.8,"end":4.6,"next":4.8,"amp":[0,0.3,0.7,0.9,0.5,0.2,0.6,0.9,0.4,0.1,0.5,0.8,0.6,0.2,0.4,0.9,0.7,0.3,0.6,0.8,0.4,0.2,0.5,0.7,0.3],"cues":[[0,"Con nhìn kìa,"],[0.8,"[sáng quá]!"]]},
+{"id":"box","role":"V","start":4.8,"end":7,"next":7.3,"cues":[[0,"Tôi mở"],[0.6,"chiếc hộp cũ."],[1.4,"[Trống không]."]]},
+{"id":"field","role":"V","start":7.3,"end":10.2,"next":10.8,"cues":[[0,"Cửa mở ra."],[1.0,"Mẹ đứng im"],[1.9,"[thật lâu]."]]}]

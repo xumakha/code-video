@@ -2,6 +2,14 @@
 
 Welcome! This repository is an open-source (MIT) pure-code motion graphics & YouTube explainer video studio for AI coding agents (**Google Antigravity**, **Claude Code**, **OpenAI Codex**, **Cursor**, and **Gemini CLI**).
 
+## Bắt buộc với mọi video: học cách làm trước khi dựng
+
+1. Đọc trọn [cách làm video](series/film-kit/CACH-LAM.md): mổ kịch bản, bảng cảnh, nhịp kể, bối cảnh, diễn xuất, bảng lỗi hình và cách sửa. Áp dụng cho mọi video, theo mục “Theo loại video” ở cuối.
+2. Với tập “Ở cái làng này” và video 3D mới, đọc thêm [Film Kit](series/film-kit/README.md) cùng mã trong `series/film-kit/starter/`, sao chép starter sang `episodes/<slug>/`. Dùng `kit.js`, `looks.js`, `film.js` có sẵn, không dựng lại renderer hay bộ đèn riêng. Series “Bạn đã phát minh ra” giữ `createInvention`.
+3. Tự mở ảnh thử ở đầu, giữa, cuối **từng cảnh** ra xem, gọi tên lỗi, sửa rồi chụp lại. Không xuất cả phim khi còn cảnh chưa xem. Lệnh chạy thành công không thay cho việc nhìn hình.
+4. Đoạn khám phá bí mật phải chậm, rõ, ngắt đúng dấu câu. Tốc độ đọc của phim làng dùng Film Kit theo README của bộ này, thay cho mức Anh Duy 1,5× ở dưới. `node series/film-kit/render.mjs check` thay cho readcheck với các phim đó.
+5. Sau mỗi phim, thêm bài học dùng chung vào `CACH-LAM.md` theo mục 8 của tài liệu.
+
 ## Khi người dùng yêu cầu tạo video bằng một câu
 
 - “Tạo 1 video Ở cái làng này” hoặc “Ở thị trấn này” → `lang`. Đọc [quy trình](series/README.md), [mã tạo nhân vật](series/village.js) và [cách gọi](series/check.html). Chọn nhân vật nguyên mẫu trong Town Kit theo quy tắc dưới đây cho cả phim và thumbnail. Không tự vẽ lại mẫu bằng hình khối khác.
@@ -36,6 +44,8 @@ Welcome! This repository is an open-source (MIT) pure-code motion graphics & You
 - Mỗi tập làng mới dựng bố cục làng và từng địa điểm riêng theo kịch bản, dùng lại công trình và tài nguyên rời. Không nạp nguyên bản đồ làng cũ. Kiểm tra xuyên vật, nhấp nháy và đường đi của camera.
 - Nhân vật chính mặc định cho mọi tập làng và thumbnail là mẫu Vẽ gì được nấy, Jax nguyên bản với tóc Jax vàng nhạt, áo hoodie xanh, mắt classic, size 1. Dùng `await seriesHero(lib, stage, rig)` từ `series/town-kit/series-hero.js`, trừ khi người dùng chỉ định khác. Với vai phụ, lọc mẫu nhân vật Town Kit theo tuổi, giới tính, dáng vẻ trong prompt, rồi chọn ngẫu nhiên có seed theo tập trong nhóm phù hợp. Giữ mẫu xuyên suốt phim và thumbnail. Giữ nguyên tóc, đầu và phụ kiện mặt của mẫu, không ghép râu, chỉ thay quần áo khi cần. Không dùng cùng động tác cho người đứng cạnh nhau.
 - Dựng các khung hình chính đủ đẹp để trích thumbnail trực tiếp. Chọn trước góc máy, phân lớp tiền cảnh, nhân vật và hậu cảnh có chiều sâu, ánh sáng rõ, chừa chỗ đặt chữ. Lưu vài khung sạch không phụ đề để chọn. Ưu tiên cú lướt máy ngắn, nhanh rồi dừng vào điểm cần nhìn. Giữ đủ nhịp đọc và tránh lướt chậm đều cả cảnh. Kiểm tra đầu, giữa và cuối đường máy để loại vật che nhân vật.
+- Dựng nhanh và dứt khoát theo nhịp kể của “Chữa lành” (Rô Tới Chơi). Chia lời thành từng ý, xác định điều người xem cần thấy ở mỗi ý. Vào thẳng động tác chính, cắt ngay khi đã thấy kết quả. Bỏ bước đi, quay người, đưa tay về tư thế chờ nếu không kể thêm gì. Ưu tiên cắt thẳng giữa hành động, cận chi tiết và phản ứng. Giữ hướng nhìn và vị trí đạo cụ liên tục qua điểm cắt.
+- Khi duyệt bản dựng, rà các đoạn hơn 2 giây không có thông tin hình ảnh mới. Cắt ngắn hoặc đổi điểm nhìn nếu cảnh bị chờ lời. Cảnh cảm xúc có thể giữ lâu khi nét mặt hoặc tình huống vẫn thay đổi. Tránh thêm cử động lặp hay zoom để lấp thời gian. Xem lại ở tốc độ thật để chắc khán giả kịp thấy nguyên nhân và kết quả.
 - Mỗi địa điểm phải nhận ra được từ kiến trúc, nội thất, đạo cụ và hành động dù che biển hiệu. Không đổi mỗi bảng tên giữa các cửa hàng. Rà cả công trình phụ, kiểm tra camera rộng và cận. Xếp khách theo hàng hướng về quầy, có khoảng cách và lối đi. Kiểm tra cả vị trí thực của bản sao NPC khi clip ngồi có độ lệch gốc, tránh lọt vào lối đi. Khách ngồi đúng ghế, tay và đồ vật đặt đúng mặt bàn.
 - Không chạy hay đi tại chỗ. Gắn pha bước chân với quãng đường thực dọc đường đi, hướng người theo tiếp tuyến, giảm nhịp khi dừng và chuyển sang tư thế chờ. Đối chiếu đầu, giữa, cuối chuyển động với điểm mốc cố định. Loại động tác di chuyển khỏi nhóm đứng yên. Chừa lối đi xuyên suốt giữa các hàng ghế và giữ người đứng dậy đúng vị trí ghế. Với sân nhỏ, so tỉ lệ nội thất, ghế, hàng rào với nhân vật và cửa nhà, bỏ đồ thừa chắn lối hay che công trình. Chạy checkTravel trong series/town-kit/check-travel.js trước khi xuất, truyền vị trí thế giới và pha động tác từng vai. Đèn, dây, đồ trang trí phải gắn vào điểm tựa nhìn rõ ở góc máy thực tế. Bỏ chi tiết trông như hạt lơ lửng. Khi sửa lỗi, lưu biện pháp phòng tránh dùng chung và kiểm tra lại các cảnh liên quan.
 - Khi nhân vật khóc, dùng nước mắt có sẵn trên biểu cảm khuôn mặt trong phim và thumbnail. Không thêm giọt nước lơ lửng trước mặt.
@@ -83,3 +93,20 @@ Welcome! This repository is an open-source (MIT) pure-code motion graphics & You
 
 - Khi kho thiếu mẫu hoặc mẫu sẵn có trông đơn điệu ở góc quay thực tế, chủ động tìm trên mạng và tải mẫu phù hợp với phong cách tập phim. Ưu tiên CC0, kiểm tra quyền sử dụng, lưu nguồn và ghi công theo giấy phép. Thử mẫu trong cảnh trước khi xuất và thêm mẫu đạt yêu cầu vào kho dùng chung cùng danh mục tra cứu. Để đồng nhất phong cách, chỉ dùng lại mẫu trong kho khi đạt yêu cầu hình ảnh, nếu chưa đạt thì tìm và tải mẫu đẹp hơn từ mạng, kể cả đồ nhỏ trong cận cảnh. Chỉ tự dựng khi đã tìm mà không có mẫu phù hợp hoặc khi người dùng yêu cầu.
 - Với nhà dân, chọn nhiều kiểu kiến trúc phù hợp hoàn cảnh từng gia đình. Ưu tiên mẫu có chiều sâu ở mái, hiên, khung cửa, bậc thềm, vật liệu và sân vườn. Nhà nghèo vẫn cần chi tiết đời sống. Tránh lặp một mặt tiền chỉ đổi màu. Với mọi loại tài nguyên, so sánh các mẫu ở góc quay dự kiến và kích thước điện thoại, chọn mẫu đẹp, rõ và đồng bộ với phong cách phim, kể cả khi kho đã có mẫu đơn giản cùng loại.
+
+### Chất lượng hình ảnh và hiệu ứng cho các tập sau
+
+- Chọn tài nguyên chất lượng cao cho mọi thành phần lên hình, kể cả đạo cụ nhỏ và sức mạnh của từng nhân vật. Thử các mẫu tải được ở đúng cỡ cảnh trước khi chọn. Tra kho dùng chung trong `series/town-kit/scene-assets` và tải bổ sung khi cần. Lưu nguồn, giấy phép và cách nạp lại.
+- Dàn cảnh có chiều sâu, vật liệu rõ và ánh sáng phù hợp. Kiểm tra góc toàn, trung và cận trên màn hình dọc. Xem cả phần nền sau vai và dưới chân nhân vật. Tránh mặt phẳng trống, chữ bị cắt, vật thể xuyên nhau hoặc che hành động.
+- Mỗi sức mạnh cần có dấu hiệu riêng, điểm phát gắn với tay, quỹ đạo và phản ứng trúng đích theo kịch bản. Dùng hiệu ứng có chi tiết, ánh sáng hắt lên chủ thể, bóng và phản ứng môi trường phù hợp. Xem lại lúc phát, chạm và tan ở tốc độ thật. Giữ rõ khuôn mặt, bàn tay và phụ đề. Không để hình khối thử hay hạt rời thay cho hiệu ứng hoàn chỉnh.
+- Ngoại cảnh nên có khoảng nhìn xa tự nhiên. Chọn góc thấy đường hoặc bờ sông dẫn qua nhà cửa, tán cây và địa hình xa như sườn đồi, dãy núi. Tách các lớp bằng khoảng cách thật, hướng sáng, độ tương phản và sương nhẹ. Kiểm tra hình sau vai ở cảnh cận và độ dịch chuyển tương đối của các lớp khi máy lướt. Giữ địa hình và đường chân trời nhất quán giữa các góc. Trong nhà, tận dụng cửa sổ, hiên hoặc hành lang nếu phù hợp.
+
+### Kiểm tra tư thế R6 và nhịp giới thiệu
+
+- Khi kho thiếu tư thế phù hợp, tạo động tác mới đúng khớp vai và hông R6, giữ tay chân thẳng nguyên khối. Kiểm tra đầu, điểm tiếp xúc và cuối động tác trong góc quay thực rồi lưu vào kho. Xem series/town-kit/contact-poses.js. Xoay đạo cụ quanh vị trí nắm, tránh xuyên thân hoặc che mặt.
+- Khi giới thiệu nhiều năng lực, dành một nhịp lời và một hành động có kết quả cho từng năng lực. Giữ góc máy ổn định trong từng lần thể hiện. Chọn tốc độ nói dễ nghe, kiểm tra cả những câu nhanh bất thường và tận dụng thời lượng dưới ba phút.
+
+### Dàn cảnh theo từng ý kể
+
+- Kể cả với cảnh thoáng qua hoặc hồi tưởng, xác định địa điểm, người thực hiện hành động, đạo cụ và phản ứng của nhân vật. Chọn góc cho thấy nguyên nhân trước hoặc cùng lúc với phản ứng. Khi duyệt, tắt tiếng và che phụ đề để kiểm tra xem người xem có hiểu chuyện gì đang xảy ra và ở đâu không.
+- Ví dụ, khi kể chuyện sợ tiêm, cho thấy phòng tiêm bệnh viện với giường khám và khay dụng cụ, bác sĩ cầm bơm kim tiêm và cậu bé co người ngay khi nhìn thấy kim. Nếu lời kể nói cậu đã khóc trước khi bác sĩ bóc bao thì giữ nguyên bao ở nhịp đó.

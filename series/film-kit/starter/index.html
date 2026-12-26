@@ -1,0 +1,12 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><title>Phim mẫu film-kit</title>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script>
+<body><script type="module">
+import { runFilm } from '/series/film-kit/film.js'
+import { makeSets } from './sets.js'
+import { makeShots, CAST } from './shots.js'
+await runFilm({
+  timeline: './timeline.json', // tập thật: '/out/<slug>/timeline.json' do narration.py xuất ra
+  cast: CAST, makeSets, makeShots, talk: { H: 'hero', M: 'mom' },
+  cover: (x, K) => { K.words(x, 'ÁNH SÁNG Ở', K.UW / 2, K.UH * 0.79, K.landscape ? 48 : 72, '#fff', { stroke: '#0a0d18', width: 0.24, max: 660 }); K.words(x, 'CUỐI NGÕ', K.UW / 2, K.UH * 0.87, K.landscape ? 72 : 108, '#ffd84a', { stroke: '#0a0d18', width: 0.22, max: 670 }) },
+})
+</script>
