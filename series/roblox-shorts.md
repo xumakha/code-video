@@ -186,8 +186,8 @@ Thang 10: hook trực quan (3), khả năng giữ chân nhờ câu hỏi và leo
 | R55 | Bí mật tòa tháp 100 tầng | — | Đã xuất MP4 | Kiểm tra lịch đăng | — | — | — | — | Bản 1: 2 phút 33,6 giây · Bản 2 (dựng lại, nhịp chậm hơn, chờ chọn): 2 phút 55 giây · Full HD dọc 30 FPS |
 | R56 | Mâm cơm cho quái vật | A | Đã xuất MP4 | Kiểm tra lịch đăng | — | — | — | — | 2 phút 17,5 giây · Full HD dọc 30 FPS |
 | R57 | Hàng người dài nhất làng | A | Đang dựng | Duyệt hình | — | — | — | — | — |
-| R58 | Ngôi làng không được tắt đèn | A | Chốt concept | Viết kịch bản | — | — | — | — | — |
-| R59 | Lá phiếu đuổi người | A | Chốt concept | Viết kịch bản | — | — | — | — | — |
+| R58 | Ngôi làng không được tắt đèn | A | Đã xuất MP4 | Kiểm tra lịch đăng | — | — | — | — | 2 phút 21,8 giây · Full HD dọc 30 FPS |
+| R59 | Lá phiếu đuổi người | A | Đang dựng | Duyệt hình | — | — | — | — | — |
 | R60 | Cây cầu thu phí bằng ký ức | A | Chốt concept | Viết kịch bản | — | — | — | — | — |
 | R61 | Nỗi đau chia đều | A | Chốt concept | Viết kịch bản | — | — | — | — | — |
 | R62 | Ngày thứ Tư biến mất | A | Chốt concept | Viết kịch bản | — | — | — | — | — |
