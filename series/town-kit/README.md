@@ -151,3 +151,9 @@ node series/town-kit/prop-catalog.mjs
 ~~~
 
 Đặt CODE_VIDEO_DIR cho bước cuối nếu muốn đổi thư mục chứa HTML. Trang tra cứu chạy ngoại tuyến và không cần Roblox Studio.
+
+### Tư thế khi cầm đồ và chạm vật thể
+
+Dùng `contactPoses(T)` từ `contact-poses.js` sau `actor.play()` ở mỗi khung hình. Các hàm nhận rig R6 của Town Kit. Giữ nguyên kích thước các khối tay chân. Truyền tiến độ 0–1 vào guard (kiếm), strike (đấm), press (nâng hai tay), hammer (đóng đinh), bite (ăn) và plant (chống tay). Với brace (đỡ khiên) chỉ truyền nhân vật và khiên. Các tư thế cúi thân đặt hông theo đơn vị rig R6. Hàm reach nhận đích thế giới, trả về vị trí bàn tay thực trong tầm với của vai. Hàm hold nhận đạo cụ gắn trực tiếp vào scene, điểm nắm trong hệ tọa độ của đạo cụ trước khi scale, góc XYZ theo radian và tỉ lệ. Đo lại điểm nắm nếu đổi mẫu. Mẫu guard dùng quest_sword cao 1.98, trục Y hướng về mũi.
+
+Nếu clip có sẵn không phù hợp, tạo chuyển động riêng và kiểm tra các mốc chuẩn bị, tiếp xúc, thu tay ở góc máy thật trước khi lưu vào kho. Đối chiếu bàn chân với sàn và điểm nắm với tay khi đạo cụ xoay.
