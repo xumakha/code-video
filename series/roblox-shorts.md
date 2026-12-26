@@ -173,7 +173,7 @@ Thang 10: hook trực quan (3), khả năng giữ chân nhờ câu hỏi và leo
 | R52 | Người đàn ông mang mã vạch đầu tiên | — | Đã xuất MP4 | Kiểm tra lịch đăng | — | — | — | — | HD dọc 60 FPS |
 | R53 | Ngôi làng có nước mắt bằng vàng | — | Đã xuất MP4 | Kiểm tra lịch đăng | — | — | — | — | HD dọc 60 FPS |
 | R54 | Kẻ chỉ biết cộng điểm phòng thủ | — | Đã xuất MP4 | Kiểm tra lịch đăng | — | — | — | — | Bản 3 · 2 phút 50 giây · Full HD dọc 30 FPS |
-| R55 | Bí mật tòa tháp 100 tầng | — | Đã xuất MP4 | Kiểm tra lịch đăng | — | — | — | — | 2 phút 33,6 giây · Full HD dọc 30 FPS |
+| R55 | Bí mật tòa tháp 100 tầng | — | Đã xuất MP4 | Kiểm tra lịch đăng | — | — | — | — | Bản 1: 2 phút 33,6 giây · Bản 2 (dựng lại, chờ chọn): 2 phút 33 giây · Full HD dọc 30 FPS |
 | I01 | Phát minh ra giường | B | Ý tưởng | Chốt luật và twist | — | — | — | — | — |
 | I02 | Phát minh ra tiền | B | Ý tưởng | Chốt luật và twist | — | — | — | — | — |
 | I03 | Phát minh ra trường học | A | Ý tưởng | Chốt luật và twist | — | — | — | — | — |
